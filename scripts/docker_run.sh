@@ -5,7 +5,7 @@
 #   The default config is examples/universal/simulation_conf_universal.json.
 #
 # The H:/OpenXRLab/... paths of the example configs are mapped to this repository:
-# assets are read from Assets/ (downloaded when a glTF config needs them), results go to output/.
+# garments are read from Assets/ (the example ones are generated there), results go to output/.
 #
 # The host needs the NVIDIA driver and an X server (headless mode still creates a
 # hidden OpenGL window), but neither CUDA nor nvidia-container-toolkit.
@@ -13,8 +13,6 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IMAGE=xrtailor-build
-ASSETS_URL='https://drive.usercontent.google.com/download?id=1uIDpHj3IwgDJpAmNw_X30KlaJTOfRu4r&export=download&confirm=t'
-ASSETS_SHA256=e64c5f659efad75d8c88adade2d638103f6432a41b0092819efc4300e6f4c498
 
 die() { echo "Error: $*" >&2; exit 1; }
 
@@ -36,15 +34,12 @@ done
 [ -n "${DISPLAY:-}" ] || die "DISPLAY is not set, an X server is required"
 [ -e /dev/nvidia-uvm ] || die "/dev/nvidia-uvm not found, is the NVIDIA driver loaded?"
 
-# Only the glTF pipeline needs garments from the asset pack.
-if [ ! -d "${ROOT}/Assets" ] && grep -q '"PIPELINE_GLTF"' "${CONFIG}"; then
-    echo "Downloading the XRTailor example assets (8 MB)..."
-    TMP="$(mktemp -d)"
-    trap 'rm -rf "${TMP}"' EXIT
-    curl -fsSL -o "${TMP}/assets.zip" "${ASSETS_URL}"
-    echo "${ASSETS_SHA256}  ${TMP}/assets.zip" | sha256sum -c --quiet
-    unzip -q "${TMP}/assets.zip" -d "${TMP}"
-    mv "${TMP}/Assets" "${ROOT}/Assets"
+# The glTF examples wear garments generated from the sizes in examples/gltf/garments/.
+if grep -q '"PIPELINE_GLTF"' "${CONFIG}"; then
+    python3 -c "import numpy" 2> /dev/null || die "python3 with numpy is required to generate the garments"
+    for file in "${ROOT}"/examples/gltf/garments/*.json; do
+        python3 "${ROOT}/tools/garment_generator.py" file "${file}" --if-changed --output "${ROOT}/Assets"
+    done
 fi
 
 # Uses the cache when the image exists, recreates it when it was removed.

@@ -97,6 +97,7 @@ getting_started/technical_brief.md
 :caption: Common
 :maxdepth: 2
 
+common/garment_generator.md
 common/preparing_your_own_asset.md
 common/mass_spring_system.md
 ```

@@ -1,7 +1,7 @@
 {
     "PIPELINE_GLTF":
     {
-		"CLOTH_STYLES": ["lower_mid-skirt"],
+		"CLOTH_STYLES": ["lower_skirt"],
 		"CHARACTER_NAME": "JQR",
 		"GLTF_PATH": "H:/OpenXRLab/xrtailor/examples/gltf/jqr_dance.glb",
 		"NUM_LERPED_FRAMES": 100

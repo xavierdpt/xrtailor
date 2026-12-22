@@ -1,0 +1,23 @@
+{
+    "character": "JQR",
+    "model": "../jqr_dance.glb",
+    "waist_height": 106.5,
+    "garments": {
+        "lower_skirt": {
+            "type": "skirt",
+            "waist": 84,
+            "hem": 320,
+            "length": 50
+        },
+        "lower_trousers": {
+            "type": "trousers",
+            "waist": 84,
+            "hip": 96,
+            "thigh": 58,
+            "knee": 47,
+            "hem": 44,
+            "rise": 23,
+            "inseam": 71
+        }
+    }
+}

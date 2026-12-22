@@ -8,6 +8,8 @@
 
 This guide demonstrates how to create custom garment assets from scratch and integrate them into the simulation pipeline. It applies to the glTF pipeline. The screenshots were made with another body model, but the steps are the same.
 
+For simple skirts and trousers, the [garment generator](garment_generator.md) does all of this from a few sizes.
+
 (md-overview)=
 
 ## Overview

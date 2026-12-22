@@ -1,15 +1,15 @@
 # Quick Start
 
-- [Download Assets](md-download-assets)
+- [Generate Assets](md-generate-assets)
 - [Download Binary](md-download-binary)
 - [Windows](md-windows)
 
 
 This tutorial introduces how to run the *XRTailor* program.
 
-(md-download-assets)=
+(md-generate-assets)=
 
-## Download Assets
+## Generate Assets
 
 <!-- ### Structure -->
 
@@ -20,14 +20,18 @@ Assets is an directory that contains necessary files for running *XRTailor*, e.g
     - Garment
         - JQR                                                 # character name, see CHARACTER_NAME
             - Template                                        # draped garment meshes in rest pose
-                - lower_mid-skirt.obj
+                - lower_skirt.obj
                 - ...
             - Config                                          # garment attributes, e.g., attached vertex indices
-                - lower_mid-skirt.json
+                - lower_skirt.json
                 - ...
 ```
 
-We provide example assets to test the pipeline, which can be downloaded from [XRTailor Assets](https://drive.google.com/file/d/1uIDpHj3IwgDJpAmNw_X30KlaJTOfRu4r/view?usp=sharing).
+The garments of the glTF example are generated from sizes, see [Generating Skirts and Trousers](../common/garment_generator.md):
+
+```shell
+tools/garment_generator.py file examples/gltf/garments/JQR.json --output ${PATH_TO_ASSET_DIRECTORY}
+```
 
 (md-download-binary)=
 

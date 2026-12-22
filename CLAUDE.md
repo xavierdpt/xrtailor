@@ -17,6 +17,12 @@ tests again to confirm the fix.
 
 Solid colors only: there are no UV coordinates and no image textures, see `uv.md`.
 
+## Garment generator
+
+`tools/garment_generator.py` drafts flat pattern pieces, sews them and drapes them on the
+character with a simulation. New garments must be made the same way, not modeled directly
+in 3D. Keep the patterns simple: no pockets or similar details.
+
 ## Building
 
 Build in Docker; the CUDA toolkit is not needed on the host:
@@ -46,9 +52,12 @@ scripts/docker_run.sh --headless examples/gltf/simulation_conf_gltf.json
 ```
 
 - `--frames` only affects configs with `NUM_FRAMES` (the universal pipeline).
-- The glTF example needs assets, downloaded to `Assets/` on first use, see
-  `google_drive.md`. The universal example needs none. Alembic results, logs
-  and the generated configs go to `output/`. Both are ignored by git.
+- The glTF examples (skirt, and `simulation_conf_gltf_trousers.json`) wear garments that
+  the script generates into `Assets/` when needed (about 30 s), from the sizes in
+  `examples/gltf/garments/JQR.json`. Edit the sizes there, not the generated files. See
+  `docs/en/source/common/garment_generator.md`. This needs Python 3 with numpy on the
+  host. Alembic results, logs and the generated configs go to `output/`. Both
+  folders are ignored by git.
 - The script maps the `H:/OpenXRLab/...` paths of the example configs to this
   repository, so do not edit the examples to run them.
 - The host needs the NVIDIA driver and an X server, even with `--headless` (a
