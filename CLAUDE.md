@@ -1,0 +1,60 @@
+# XRTailor
+
+## Building
+
+Build in Docker; the CUDA toolkit is not needed on the host:
+
+```shell
+git submodule update --init --recursive   # first time only
+scripts/docker_build.sh                   # extra arguments go to cmake configure
+```
+
+- The script builds the `xrtailor-build` image from `docker/build.Dockerfile`
+  (Ubuntu 20.04, GCC 9, CUDA 11.7), then compiles in a container with the
+  repository mounted. The result is `build/bin/XRTailor`.
+- `JOBS=N` sets the number of parallel jobs (default 8). `DEPS=1` rebuilds the
+  third-party libraries, which are otherwise built once into `install/`.
+- The root `Dockerfile` is upstream's (Ubuntu 16.04, CUDA 11.3) and is not used.
+- Configuring regenerates the tracked file
+  `xrtailor/include/xrtailor/core/Version.hpp`.
+
+## Running
+
+Run in Docker too, with the same image:
+
+```shell
+scripts/docker_run.sh                                              # universal example, in a window
+scripts/docker_run.sh --headless --frames 10                       # quick check, no visible window
+scripts/docker_run.sh --headless examples/gltf/simulation_conf_gltf.json
+```
+
+- `--frames` only affects configs with `NUM_FRAMES` (the universal pipeline).
+- Example assets are downloaded to `Assets/` on first use. Alembic results, logs
+  and the generated configs go to `output/`. Both are ignored by git.
+- The script maps the `H:/OpenXRLab/...` paths of the example configs to this
+  repository, so do not edit the examples to run them.
+- The host needs the NVIDIA driver and an X server, even with `--headless` (a
+  hidden OpenGL window is still created). `nvidia-container-toolkit` is not needed:
+  the script passes the device nodes and the host's driver libraries itself.
+- The first run takes about 30 s longer while the driver compiles the kernels for
+  the GPU. They are cached in `output/.cuda-cache`.
+- The SMPL example also needs body models that must be downloaded manually, see
+  `docs/en/source/getting_started/quick_start.md`.
+
+## Disk space
+
+The `xrtailor-build` image (about 1 GB) is used for both building and running, and is
+kept so that both start fast. If disk space becomes tight, the image and any container made from it can be removed
+without asking: they hold no project data, and either script recreates the image in
+a few minutes.
+
+```shell
+docker ps -aq --filter ancestor=xrtailor-build | xargs -r docker rm -f
+docker rmi xrtailor-build
+```
+
+Containers use `--rm`, so normally only the image remains. Do not use
+`docker system prune` or similar for this: it also affects other projects.
+
+Exports in `output/` can be large (about 390 MB for one glTF example run). They are
+the user's results, so ask before deleting them.

@@ -624,3 +624,7 @@ install/
 .idea
 log/
 .cursor
+
+# Used by scripts/docker_run.sh
+/Assets/
+/output/

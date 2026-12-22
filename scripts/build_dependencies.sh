@@ -16,7 +16,7 @@ declare -A DEPS=(
     ["glm"]="-DGLM_BUILD_TESTS=OFF -DGLM_ENABLE_CXX_17=ON"
     ["imath"]="-DBUILD_DOCS=OFF"
     ["alembic"]="-DImath_DIR=../../../install/Imath/lib/cmake/Imath"
-    ["jsoncpp"]=""
+    ["jsoncpp"]="-DCMAKE_PROJECT_INCLUDE=../../scripts/cxx17.cmake"
     ["zlib"]=""
     ["cnpy"]="-DCMAKE_PREFIX_PATH=../../install/zlib \
               -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
