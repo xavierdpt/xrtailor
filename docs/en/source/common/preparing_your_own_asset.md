@@ -3,7 +3,6 @@
 - [Overview](md-overview)
 - [Software Requirements](md-software-requirements)
 - [Garment Generation](md-garment-generation)
-- [UV Layout Adjustment](md-uv-layout-generation)
 - [Setup Annotations](md-setup-annotation)
 - [Test The Pipeline](md-test-the-pipeline)
 
@@ -16,9 +15,8 @@ This guide demonstrates how to create custom garment assets from scratch and int
 Creating a custom garment asset involves several key steps:
 1. Setting up the required software tools
 2. Generating the garment mesh
-3. Adjusting UV layout for proper texturing behavior
-4. Setting up annotations for simulation constraints
-5. Testing the asset in the simulation pipeline
+3. Setting up annotations for simulation constraints
+4. Testing the asset in the simulation pipeline
 
 (md-software-requirements)=
 
@@ -29,7 +27,6 @@ The following software tools are required for the garment asset creation workflo
 | Software | Purpose | Version |
 |----------|---------|---------|
 | [Marvelous Designer](https://www.marvelousdesigner.com/) | Sewing pattern design and draping | 10 |
-| [Unfold3D/RizomUV](https://www.rizomuv.com/) | UV layout manipulation to prevent texture stretching or overlapping | 9.0.2 |
 | [MeshLab](https://www.meshlab.net/) | Post-processing, required for annotating constraint marker points and ensuring proper geometry info | 2022.02 |
 
 (md-garment-generation)=
@@ -133,55 +130,6 @@ In the `Export OBJ` dialog, enable `Select All Patterns`, `Weld`, and `Thin`, se
 
 Click **OK** to export the garment as an `.obj` file.
 
-(md-uv-layout-generation)=
-
-## UV Layout Adjustment
-
-After successfully creating a garment mesh in Marvelous Designer, the next step is to optimize the UV layout. Garments exported by Marvelous Designer often have intersecting UV islands and non-uniform scaling. We use Unfold3D to fix these issues.
-
-### Import Garment
-
-Load OBJ file using `Files → Load OBJ UV...`:
-
-<div style="text-align: center;">
-  <img src="../_static/common/preparing_your_own_asset/unfold3d_load_uv.png" style="width: 60%; max-width: 100%;">
-  <p><em>Loading OBJ file in Unfold3D</em></p>
-</div>
-
-The imported garment and its UV panel should appear as shown below:
-
-<div style="text-align: center;">
-  <img src="../_static/common/preparing_your_own_asset/unfold3d_imported.png" style="width: 100%; max-width: 100%;">
-  <p><em>Imported garment with initial UV layout</em></p>
-</div>
-
-### Normalize UV Coordinates
-
-Click the `Pack Translate` button to normalize the UV range to [0, 1] while preserving the orientation:
-
-<div style="text-align: center;">
-  <img src="../_static/common/preparing_your_own_asset/unfold3d_packed.png" style="width: 100%; max-width: 100%;">
-  <p><em>UV layout after Pack Translate operation</em></p>
-</div>
-
-### Manual UV Layout Adjustment
-
-Manually adjust UV island positions in the UV layout panel to optimize texture space usage and prevent overlapping:
-
-<div style="text-align: center;">
-  <img src="../_static/common/preparing_your_own_asset/unfold3d_layout.png" style="width: 100%; max-width: 100%;">
-  <p><em>Manually adjusted UV layout</em></p>
-</div>
-
-### Export Garment
-
-Export the garment mesh as an `.obj` file using `Files → Save OBJ As...`:
-
-<div style="text-align: center;">
-  <img src="../_static/common/preparing_your_own_asset/unfold3d_save_obj.png" style="width: 60%; max-width: 100%;">
-  <p><em>Export menu</em></p>
-</div>
-
 (md-setup-annotation)=
 
 ## Setup Annotations
@@ -221,11 +169,10 @@ The `BINDING` constraint is used to limit cloth vertex positions so that they ar
 
 #### Binding Modes
 
-We provide four binding modes to facilitate annotation. Sparse marker points can be extended to larger dense areas based on the selected mode:
+We provide three binding modes to facilitate annotation. Sparse marker points can be extended to larger dense areas based on the selected mode:
 
 | MODE | DESCRIPTION | USE CASE |
 |------|-------------|----------|
-| **UV_ISLAND** | Extends to all vertices in the same UV island | Large garment sections (sleeves, panels) |
 | **NEIGHBOR** | Extends to 1-ring neighbor vertices | Local constraint areas |
 | **BOUNDARY** | Extends to mesh boundary vertices | Border regions (cuffs, waistline) |
 | **NONMANIFOLD_EDGES** | Extends to vertices with non-manifold edges | Complex seam regions |
@@ -236,12 +183,11 @@ The following diagram illustrates each binding mode:
 
 <div style="text-align: center;">
   <img src="../_static/common/preparing_your_own_asset/topology_annotation.png" style="width: 100%; max-width: 100%;">
-  <p><em>Binding mode examples: (a) UV_ISLAND, (b) NEIGHBOR, (c) BOUNDARY, (d) NONMANIFOLD_EDGES</em></p>
+  <p><em>Binding mode examples: (a) removed, no longer supported, (b) NEIGHBOR, (c) BOUNDARY, (d) NONMANIFOLD_EDGES</em></p>
 </div>
 
 **Detailed Explanations:**
 
-- **UV_ISLAND (a)**: The red marker point extends to all vertices in the same UV island (shown in green)
 - **NEIGHBOR (b)**: The red marker point extends to its 1-ring neighbor vertices (shown in green)
 - **BOUNDARY (c)**: Three orange marker points extend to boundary vertices (shown in green, blue, and red)
 - **NONMANIFOLD_EDGES (d)**: Three blue marker points extend to vertices with non-manifold edges (an edge that is connected to more than two faces), shown in green, purple, and red
@@ -273,7 +219,7 @@ We use MeshLab to select marker points interactively. Follow these steps:
 
 Export the mesh as an `.obj` file with the following settings:
    - **Vert**: Check `Normal`
-   - **Wedge**: Check `TexCoord`
+   - **Wedge**: `TexCoord` is not needed, XRTailor only uses solid colors and ignores UV coordinates
 
 <div style="text-align: center;">
   <img src="../_static/common/preparing_your_own_asset/meshlab_export.png" style="width: 60%; max-width: 100%;">
@@ -316,11 +262,6 @@ The configuration file contains all the metadata required for simulation. Here's
     "MASS": 1.0,
     "ATTACHED_INDICES": [2443],
     "BINDING": {
-        "UV_ISLAND": {
-            "INDICES": [1575, 600],
-            "STIFFNESS": [1.0, 1.0],
-            "DISTANCE": [0.05, 0.05]
-        },
         "NEIGHBOR": {
             "INDICES": [
                 1177, 1178, 1179, 1180, 1181, 1182,
@@ -362,7 +303,6 @@ The configuration file contains all the metadata required for simulation. Here's
 
 #### Example Configuration Breakdown
 
-- **UV_ISLAND**: Marks sleeve vertices (fast-moving areas) with high stiffness
 - **NEIGHBOR**: Marks underarm vertices (distinctive body shape areas) with medium stiffness
 - **BOUNDARY/NONMANIFOLD_EDGES**: Empty arrays (not used in this example)
 

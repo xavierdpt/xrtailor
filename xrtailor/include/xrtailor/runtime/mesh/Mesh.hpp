@@ -17,38 +17,11 @@ class Mesh {
  public:
   Mesh(const MeshData& data, uint id) {
     LOG_TRACE("Construct mesh");
-    std::vector<Vector3> vertices;
-    std::vector<Vector3> normals;
-    std::vector<Vector2> texCoords;
     std::vector<uint> indices;
 
     auto num_vertices = data.positions.size();
-    // walk through each of the mesh's vertices
-    for (uint i = 0; i < num_vertices; i++) {
-      // positions
-      vertices.push_back(data.positions[i]);
-      // normals
-      if (data.normals.size()) {
-        normals.push_back(data.normals[i]);
-      } else {
-        LOG_WARN("Normals not found");
-      }
-
-      texCoords.push_back(Vector2(0.0f, 0.0f));
-    }
-
     auto num_faces = data.indices.size();
 
-    bool hasUV = true;
-
-    if (data.uvs.size() == 0)
-      hasUV = false;
-
-    if (hasUV) {
-      for (uint i = 0; i < data.uvs.size(); i++) {
-        uvs_.push_back(Vector2(data.uvs[i].x, data.uvs[i].y));
-      }
-    }
     LOG_DEBUG(
         "Walk through each of the mesh's faces and retrieve the corresponding vertex indices.");
     for (uint i = 0; i < num_faces; i++) {
@@ -56,12 +29,9 @@ class Mesh {
       for (uint j = 0; j < 3; j++) {
         // retrieve all indices of the face and store them in the indices vector
         indices.push_back(face[j].position);
-        if (hasUV)
-          uv_indices_.push_back(face[j].uv);
-        normal_indices_.push_back(face[j].normal);
       }
     }
-    Initialize(vertices, normals, texCoords, indices);
+    Initialize(data.positions, VertexNormals(data), indices);
 
     // makes the mesh build format compatible with vcg
     std::vector<vcg::Point3f> coordVec;
@@ -85,17 +55,10 @@ class Mesh {
     for (size_t i = 0; i < num_faces; i++) {
       auto f = &tmesh_.face[i];
       for (int j = 0; j < 3; ++j) {
-        uint normal_idx = normal_indices_[i * 3 + j];
-        Vector3 normal = normals_[normal_idx];
+        Vector3 normal = normals_[indices_[i * 3 + j]];
         f->V(j)->N() =
             TailorFace::NormalType(static_cast<float>(normal.x), static_cast<float>(normal.y),
                                    static_cast<float>(normal.z));
-        if (hasUV) {
-          uint uv_idx = uv_indices_[i * 3 + j];
-          Vector2 uv = uvs_[uv_idx];
-          f->WT(j) = TailorFace::TexCoordType(static_cast<float>(uv.x), static_cast<float>(uv.y));
-          f->WT(j).N() = uv_idx;
-        }
       }
     }
 
@@ -116,46 +79,10 @@ class Mesh {
     id_ = id;
   }
 
-  /*
-		Construct mesh utilizing packed attributes(positions, normals, uvs are combined together)
-
-		arrtibute_sizes: dimension of each attribute, e.g., positions has 3 dimensions, texture coordinates has 2 dimensions
-		packed_vertices: vectorized vertices, which contains vertex postions, normals and texture coordinates, etc.
-		indices: vectorized triangle indices
-	*/
-  Mesh(std::vector<uint> attribute_sizes, std::vector<Scalar> packed_vertices,
-       std::vector<uint> indices = std::vector<uint>()) {
-    LOG_DEBUG("Construct mesh utilizing packed attributes");
-    std::vector<Vector3> positions;
-    std::vector<Vector3> normals;
-    std::vector<Vector2> tex_coords;
-    uint stride = 0;  // total dimensions of attributes
-    for (int i = 0; i < attribute_sizes.size(); i++) {
-      stride += attribute_sizes[i];
-    }
-    uint num_vertices = static_cast<uint>(packed_vertices.size()) / stride;
-
-    for (uint i = 0; i < num_vertices; i++) {
-      uint base_v = stride * i;
-      uint base_n = (stride >= 6) ? base_v + 3 : base_v;
-      uint base_t = base_n + 3;
-
-      positions.push_back(Vector3(packed_vertices[base_v + 0], packed_vertices[base_v + 1],
-                                  packed_vertices[base_v + 2]));
-      if (stride >= 6) {
-        normals_.push_back(Vector3(packed_vertices[base_n + 0], packed_vertices[base_n + 1],
-                                   packed_vertices[base_n + 2]));
-      }
-      tex_coords.push_back(Vector2(packed_vertices[base_t + 0], packed_vertices[base_t + 1]));
-    }
-    Initialize(positions, normals, tex_coords, indices);
-  }
-
   Mesh(const std::vector<Vector3>& vertices,
        const std::vector<Vector3>& normals = std::vector<Vector3>(),
-       const std::vector<Vector2>& tex_coords = std::vector<Vector2>(),
        const std::vector<uint>& indices = std::vector<uint>()) {
-    Initialize(vertices, normals, tex_coords, indices);
+    Initialize(vertices, normals, indices);
   }
 
   Mesh(const Mesh&) = delete;
@@ -195,13 +122,7 @@ class Mesh {
 
   const std::vector<Vector3>& Normals() const { return normals_; }
 
-  const std::vector<Vector2>& UVs() const { return uvs_; }
-
   const std::vector<uint>& Indices() const { return indices_; }
-
-  const std::vector<uint>& NormalIndices() const { return normal_indices_; }
-
-  const std::vector<uint>& UVIndices() const { return uv_indices_; }
 
   const std::vector<uint>& AttachedIndices() const { return attached_indices_; }
 
@@ -274,12 +195,7 @@ class Mesh {
  private:
   std::vector<Vector3> positions_;
   std::vector<Vector3> normals_;
-  std::vector<Vector2> tex_coords_;
   std::vector<uint> indices_;
-
-  std::vector<Vector2> uvs_;
-  std::vector<uint> uv_indices_;
-  std::vector<uint> normal_indices_;
 
   TailorMesh tmesh_;
   std::vector<std::vector<TailorVertex*>> boundaries_;
@@ -300,24 +216,48 @@ class Mesh {
   GLuint ebo_ = 0;  // Element Buffer Object
   GLuint vbo_;      // Vertex Buffer Object
 
+  // One normal per vertex, whatever the file provides: normals are indexed separately
+  // from positions, so there can be more or fewer of them, or none at all.
+  static std::vector<Vector3> VertexNormals(const MeshData& data) {
+    std::vector<Vector3> from_file(data.positions.size(), Vector3(0));
+    std::vector<Vector3> from_faces(data.positions.size(), Vector3(0));
+    for (const auto& face : data.indices) {
+      const Vector3& p0 = data.positions[face[0].position];
+      Vector3 face_normal = glm::cross(data.positions[face[1].position] - p0,
+                                       data.positions[face[2].position] - p0);
+      for (uint j = 0; j < 3; j++) {
+        int n = face[j].normal;
+        if (n >= 0 && n < static_cast<int>(data.normals.size())) {
+          from_file[face[j].position] += data.normals[n];
+        }
+        from_faces[face[j].position] += face_normal;
+      }
+    }
+    for (size_t i = 0; i < from_file.size(); i++) {
+      Vector3& n = from_file[i];
+      if (glm::length(n) < static_cast<Scalar>(1e-6)) {
+        n = from_faces[i];
+      }
+      Scalar length = glm::length(n);
+      n = length > 0 ? n / length : Vector3(0, 1, 0);
+    }
+    return from_file;
+  }
+
   void Initialize(const std::vector<Vector3>& vertices, const std::vector<Vector3>& normals,
-                  const std::vector<Vector2>& tex_coords, const std::vector<uint>& indices) {
+                  const std::vector<uint>& indices) {
     positions_ = vertices;
     normals_ = normals;
-    tex_coords_ = tex_coords;
     indices_ = indices;
 
     LOG_INFO("Construct render proxy");
     size_t n_normals = normals.size();
-    size_t n_uvs = tex_coords_.size();
     std::vector<RenderableVertex> renderable_vertices(positions_.size());
     for (size_t i = 0; i < positions_.size(); i++) {
       RenderableVertex& rv = renderable_vertices[i];
       rv.x = positions_[i];
       if (i < n_normals)
         rv.n = normals_[i];
-      if (i < n_uvs)
-        rv.uv = tex_coords_[i];
     }
     LOG_INFO("Bind Vertex Attribute Object");
     glGenVertexArrays(1, &vao_);
@@ -335,9 +275,6 @@ class Mesh {
     glEnableVertexAttribArray(1);
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(RenderableVertex),
                           reinterpret_cast<void*>(offsetof(RenderableVertex, n)));
-    glEnableVertexAttribArray(2);
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(RenderableVertex),
-                          reinterpret_cast<void*>(offsetof(RenderableVertex, uv)));
 
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     LOG_INFO("Copy index array in a element buffer for OpenGL to use");

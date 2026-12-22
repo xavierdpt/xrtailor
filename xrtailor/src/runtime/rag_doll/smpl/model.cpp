@@ -25,8 +25,8 @@ Model<ModelConfig>::Model(Gender gender) {
 }
 
 template <class ModelConfig>
-Model<ModelConfig>::Model(const std::string& path, const std::string& uv_path, Gender gender) {
-  Load(path, uv_path, gender);
+Model<ModelConfig>::Model(const std::string& path, Gender gender) {
+  Load(path, gender);
 }
 
 template <class ModelConfig>
@@ -42,14 +42,11 @@ void Model<ModelConfig>::Load(Gender gender) {
   filesystem::path full_model_path = model_base_path;
   full_model_path.append(std::string(ModelConfig::default_path_prefix) + util::GenderToStr(gender) +
                          ".npz");
-  filesystem::path full_uv_path = model_base_path;
-  full_uv_path.append(ModelConfig::default_uv_path);
-  Load(full_model_path.string(), full_uv_path.string(), gender);
+  Load(full_model_path.string(), gender);
 }
 
 template <class ModelConfig>
-void Model<ModelConfig>::Load(const std::string& path, const std::string& uv_path,
-                              Gender new_gender) {
+void Model<ModelConfig>::Load(const std::string& path, Gender new_gender) {
   if (!std::ifstream(path)) {
     std::cerr << "ERROR: Model '" << path
               << "' does not exist, "
@@ -134,31 +131,6 @@ void Model<ModelConfig>::Load(const std::string& path, const std::string& uv_pat
                        .transpose();
   }
 
-  // Maybe load UV (UV mapping WIP)
-  if (static_cast<unsigned int>(!uv_path.empty()) != 0u) {
-    std::ifstream ifs(uv_path);
-    ifs >> _n_uv_verts;
-    if (_n_uv_verts) {
-      if (ifs) {
-        // Load the uv data
-        uv.resize(_n_uv_verts, 2);
-        for (size_t i = 0; i < _n_uv_verts; ++i) {
-          ifs >> uv(i, 0) >> uv(i, 1);
-        }
-        _SMPLX_ASSERT(ifs);
-        uv_faces.resize(n_faces(), 3);
-        for (size_t i = 0; i < n_faces(); ++i) {
-          _SMPLX_ASSERT(ifs);
-          for (size_t j = 0; j < 3; ++j) {
-            ifs >> uv_faces(i, j);
-            // Make indices 0-based
-            --uv_faces(i, j);
-            _SMPLX_ASSERT_LT(uv_faces(i, j), _n_uv_verts);
-          }
-        }
-      }
-    }
-  }
 #ifdef SMPLX_CUDA_ENABLED
   _cuda_load();
 #endif

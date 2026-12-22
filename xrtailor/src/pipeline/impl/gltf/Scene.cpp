@@ -60,7 +60,6 @@ void SceneGLTF::SpawnObjectsFromSimulationConfig(GameInstance* game) {
     cloth_mesh->AddBindedVertices(EXTEND_MODE::NEIGHBOR, parser->binding_neighbor);
     cloth_mesh->AddBindedVertices(EXTEND_MODE::NONMANIFOLD_EDGES,
                                   parser->binding_nonmanifold_edges);
-    cloth_mesh->AddBindedVertices(EXTEND_MODE::UV_ISLAND, parser->binding_uv_island);
     cloth_mesh->ApplyBindings();
   }
 
@@ -86,8 +85,6 @@ std::shared_ptr<Actor> SceneGLTF::SpawnCloth(
   MaterialProperty material_property;
   material_property.pre_rendering = [cloth_id](Material* mat) {
     //mat->SetVec3("material.tint", glm::vec3(0.0f, 0.5f, 1.0f));
-    mat->SetBool("material.useTexture", false);
-    //mat->SetTexture("material.diffuse", texture);
     mat->SetVec3("material.frontFaceColor", front_face_colors[cloth_id]);  // Lenurple
     mat->SetVec3("material.backFaceColor", back_face_colors[cloth_id]);
     mat->specular = 0.01f;
@@ -121,7 +118,6 @@ std::shared_ptr<Actor> SceneGLTF::SpawnObstacle(GameInstance* game, const std::s
   MaterialProperty material_property;
   material_property.pre_rendering = [](Material* mat) {
     //mat->SetVec3("material.tint", glm::vec3(1.0));
-    mat->SetBool("material.useTexture", false);
     mat->SetVec3("material.frontFaceColor", skin_color);
     mat->SetVec3("material.backFaceColor", skin_color);
   };

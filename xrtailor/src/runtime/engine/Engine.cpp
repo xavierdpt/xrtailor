@@ -7,9 +7,6 @@
 #include <xrtailor/runtime/engine/GameInstance.hpp>
 #include <xrtailor/runtime/input/Input.hpp>
 
-#define STB_IMAGE_IMPLEMENTATION
-#include "stb_image.h"
-
 
 using namespace XRTailor;
 
@@ -67,9 +64,6 @@ Engine::Engine() {
   glEnable(GL_DEPTH_TEST);
   glEnable(GL_CULL_FACE);
   glCullFace(GL_BACK);
-
-  // setup stbi
-  stbi_set_flip_vertically_on_load(1);
 
   // setup members
   gui_ = std::make_shared<GUI>(window_);

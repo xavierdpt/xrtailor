@@ -44,7 +44,7 @@ void ClothObjectBase::ExportObjSequence() {
   auto obj_sequence_exporter = actor->GetComponent<ObjSequenceExporter>();
   auto mesh = actor->GetComponent<MeshRenderer>()->mesh();
   filesystem::path export_path(Global::sim_config.animation.export_directory);
-  export_path.append(solver_->GetIdentifier() + "_cloth");
+  export_path.append(solver_->GetIdentifier() + "+" + this->actor->name);
   obj_sequence_exporter->ExportObjSequence(export_path, mesh, solver_->h_cloth_positions_cache,
                                            solver_->h_cloth_normals_cache, index_offset_);
 }
@@ -53,7 +53,7 @@ void ClothObjectBase::ExportLastFrame() {
   auto obj_sequence_exporter = actor->GetComponent<ObjSequenceExporter>();
   auto mesh = actor->GetComponent<MeshRenderer>()->mesh();
   filesystem::path export_path(Global::sim_config.animation.export_directory);
-  std::string export_filename = solver_->GetIdentifier() + "_cloth.obj";
+  std::string export_filename = solver_->GetIdentifier() + "+" + this->actor->name + ".obj";
   std::string prefix = "cloth_";
   auto n_frames = solver_->h_cloth_positions_cache->size();
   obj_sequence_exporter->ExportFrame(export_path, export_filename, mesh, n_frames - 1, prefix,

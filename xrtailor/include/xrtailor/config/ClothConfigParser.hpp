@@ -17,7 +17,6 @@ class ClothConfigParser {
   float mass;
   std::vector<uint> attached_indices;
 
-  std::vector<BindingParam> binding_uv_island;
   std::vector<BindingParam> binding_boundary;
   std::vector<BindingParam> binding_neighbor;
   std::vector<BindingParam> binding_nonmanifold_edges;

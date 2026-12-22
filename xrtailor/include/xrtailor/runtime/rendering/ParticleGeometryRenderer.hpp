@@ -13,7 +13,6 @@ class ParticleGeometryRenderer : public MeshRenderer {
     material_->double_sided = true;
     material_->SetVec3("material.tint", glm::vec3(0.2, 0.3, 0.6));
     material_->specular = 0.0f;
-    material_->SetBool("material.useTexture", false);
   }
 
   void Start() override {
@@ -38,9 +37,6 @@ class ParticleGeometryRenderer : public MeshRenderer {
     glEnableVertexAttribArray(1);
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(RenderableVertex),
                           reinterpret_cast<void*>(offsetof(RenderableVertex, n)));
-    glEnableVertexAttribArray(2);
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(RenderableVertex),
-                          reinterpret_cast<void*>(offsetof(RenderableVertex, uv)));
     glBindVertexArray(0);
 
     return mesh;

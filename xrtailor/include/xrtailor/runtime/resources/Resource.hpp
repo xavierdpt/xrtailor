@@ -3,7 +3,6 @@
 #include <iostream>
 #include <unordered_map>
 #include <string>
-#include "stb_image.h"
 #include <xrtailor/runtime/mesh/Mesh.hpp>
 #include <xrtailor/runtime/resources/Material.hpp>
 #include <xrtailor/runtime/mesh/MeshIO.hpp>
@@ -18,55 +17,6 @@
 namespace XRTailor {
 class Resource {
  public:
-  static uint LoadTexture(const std::string& filename) {
-    if (texture_cache_.count(filename) > 0) {
-      return texture_cache_[filename];
-    }
-
-    uint texture_id;
-    glGenTextures(1, &texture_id);
-    texture_cache_[filename] = texture_id;
-    int width, height, nr_components;
-    unsigned char* data = stbi_load(filename.c_str(), &width, &height, &nr_components, 0);
-    if (data == nullptr) {
-      filesystem::path texture_base_path = GetTextureDirectory();
-      filesystem::path full_path = texture_base_path;
-      full_path.append(filename);
-
-      data = stbi_load(full_path.string().c_str(), &width, &height, &nr_components, 0);
-      LOG_DEBUG("Texture full path: {}", full_path.string());
-    }
-    if (data) {
-      GLenum internal_format = GL_RED;
-      GLenum data_format = GL_RED;
-
-      if (nr_components == 3) {
-        internal_format = GL_SRGB;
-        data_format = GL_RGB;
-      } else if (nr_components == 4) {
-        internal_format = GL_SRGB_ALPHA;
-        data_format = GL_RGBA;
-      }
-
-      glBindTexture(GL_TEXTURE_2D, texture_id);
-      glTexImage2D(GL_TEXTURE_2D, 0, internal_format, width, height, 0, data_format,
-                   GL_UNSIGNED_BYTE, data);
-      glGenerateMipmap(GL_TEXTURE_2D);
-
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-      stbi_image_free(data);
-    } else {
-      LOG_ERROR("Failed to load texture: {}", filename);
-      stbi_image_free(data);
-    }
-
-    return texture_id;
-  }
-
   static std::vector<uint> LoadMask(const std::string& body_model) {
     filesystem::path full_path(GetBodyTemplateDirectory());
 
@@ -203,7 +153,6 @@ class Resource {
   }
 
  private:
-  static inline std::unordered_map<std::string, uint> texture_cache_;
   static inline std::unordered_map<std::string, std::shared_ptr<Mesh>> mesh_cache_;
   static inline std::unordered_map<std::string, std::shared_ptr<Material>> mat_cache_;
 };

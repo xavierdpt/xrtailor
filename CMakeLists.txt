@@ -134,7 +134,6 @@ set(DEPENDENCY_INCLUDE_DIRS
     "${VENDOR_DIR}/eigen"
     "${VENDOR_DIR}/vcglib"
     "${VENDOR_DIR}/tinygltf"
-    "${VENDOR_DIR}/stb_image"
     "${VENDOR_DIR}/cuda"
     "${IMGUI_DIR}"
 )

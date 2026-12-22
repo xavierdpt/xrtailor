@@ -47,10 +47,8 @@ class Model {
 
   // Construct from .npz at path (standard SMPL-X npz format)
   // path: .npz model path, e.g. data/models/smplx/*.npz
-  // uv_path: UV map information path, see data/models/smplx/uv.txt for an
-  // example gender: records gender of model. For informational purposes only.
-  explicit Model(const std::string& path, const std::string& uv_path = "",
-                 Gender gender = Gender::unknown);
+  // gender: records gender of model. For informational purposes only.
+  explicit Model(const std::string& path, Gender gender = Gender::unknown);
   // Destructor
   ~Model();
 
@@ -64,10 +62,8 @@ class Model {
   void Load(Gender gender = Gender::neutral);
   // Load from .npz at path (standard SMPL-X npz format)
   // path: .npz model path, in data/models/smplx/*.npz
-  // uv_path: UV map information path, see data/models/smplx/uv.txt for an
-  // example gender: records gender of model. For informational purposes only.
-  void Load(const std::string& path, const std::string& uv_path = "",
-            Gender new_gender = Gender::unknown);
+  // gender: records gender of model. For informational purposes only.
+  void Load(const std::string& path, Gender new_gender = Gender::unknown);
 
   /*** MODEL MANIPULATION ***/
   // Set model deformations: verts := verts_load + d
@@ -106,11 +102,6 @@ class Model {
   // Total number of params = 3 + 3 * n_body_joints + 2 * n_hand_pca +
   static constexpr size_t n_params() { return Config::n_params(); }
 
-  // Number UV vertices (may be more than n_verts due to seams)
-  // 0 if UV not available
-  // NOTE: not static or a constexpr
-  inline size_t n_uv_verts() const { return _n_uv_verts; }
-
   /*** ADDITIONAL MODEL INFORMATION ***/
   // Model name
   static constexpr const char* name() { return Config::model_name; }
@@ -121,10 +112,6 @@ class Model {
 
   // Model gender, may be unknown.
   Gender gender;
-
-  // Returns true if has UV map.
-  // Note: not static, since we allow UV map variation among model instances.
-  inline bool has_uv_map() const { return _n_uv_verts > 0; }
 
   /*** MODEL DATA ***/
   // Kinematic tree: joint children
@@ -163,12 +150,6 @@ class Model {
   // Hand PCA means: mean pos of 3x15 hand joints
   Vector hand_mean_l, hand_mean_r;
 
-  /*** UV Data , available if has_uv_map() ***/
-  // UV coordinates, size (n_uv_verts, 2)
-  Points2D uv;
-  // UV triangles (indices in uv), size (n_faces, 3)
-  Triangles uv_faces;
-
 #ifdef SMPLX_CUDA_ENABLED
   /*** ADVANCED: GPU data pointers ***/
   struct {
@@ -186,12 +167,7 @@ class Model {
   void _cuda_load();
   void _cuda_copy_template();
   void _cuda_free();
-#else
- private:
 #endif
-  // Number UV vertices (may be more than n_verts due to seams)
-  // 0 if UV not available
-  size_t _n_uv_verts;
 };
 // SMPL Model
 using ModelS = Model<model_config::SMPL>;

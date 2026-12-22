@@ -35,5 +35,4 @@ void SaveMeshAsObj(const std::string& path, const std::vector<Vector3>& position
 
 void SaveMeshDataAsObj(const std::string& path, const MeshData& mesh_data);
 
-void SaveMeshDataAsObjWithUVNormal(const std::string& path, const MeshData& mesh_data);
 }  // namespace XRTailor

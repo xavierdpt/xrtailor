@@ -61,7 +61,6 @@ std::shared_ptr<Actor> SceneUniversal::SpawnCloth(GameInstance* game,
   int c_idx = garment_id % n_colors;
 
   material_property.pre_rendering = [c_idx](Material* mat) {
-    mat->SetBool("material.useTexture", false);
     mat->SetVec3("material.frontFaceColor", front_face_colors[c_idx]);
     mat->SetVec3("material.backFaceColor", back_face_colors[c_idx]);
     mat->specular = 0.01f;
@@ -99,7 +98,6 @@ std::shared_ptr<Actor> SceneUniversal::SpawnObstacle(GameInstance* game,
   auto obstacle = game->CreateActor(name);
   MaterialProperty material_property;
   material_property.pre_rendering = [](Material* mat) {
-    mat->SetBool("material.useTexture", false);
     mat->SetVec3("material.frontFaceColor", skin_color);
     mat->SetVec3("material.backFaceColor", skin_color);
   };

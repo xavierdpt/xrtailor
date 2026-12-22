@@ -266,7 +266,6 @@ void GLTFLoader::LoadGltf(std::string file_path,
 
   thrust::host_vector<Vector3> raw_positions;
   thrust::host_vector<Vector3> raw_normals;
-  thrust::host_vector<Vector3> raw_uvs;
   std::vector<std::vector<Index>> raw_indices;
 
   thrust::host_vector<unsigned int> face_indices;
@@ -288,7 +287,6 @@ void GLTFLoader::LoadGltf(std::string file_path,
       // import mesh
       thrust::host_vector<uint> vertex_index;
       thrust::host_vector<uint> normal_index;
-      thrust::host_vector<uint> tex_coord_index;
 
       int prim_num = model.meshes[m_id].primitives.size();
 
@@ -310,9 +308,6 @@ void GLTFLoader::LoadGltf(std::string file_path,
         //Set Normal
         GetVec3ByAttributeName(model, primitive, std::string("NORMAL"), raw_normals);
 
-        //Set TexCoord
-        GetVec3ByAttributeName(model, primitive, std::string("TEXCOORD_0"), raw_uvs);
-
         //Set Triangles
         if (primitive.mode == TINYGLTF_MODE_TRIANGLES) {
 
@@ -321,20 +316,16 @@ void GLTFLoader::LoadGltf(std::string file_path,
           GetTriangles(model, primitive, temp_face_indices, primitive_point_offest);
           vertex_index = (temp_face_indices);
           normal_index = (temp_face_indices);
-          tex_coord_index = (temp_face_indices);
 
           shape_mesh_id[current_shape] = m_id;  // set shapeId - mesh_id;
           for (int i = 0; i < temp_face_indices.size() / 3; i++) {
             std::vector<Index> face_indices;
             face_indices.push_back(Index(static_cast<int>(vertex_index[i * 3 + 0]),
-                                        static_cast<int>(normal_index[i * 3 + 0]),
-                                        static_cast<int>(tex_coord_index[i * 3 + 0])));
+                                        static_cast<int>(normal_index[i * 3 + 0])));
             face_indices.push_back(Index(static_cast<int>(vertex_index[i * 3 + 1]),
-                                        static_cast<int>(normal_index[i * 3 + 1]),
-                                        static_cast<int>(tex_coord_index[i * 3 + 1])));
+                                        static_cast<int>(normal_index[i * 3 + 1])));
             face_indices.push_back(Index(static_cast<int>(vertex_index[i * 3 + 2]),
-                                        static_cast<int>(normal_index[i * 3 + 2]),
-                                        static_cast<int>(tex_coord_index[i * 3 + 2])));
+                                        static_cast<int>(normal_index[i * 3 + 2])));
             raw_indices.push_back(face_indices);
           }
         }
@@ -347,13 +338,11 @@ void GLTFLoader::LoadGltf(std::string file_path,
   std::vector<Vector3> dirty_positions =
       std::vector<Vector3>{raw_positions.begin(), raw_positions.end()};
   std::vector<Vector3> dirty_normals = std::vector<Vector3>{raw_normals.begin(), raw_normals.end()};
-  std::vector<Vector3> dirty_uvs = std::vector<Vector3>{raw_uvs.begin(), raw_uvs.end()};
   std::vector<std::vector<Index>> dirty_indices =
       std::vector<std::vector<Index>>{raw_indices.begin(), raw_indices.end()};
 
   mesh_data.positions = dirty_positions;
   mesh_data.normals = dirty_normals;
-  mesh_data.uvs = dirty_uvs;
   mesh_data.indices = dirty_indices;
 
   // import skin;
@@ -769,8 +758,6 @@ void GLTFLoader::InitializeData() {
   joint_local_matrix.clear();
   joint_world_matrix.clear();
 
-  tex_coord_0.clear();
-  tex_coord_1.clear();
 }
 
 }  // namespace XRTailor

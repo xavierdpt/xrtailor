@@ -7,6 +7,16 @@ Windows-related (`.bat` files, `_WIN32`/`MSVC` sections, Windows paths) ever cau
 an issue, delete it instead of fixing it. Until then, leave it alone: do not remove
 it preemptively.
 
+## Bugs
+
+Whenever you notice something that looks like a bug, even outside the current task,
+first run tests that show whether it really is one. If it is, fix it, then run the
+tests again to confirm the fix.
+
+## Appearance
+
+Solid colors only: there are no UV coordinates and no image textures, see `uv.md`.
+
 ## Building
 
 Build in Docker; the CUDA toolkit is not needed on the host:

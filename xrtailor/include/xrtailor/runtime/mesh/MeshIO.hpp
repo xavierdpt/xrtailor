@@ -9,16 +9,12 @@ class Index {
  public:
   Index() {}
 
-  Index(int v, int vt, int vn) : position(v), uv(vt), normal(vn) {}
+  Index(int v, int vn) : position(v), normal(vn) {}
 
   bool operator<(const Index& i) const {
     if (position < i.position)
       return true;
     if (position > i.position)
-      return false;
-    if (uv < i.uv)
-      return true;
-    if (uv > i.uv)
       return false;
     if (normal < i.normal)
       return true;
@@ -33,14 +29,12 @@ class Index {
   bool operator>(const Index&) const = delete;
 
   int position;
-  int uv;
   int normal;
 };
 
 class MeshData {
  public:
   std::vector<Vector3> positions;
-  std::vector<Vector3> uvs;
   std::vector<Vector3> normals;
   std::vector<std::vector<Index>> indices;
 };

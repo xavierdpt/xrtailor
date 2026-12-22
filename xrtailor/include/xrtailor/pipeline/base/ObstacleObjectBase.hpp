@@ -58,7 +58,7 @@ class ObstacleObjectBase : public Component {
     auto obj_sequence_exporter = actor->GetComponent<ObjSequenceExporter>();
     auto mesh = actor->GetComponent<MeshRenderer>()->mesh();
     filesystem::path export_path(Global::sim_config.animation.export_directory);
-    export_path.append(solver_->GetIdentifier() + "_obstacle");
+    export_path.append(solver_->GetIdentifier() + "+" + this->actor->name);
     obj_sequence_exporter->ExportObjSequence(export_path.string(), mesh,
                                            solver_->h_obstacle_positions_cache,
                                            solver_->h_obstacle_normals_cache, index_offset_);

@@ -89,8 +89,6 @@ class GLTFLoader {
   thrust::device_vector<Vector3> initial_normal;
   thrust::device_vector<int> d_joints;
 
-  thrust::device_vector<Vector2> tex_coord_0;
-  thrust::device_vector<Vector2> tex_coord_1;
   thrust::device_vector<Mat4> initial_matrix;
   thrust::device_vector<Vector3> joint_world_position;
   thrust::device_vector<Mat4> joint_inverse_bind_matrix;

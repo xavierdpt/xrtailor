@@ -19,40 +19,6 @@ void Scene::SpawnCameraAndLight(GameInstance* game) {
   light->Initialize(glm::vec3(2.5f, 5.0f, 2.5f), glm::vec3(0.2f), glm::vec3(20, 30, 0));
   auto light_comp = light->GetComponent<Light>();
   LOG_DEBUG("Spawn light done");
-  SpawnDebug(game);
-}
-
-void Scene::SpawnDebug(GameInstance* game) {
-  auto quad = game->CreateActor("Debug Quad");
-  {
-    auto debug_mat = Resource::LoadMaterial("_ShadowDebug");
-    {
-      float near_plane = 1.0f, far_plane = 7.5f;
-      debug_mat->SetFloat("near_plane", near_plane);
-      debug_mat->SetFloat("far_plane", far_plane);
-      debug_mat->SetTexture("depthMap", game->DepthFrameBuffer());
-    }
-    std::vector<Scalar> quad_vertices = {
-        // positions        // texture Coords
-        -1.0f, 1.0f,  0.0f, 0.0f, 1.0f, -1.0f, -1.0f, 0.0f,
-        0.0f,  0.0f,  1.0f, 1.0f, 0.0f, 1.0f,  1.0f,
-
-        -1.0f, -1.0f, 0.0f, 0.0f, 0.0f, 1.0f,  -1.0f, 0.0f,
-        1.0f,  0.0f,  1.0f, 1.0f, 0.0f, 1.0f,  1.0f,
-    };
-    std::vector<unsigned int> attributes = {3, 2};
-    auto quad_mesh = std::make_shared<Mesh>(attributes, quad_vertices);
-    std::shared_ptr<MeshRenderer> renderer(new MeshRenderer(quad_mesh, debug_mat));
-    quad->AddComponent(renderer);
-    renderer->enabled = false;
-
-    game->on_god_update.Register([renderer]() {
-      if (Global::input->GetKeyDown(GLFW_KEY_X)) {
-        LOG_INFO("Visualize shadow texutre. Turn on/off by key X");
-        renderer->enabled = !renderer->enabled;
-      }
-    });
-  }
 }
 
 std::shared_ptr<Actor> Scene::SpawnDebugger(GameInstance* game) {
@@ -76,7 +42,6 @@ std::shared_ptr<Actor> Scene::SpawnSphere(GameInstance* game, const std::string&
   MaterialProperty material_property;
   material_property.pre_rendering = [color](Material* mat) {
     mat->SetVec3("material.tint", color);
-    mat->SetBool("material.useTexture", false);
   };
 
   auto material = Resource::LoadMaterial("_Default");
@@ -126,7 +91,7 @@ std::shared_ptr<Actor> Scene::SpawnInfinitePlane(GameInstance* game) {
   const std::vector<unsigned int> indices = {2, 1, 0, 3, 0, 1};
 
   auto mesh =
-      std::make_shared<Mesh>(vertices, std::vector<Vector3>(), std::vector<Vector2>(), indices);
+      std::make_shared<Mesh>(vertices, std::vector<Vector3>(), indices);
   auto renderer = std::make_shared<MeshRenderer>(mesh, mat);
   auto collider = std::make_shared<Collider>(1);
   //auto collider = std::make_shared<Collider>(ColliderType::Plane);
@@ -142,7 +107,6 @@ std::shared_ptr<Actor> Scene::SpawnColoredCube(GameInstance* game, glm::vec3 col
   MaterialProperty material_property;
   material_property.pre_rendering = [color](Material* mat) {
     mat->SetVec3("material.tint", color);
-    mat->SetBool("material.useTexture", false);
   };
 
   filesystem::path path = GetHelperDirectory();

@@ -83,13 +83,6 @@ filesystem::path GetHelperDirectory() {
   return filesystem::absolute(res);
 }
 
-filesystem::path GetTextureDirectory() {
-  filesystem::path res(Global::engine_config.asset_directory);
-  res.append("Texture");
-
-  return filesystem::absolute(res);
-}
-
 filesystem::path GetShaderDirectory() {
   filesystem::path res(Global::engine_config.asset_directory);
   res.append("Shader");

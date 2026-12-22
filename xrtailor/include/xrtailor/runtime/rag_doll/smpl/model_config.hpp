@@ -98,8 +98,6 @@ struct SMPLXBase : public internal::ModelConfigBase<Derived> {
                                                "right_thumb3"};
   static constexpr const char* default_path_prefix = "smplx/SMPLX_";
   //static constexpr const char* default_path_prefix = "models/smplx/SMPLX_";
-  //static constexpr const char* default_uv_path = "models/smplx/uv.txt";
-  static constexpr const char* default_uv_path = "smplx/uv.txt";
 };
 }  // namespace internal
 
@@ -173,9 +171,6 @@ struct SMPLH : public internal::ModelConfigBase<SMPLH> {
   static constexpr const char* model_name = "SMPL+H";
   //static constexpr const char* default_path_prefix = "Assets/models/smplh/SMPLH_";
   static constexpr const char* default_path_prefix = "smplh/SMPLH_";
-  //static constexpr const char* default_uv_path =
-  //	"Assets/models/smplh/uv.txt";  // Not available
-  static constexpr const char* default_uv_path = "smplh/uv.txt";  // Not available
 };
 
 // Classic SMPL model with 10 shape pcs
@@ -194,8 +189,6 @@ struct SMPL_v1 : public internal::ModelConfigBase<SMPL_v1> {
   static constexpr const char* model_name = "SMPL";
   //static constexpr const char* default_path_prefix = "models/smpl/SMPL_";
   static constexpr const char* default_path_prefix = "smpl/SMPL_";
-  //static constexpr const char* default_uv_path = "models/smpl/uv.txt";
-  static constexpr const char* default_uv_path = "smpl/uv.txt";
 };
 
 // SMPL 1.1 with 300 shape pcs
@@ -213,7 +206,6 @@ struct SMPL : public internal::ModelConfigBase<SMPL> {
       "left_elbow", "right_elbow", "left_wrist",   "right_wrist", "left_hand",     "right_hand"};
   static constexpr const char* model_name = "SMPL";
   static constexpr const char* default_path_prefix = "smpl/SMPL_";
-  static constexpr const char* default_uv_path = "smpl/uv.txt";
 };
 
 }  // namespace model_config

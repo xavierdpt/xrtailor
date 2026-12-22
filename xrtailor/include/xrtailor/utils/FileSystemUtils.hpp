@@ -23,7 +23,6 @@ filesystem::path GetBodyModelDirectory();
 
 filesystem::path GetHelperDirectory();
 
-filesystem::path GetTextureDirectory();
 
 filesystem::path GetShaderDirectory();
 

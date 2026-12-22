@@ -189,20 +189,6 @@ void Mesh::AddVertices(const int& extend_mode, std::vector<unsigned int>& marker
   }
 }
 
-void UVIndexInFace(TailorFace* f, TailorEdge* e, int& uv0_idx, int& uv1_idx) {
-  auto ev0 = e->V(0);
-  auto ev1 = e->V(1);
-
-  for (int i = 0; i < 3; i++) {
-    if (f->V(i) == ev0) {
-      uv0_idx = f->WT(i).N();
-    }
-    if (f->V(i) == ev1) {
-      uv1_idx = f->WT(i).N();
-    }
-  }
-}
-
 void Mesh::AddBindedVertices(const int& extend_mode, std::vector<BindingParam>& binding_params) {
   switch (extend_mode) {
     case EXTEND_MODE::NEIGHBOR: {
@@ -255,49 +241,6 @@ void Mesh::AddBindedVertices(const int& extend_mode, std::vector<BindingParam>& 
           BindingParam cfg = binding_params[i];
           cfg.idx = GetIndex(v, tmesh_);
           this->extended_bindings_.insert(cfg);
-        }
-      }
-      break;
-    }
-    case EXTEND_MODE::UV_ISLAND: {
-      for (int i = 0; i < binding_params.size(); i++) {
-        auto marker = binding_params[i].idx;
-        std::stack<TailorFace*> f_stack;
-        f_stack.push(&tmesh_.face[marker]);
-        vcg::tri::UnMarkAll(tmesh_);
-        while (!f_stack.empty()) {
-          auto f = f_stack.top();
-          f_stack.pop();
-          std::vector<TailorFace*> nb_ff;
-          vcg::face::Pos<TailorFace> he;
-          vcg::face::FFExtendedStarFF<TailorFace>(f, 1, nb_ff);
-          for (auto fit = nb_ff.begin(); fit != nb_ff.end(); ++fit) {
-            if (*fit == f) {
-              continue;
-            }
-            TailorEdge* e = &tmesh_.edge[0];
-            for (int i = 0; i < 3; i++) {
-              for (int j = 0; j < 3; j++) {
-                if (f->FFp(i) == *fit) {
-                  e = f->FEp(i);
-                  break;
-                }
-              }
-            }
-            int e0_uv0_idx, e0_uv1_idx, e1_uv0_idx, e1_uv1_idx;
-            UVIndexInFace(f, e, e0_uv0_idx, e0_uv1_idx);
-            UVIndexInFace((*fit), e, e1_uv0_idx, e1_uv1_idx);
-            if (!vcg::tri::IsMarked(tmesh_, f) && (e0_uv0_idx == e1_uv0_idx) &&
-                (e0_uv1_idx == e1_uv1_idx)) {
-              BindingParam cfg0, cfg1 = binding_params[i];
-              cfg0.idx = GetIndex(e->V(0), tmesh_);
-              cfg1.idx = GetIndex(e->V(1), tmesh_);
-              this->extended_bindings_.insert(cfg0);
-              this->extended_bindings_.insert(cfg1);
-              f_stack.push(*fit);
-            }
-          }
-          vcg::tri::Mark(tmesh_, f);
         }
       }
       break;

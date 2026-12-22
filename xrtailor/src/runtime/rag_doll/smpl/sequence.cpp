@@ -11,6 +11,17 @@ namespace smplx {
 
 namespace {
 using util::AssertShape;
+
+// Arrays are loaded one by one: cnpy misreads the size of unicode strings such as
+// 'gender', so loading a whole file at once silently stops there.
+bool LoadOptional(const std::string& path, const std::string& name, cnpy::NpyArray& array) {
+  try {
+    array = cnpy::npz_load(path, name);
+    return true;
+  } catch (const std::runtime_error&) {
+    return false;
+  }
+}
 }  // namespace
 
 // AMASS SMPLH_G npz structure
@@ -44,8 +55,6 @@ void Sequence<SequenceConfig>::Load(const std::string& path) {
     exit(TAILOR_EXIT::SEQUENCE_NOT_FOUND);
   }
   // ** READ NPZ **
-  cnpy::npz_t npz = cnpy::npz_load(path);
-
   cnpy::NpyArray trans_raw = cnpy::npz_load(path, "trans");
 
   AssertShape(trans_raw, {util::ANY_SHAPE, 3});
@@ -60,26 +69,16 @@ void Sequence<SequenceConfig>::Load(const std::string& path) {
   AssertShape(shape_raw, {SequenceConfig::n_shape_params()});
   shape = util::LoadFloatMatrix(shape_raw, SequenceConfig::n_shape_params(), 1);
 
-  if (SequenceConfig::n_dmpls() && npz.count("dmpls") == 1) {
-    cnpy::NpyArray dmpls_raw = npz["dmpls"];
+  cnpy::NpyArray dmpls_raw;
+  if (SequenceConfig::n_dmpls() && LoadOptional(path, "dmpls", dmpls_raw)) {
     AssertShape(dmpls_raw, {n_frames, SequenceConfig::n_dmpls()});
-    dmpls = util::LoadFloatMatrix(poses_raw, n_frames, SequenceConfig::n_dmpls());
+    dmpls = util::LoadFloatMatrix(dmpls_raw, n_frames, SequenceConfig::n_dmpls());
   }
 
-  if (npz.count("gender") != 0u) {
-    char gender_spec = npz["gender"].data_holder->at(0);
-    gender = gender_spec == 'f'   ? Gender::female
-             : gender_spec == 'm' ? Gender::male
-             : gender_spec == 'n' ? Gender::neutral
-                                  : Gender::unknown;
-  } else {
-    // Default to neutral
-    std::cerr << "WARNING: gender not present in '" << path << "', using neutral\n";
-    gender = Gender::neutral;
-  }
+  gender = ParseGender(path);
 
-  if (npz.count("mocap_framerate") != 0u) {
-    auto& mocap_frate_raw = npz["mocap_framerate"];
+  cnpy::NpyArray mocap_frate_raw;
+  if (LoadOptional(path, "mocap_framerate", mocap_frate_raw)) {
     if (mocap_frate_raw.word_size == 8) {
       frame_rate = *mocap_frate_raw.data<double>();
     } else if (mocap_frate_raw.word_size == 4) {
@@ -100,10 +99,9 @@ Gender ParseGender(const std::string& path) {
     exit(TAILOR_EXIT::SEQUENCE_NOT_FOUND);
   }
   // ** READ NPZ **
-  cnpy::npz_t npz = cnpy::npz_load(path);
-
-  if (npz.count("gender") != 0u) {
-    char gender_spec = npz["gender"].data_holder->at(0);
+  cnpy::NpyArray gender_raw;
+  if (LoadOptional(path, "gender", gender_raw)) {
+    char gender_spec = gender_raw.data_holder->at(0);
     gender = gender_spec == 'f'   ? Gender::female
              : gender_spec == 'm' ? Gender::male
              : gender_spec == 'n' ? Gender::neutral

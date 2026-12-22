@@ -34,14 +34,8 @@ bool ClothConfigParser::LoadFromJson(const std::string& path) {
       this->attached_indices.push_back(attached_indices[i].asInt());
     }
     Json::Value scope_binding = root["BINDING"];
-    Json::Value scope_uv_island = scope_binding["UV_ISLAND"];
-    auto uv_island_indices = scope_uv_island["INDICES"];
-    auto uv_island_stiffness = scope_uv_island["STIFFNESS"];
-    auto uv_island_distance = scope_uv_island["DISTANCE"];
-    for (int i = 0; i < uv_island_indices.size(); i++) {
-      this->binding_uv_island.push_back({uv_island_indices[i].asUInt(),
-                                         uv_island_stiffness[i].asFloat(),
-                                         uv_island_distance[i].asFloat()});
+    if (!scope_binding["UV_ISLAND"]["INDICES"].empty()) {
+      LOG_WARN("{}: UV_ISLAND bindings are no longer supported and are ignored", path);
     }
 
     Json::Value scope_neighbor = scope_binding["NEIGHBOR"];

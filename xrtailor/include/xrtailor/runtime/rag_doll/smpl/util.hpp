@@ -125,9 +125,6 @@ inline void InvHomogeneous(Eigen::Ref<Eigen::Matrix<T, 3, 4, Option>> a) {
   a.template rightCols<1>() = -a.template leftCols<3>() * a.template rightCols<1>();
 }
 
-// Path resolve helper: return a valid path to file in data/
-std::string FindDataFile(const std::string& data_path);
-
 // Create color from integer
 Eigen::Vector3f AutoColor(size_t color_index);
 

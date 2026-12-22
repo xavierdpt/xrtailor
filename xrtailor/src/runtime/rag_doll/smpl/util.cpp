@@ -38,45 +38,6 @@ Gender ParseGender(std::string str) {
   return Gender::unknown;
 }
 
-std::string FindDataFile(const std::string& data_path) {
-  static const std::string kTestPath = "data/models/smplx/uv.txt";
-  static const int kMaxLevels = 3;
-  static std::string data_dir_saved = "../XRTailor/";
-  if (data_dir_saved == "\n") {
-    data_dir_saved.clear();
-    const char* env = std::getenv("SMPLX_DIR");
-    if (env != nullptr) {
-      // use environmental variable if exists and works
-      data_dir_saved = env;
-
-      // auto append slash
-      if (!data_dir_saved.empty() && data_dir_saved.back() != '/' &&
-          data_dir_saved.back() != '\\') {
-        data_dir_saved.push_back('/');
-      }
-
-      std::ifstream test_ifs(data_dir_saved + kTestPath);
-      if (!test_ifs) {
-        data_dir_saved.clear();
-      }
-    }
-
-    // else check current directory and parents
-    if (data_dir_saved.empty()) {
-      for (int i = 0; i < kMaxLevels; ++i) {
-        std::ifstream test_ifs(data_dir_saved + kTestPath);
-        if (test_ifs) {
-          break;
-        }
-        data_dir_saved.append("../");
-      }
-    }
-
-    data_dir_saved.append("data/");
-  }
-  return data_dir_saved + data_path;
-}
-
 Eigen::Vector3f AutoColor(size_t color_index) {
   static const Eigen::Vector3f kPalette[] = {
       Eigen::Vector3f{1.f, 0.2f, 0.3f},   Eigen::Vector3f{0.3f, 0.2f, 1.f},

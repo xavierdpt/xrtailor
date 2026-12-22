@@ -46,8 +46,6 @@ class Scene {
 
   void SpawnCameraAndLight(GameInstance* game);
 
-  void SpawnDebug(GameInstance* game);
-
   std::shared_ptr<Actor> SpawnDebugger(GameInstance* game);
 
   std::shared_ptr<Actor> SpawnWatchDogActor(GameInstance* game);

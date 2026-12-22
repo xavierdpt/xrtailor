@@ -328,8 +328,8 @@ int ClothSolverSMPL<ModelConfig, SequenceConfig>::AddObstacle(
 
   LOG_DEBUG("Register new buffer");
   obstacle_->RegisterNewBuffer(mesh->VBO());
-  LOG_DEBUG("Register new mesh, VBO {}, #verts {}, #faces {}, #uvs {}", mesh->VBO(),
-            mesh->Positions().size(), mesh->Indices().size() / 3, mesh->UVs().size());
+  LOG_DEBUG("Register new mesh, VBO {}, #verts {}, #faces {}", mesh->VBO(),
+            mesh->Positions().size(), mesh->Indices().size() / 3);
   obstacle_->RegisterNewMesh(mesh->Positions(), mesh->Indices(), h_edges, h_fe_indices,
                              prev_num_obstacle_vertices, false);
 

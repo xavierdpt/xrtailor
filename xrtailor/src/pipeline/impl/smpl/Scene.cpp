@@ -67,7 +67,6 @@ std::shared_ptr<Actor> SceneSMPL::SpawnCloth(GameInstance* game,
 
   MaterialProperty material_property;
   material_property.pre_rendering = [garment_id](Material* mat) {
-    mat->SetBool("material.useTexture", false);
     mat->SetVec3("material.frontFaceColor", front_face_colors[garment_id]);
     mat->SetVec3("material.backFaceColor", back_face_colors[garment_id]);
     mat->specular = 0.01f;
@@ -101,7 +100,6 @@ std::shared_ptr<Actor> SceneSMPL::SpawnObstacle(GameInstance* game, const std::s
   LOG_DEBUG("CreateActor");
   MaterialProperty material_property;
   material_property.pre_rendering = [](Material* mat) {
-    mat->SetBool("material.useTexture", false);
     mat->SetVec3("material.frontFaceColor", skin_color);
     mat->SetVec3("material.backFaceColor", skin_color);
   };
@@ -176,7 +174,6 @@ void SceneSMPL::SpawnObjectsFromSimulationConfig(GameInstance* game, std::string
     cloth_mesh->AddBindedVertices(EXTEND_MODE::NEIGHBOR, cloth_config_parser->binding_neighbor);
     cloth_mesh->AddBindedVertices(EXTEND_MODE::NONMANIFOLD_EDGES,
                                   cloth_config_parser->binding_nonmanifold_edges);
-    cloth_mesh->AddBindedVertices(EXTEND_MODE::UV_ISLAND, cloth_config_parser->binding_uv_island);
     cloth_mesh->ApplyBindings();
   }
 

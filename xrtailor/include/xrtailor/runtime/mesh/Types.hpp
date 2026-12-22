@@ -22,9 +22,8 @@ class TailorEdge
 
 class TailorFace
     : public vcg::Face<TailorUsedTypes, vcg::face::VertexRef, vcg::face::WedgeRealNormal3f,
-                       vcg::face::WedgeTexCoord2f, vcg::face::FFAdj, vcg::face::VFAdj,
-                       vcg::face::EFAdj, vcg::face::FEAdj, vcg::face::Color4b, vcg::face::Mark,
-                       vcg::face::BitFlags> {};
+                       vcg::face::FFAdj, vcg::face::VFAdj, vcg::face::EFAdj, vcg::face::FEAdj,
+                       vcg::face::Color4b, vcg::face::Mark, vcg::face::BitFlags> {};
 
 class TailorMesh : public vcg::tri::TriMesh<std::vector<TailorVertex>, std::vector<TailorEdge>,
                                             std::vector<TailorFace>> {};

@@ -19,8 +19,8 @@ Index ParseFaceIndex(const std::string& token) {
     }
   }
 
-  // decrement since indices in OBJ files are 1-based
-  return Index(indices[0] - 1, indices[1] - 1, indices[2] - 1);
+  // decrement since indices in OBJ files are 1-based, indices[1] (vt) is ignored
+  return Index(indices[0] - 1, indices[2] - 1);
 }
 
 MeshData MeshIO::Read(std::ifstream& in)
@@ -40,12 +40,6 @@ MeshData MeshIO::Read(std::ifstream& in)
       ss >> x >> y >> z;
 
       data.positions.emplace_back(x, y, z);
-
-    } else if (token == "vt") {
-      Scalar u, v;
-      ss >> u >> v;
-
-      data.uvs.emplace_back(u, v, 0);
 
     } else if (token == "vn") {
       Scalar x, y, z;
@@ -70,8 +64,8 @@ MeshData MeshIO::Read(std::ifstream& in)
       data.indices.push_back(face_indices);
     }
   }
-  LOG_TRACE("#VERTS={}, #FACES={}, #UVS={}, #NORMALS={}", data.positions.size(),
-            data.indices.size(), data.uvs.size(), data.normals.size());
+  LOG_TRACE("#VERTS={}, #FACES={}, #NORMALS={}", data.positions.size(),
+            data.indices.size(), data.normals.size());
   return data;
 }
 }  // namespace XRTailor

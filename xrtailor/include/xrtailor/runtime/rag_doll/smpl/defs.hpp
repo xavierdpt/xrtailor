@@ -29,7 +29,6 @@ using Index = uint32_t;
 using Points = Eigen::Matrix<Scalar, Eigen::Dynamic, 3, Eigen::RowMajor>;
 using PointsUVN = Eigen::Matrix<Scalar, Eigen::Dynamic, 8, Eigen::RowMajor>;
 using PointsRGB = Eigen::Matrix<Scalar, Eigen::Dynamic, 6, Eigen::RowMajor>;
-using Points2D = Eigen::Matrix<Scalar, Eigen::Dynamic, 2, Eigen::RowMajor>;
 
 using Matrix = Eigen::Matrix<Scalar, Eigen::Dynamic, Eigen::Dynamic, Eigen::RowMajor>;
 using Vector = Eigen::Matrix<Scalar, Eigen::Dynamic, 1>;

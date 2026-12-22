@@ -80,7 +80,6 @@ void RegisteredBuffer<T>::RegisterBuffer(GLuint vbo) {
 //		int idx = 3 * i + j;
 //		vertices[idx].x = node->x0;
 //		vertices[idx].n = node->n;
-//		vertices[idx].uv = vertex->uv;
 //	}
 //}
 __global__ void updateRenderingData_Kernel(const Node* const* nodes, RenderableVertex* vertices,
@@ -90,8 +89,6 @@ __global__ void updateRenderingData_Kernel(const Node* const* nodes, RenderableV
   // XXX: we employ single-precision float for rendering. Hence glm::vec3 is used here
   vertices[i].x = static_cast<glm::vec3>(node->x0);
   vertices[i].n = static_cast<glm::vec3>(node->n);
-  // TODO: map uv correctly
-  vertices[i].uv = glm::vec2(0);
 }
 
 PhysicsMesh::PhysicsMesh(std::shared_ptr<MemoryPool> memory_pool)
@@ -140,9 +137,7 @@ void PhysicsMesh::RegisterNewBuffer(GLuint vbo) {
 }
 
 void PhysicsMesh::RegisterNewMesh(const std::vector<Vector3>& positions,
-                                  //const std::vector<glm::vec2>& uvs,
                                   const std::vector<uint>& indices,
-                                  //const std::vector<uint>& uv_indices,
                                   const thrust::host_vector<uint>& h_edges,
                                   const thrust::host_vector<uint>& h_fe_indices,
                                   int submesh_vertex_offset, const bool& is_cloth) {
@@ -152,14 +147,11 @@ void PhysicsMesh::RegisterNewMesh(const std::vector<Vector3>& positions,
   std::cout << "Register new mesh" << std::endl;
 #endif  // PHYSICS_MESH_DEBUG_LOG
   thrust::device_vector<Vector3> d_x = positions;
-  //thrust::device_vector<glm::vec2> d_uv = uvs;
   thrust::device_vector<uint> d_x_indices = indices;
-  //thrust::device_vector<uint> d_uvIndices = uv_indices;
   thrust::device_vector<uint> d_edges = h_edges;
   thrust::device_vector<uint> d_feIndices = h_fe_indices;
 
   int n_nodes = d_x.size();
-  //int nVertices = d_uv.size();
   int n_faces = d_x_indices.size() / 3;
   int n_edges = h_edges.size() / 2;
 
@@ -206,13 +198,6 @@ void PhysicsMesh::RegisterNewMesh(const std::vector<Vector3>& positions,
   std::cout << "Create node done" << std::endl;
 #endif  // PHYSICS_MESH_DEBUG_LOG
   checkCudaErrors(cudaDeviceSynchronize());
-
-  //vertices.resize(vertices.size() + new_num_vertices);
-  //Vertex** verticesPointer = pointer(vertices);
-  //initializeVertices(pointer(d_uv), verticesPointer, m_memoryPool->createVertices(new_num_vertices),
-  //	m_vertex_offset, prev_num_vertices, new_num_vertices);
-  ////std::cout << "Create vertex done" << std::endl;
-  //checkCudaErrors(cudaDeviceSynchronize());
 
   edges.resize(edges.size() + new_num_edges);
   Edge** edges_pointer = pointer(edges);
@@ -385,20 +370,6 @@ __global__ void MapIndices_Kernel(Face** faces, uint* indices, int n_faces) {
   indices[i * 3 + 2] = face->nodes[2]->index;
 }
 
-//__global__ void mapUVIndices_Kernel
-//(
-//	Face** faces,
-//	uint* indices,
-//	int n_faces
-//)
-//{
-//	GET_CUDA_ID(i, n_faces);
-//
-//	const Face* face = faces[i];
-//	indices[i * 3 + 0] = face->vertices[0]->index;
-//	indices[i * 3 + 1] = face->vertices[1]->index;
-//	indices[i * 3 + 2] = face->vertices[2]->index;
-//}
 
 thrust::host_vector<uint> PhysicsMesh::HostIndices() {
   checkCudaErrors(cudaDeviceSynchronize());
@@ -413,20 +384,6 @@ thrust::host_vector<uint> PhysicsMesh::HostIndices() {
   return ans;
 }
 
-//thrust::host_vector<uint> PhysicsMesh::h_uv_indices()
-//{
-//	checkCudaErrors(cudaDeviceSynchronize());
-//
-//	int n_faces = faces.size();
-//	thrust::device_vector<uint> d_ans(n_faces * 3);
-//	CUDA_CALL(mapUVIndices_Kernel, n_faces)
-//		(pointer(faces), pointer(d_ans), n_faces);
-//
-//	thrust::host_vector<uint> ans = std::move(d_ans);
-//
-//	return ans;
-//
-//}
 
 __global__ void mapColors_Kernel(Node** nodes, uint* colors, int n_nodes) {
   GET_CUDA_ID(i, n_nodes);
