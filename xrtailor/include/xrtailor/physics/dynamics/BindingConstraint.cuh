@@ -39,6 +39,6 @@ class BindingConstraint {
   thrust::device_vector<Scalar> bind_distances;
 
   thrust::device_vector<BindingItem> bindings;
-  int n_bindings;
+  int n_bindings = 0;
 };
 }  // namespace XRTailor

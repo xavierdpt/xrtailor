@@ -92,7 +92,8 @@ __global__ void SolveBinding_Kernel(Node** cloth_nodes, Node** obstacle_nodes,
 }
 
 void BindingConstraint::Solve(Node** cloth_nodes, Node** obstacle_nodes) {
-  if (obstacle_nodes == NULL)
+  // Only the glTF pipeline generates bindings
+  if (obstacle_nodes == NULL || n_bindings == 0)
     return;
   CUDA_CALL(SolveBinding_Kernel, n_bindings)
   (cloth_nodes, obstacle_nodes, pointer(bindings), n_bindings);

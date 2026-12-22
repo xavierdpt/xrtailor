@@ -109,7 +109,8 @@ __global__ void ApplyDeltas_Kernel(Node** nodes, Vector3* deltas, int* delta_cou
 
   Scalar count = static_cast<Scalar>(delta_counts[id]);
   if (count > static_cast<Scalar>(0.0)) {
-    nodes[id]->x += deltas[id] / count * static_cast<Scalar>(d_params.relaxation_factor);
+    if (nodes[id]->inv_mass > EPSILON)  // edge collisions also push fixed vertices
+      nodes[id]->x += deltas[id] / count * static_cast<Scalar>(d_params.relaxation_factor);
     deltas[id] = Vector3(0);
     delta_counts[id] = 0;
   }

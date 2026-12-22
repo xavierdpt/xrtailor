@@ -58,6 +58,10 @@ __global__ void SolveVFDCD_Kernel(BasicDeviceBVH bvh_dev, Node** nodes, VFContac
                                   uint num_verts) {
   GET_CUDA_ID(idx, num_verts);
 
+  // Fixed vertices
+  if (nodes[idx]->inv_mass < EPSILON)
+    return;
+
   auto contact = contacts[idx];
 
   auto pred = nodes[idx]->x;
@@ -282,7 +286,7 @@ __global__ void SolveVFCCD_Kernel(BasicDeviceBVH bvh_dev, Node** nodes, RTContac
 
   const RTContact& contact = contacts[idx];
 
-  if (contact.index == -1)
+  if (contact.index == -1 || nodes[idx]->inv_mass < EPSILON)
     return;
 
   const Primitive& primitive = bvh_dev.objects[contact.index];

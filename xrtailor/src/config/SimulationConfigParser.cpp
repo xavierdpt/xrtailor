@@ -89,7 +89,8 @@ bool SimulationConfigParser::ParsePipelineUniversal(const Json::Value& root) {
   for (int i = 0; i < scope_obstacles.size(); i++) {
     Json::Value obstacle = scope_obstacles[i];
     const std::string& obj_path = obstacle["OBJ_PATH"].asString();
-    UniversalActorConfig config{UniversalActorType::CLOTH, obj_path, obj_path};
+    const std::string& name = GetFileNameFromPath(obj_path);
+    UniversalActorConfig config{UniversalActorType::OBSTACLE, name, obj_path};
     if (!obstacle["POSITION"].isNull()) {
       Json::Value raw_position = obstacle["POSITION"];
       config.position =
