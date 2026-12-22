@@ -84,10 +84,7 @@ filesystem::path GetHelperDirectory() {
 }
 
 filesystem::path GetShaderDirectory() {
-  filesystem::path res(Global::engine_config.asset_directory);
-  res.append("Shader");
-
-  return filesystem::absolute(res);
+  return filesystem::path(XRTAILOR_SHADER_DIR);
 }
 
 std::string GetFileNameFromPath(std::string path) {

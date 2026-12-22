@@ -3,7 +3,7 @@
 Goal: support solid colors only, and drop everything that exists for UV coordinates
 or image textures.
 
-Status: code and docs done. Two decisions are open, see the end.
+Status: code and docs done. One decision is open, see the end.
 
 ## Removed
 
@@ -13,6 +13,8 @@ Status: code and docs done. Two decisions are open, see the end.
 - **GPU vertex data**: `RenderableVertex` holds a position and a normal, 24 bytes
   instead of 32.
 - **Export**: Alembic and OBJ files no longer contain UVs.
+- **Shaders**: they are now in `xrtailor/shaders/`, without UV inputs or image textures,
+  see `google_drive.md`.
 - **Textures**: `Resource::LoadTexture`, the `useTexture` material flag and
   `3rd_party/stb_image`.
 - **SMPL**: loading of `uv.txt`.
@@ -64,9 +66,6 @@ Each was reproduced before the fix and checked after it.
 
 ## Open
 
-- **Shaders**: they are part of the downloaded asset pack, not of this repository, and
-  still declare unused UV inputs and a `useTexture` switch that is always off. Harmless.
-  Cleaning them means keeping our own copy of the shaders in the repository.
 - **Sleeve binding**: if the hoodies matter, `UV_ISLAND` can be replaced by an explicit
   list of vertices in the garment config, which needs no UVs. Only relevant if the SMPL
   pipeline is going to be used.

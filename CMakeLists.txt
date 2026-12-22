@@ -170,6 +170,11 @@ elseif(MSVC)
     )
 endif()
 
+# Shaders are loaded at run time from the source tree
+set_source_files_properties("${XRTAILOR_SOURCE_DIR}/utils/FileSystemUtils.cpp" PROPERTIES
+    COMPILE_DEFINITIONS "XRTAILOR_SHADER_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/xrtailor/shaders\""
+)
+
 target_link_libraries(${PROJECT_NAME} PRIVATE ${PLATFORM_LIBS} ${CUDA_LIBRARIES})
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
