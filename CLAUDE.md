@@ -1,5 +1,12 @@
 # XRTailor
 
+## Platform
+
+Linux only. Windows support does not need to be maintained. If anything
+Windows-related (`.bat` files, `_WIN32`/`MSVC` sections, Windows paths) ever causes
+an issue, delete it instead of fixing it. Until then, leave it alone: do not remove
+it preemptively.
+
 ## Building
 
 Build in Docker; the CUDA toolkit is not needed on the host:
