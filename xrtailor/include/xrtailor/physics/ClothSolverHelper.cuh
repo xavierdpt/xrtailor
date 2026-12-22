@@ -6,7 +6,6 @@
 
 #include <xrtailor/core/Common.cuh>
 #include <xrtailor/core/Common.hpp>
-#include <xrtailor/runtime/rag_doll/smpl/smplx.hpp>
 #include <xrtailor/core/DeviceHelper.cuh>
 #include <xrtailor/memory/Node.cuh>
 #include <xrtailor/physics/sdf/SDFCollider.cuh>
@@ -24,9 +23,6 @@ __device__ Vector3 ComputeFriction(Vector3 correction, Vector3 rel_vel);
 void QueryNearestBarycentricClothToObstacle(std::shared_ptr<PhysicsMesh> cloth,
                                             SkinParam* skin_params, std::shared_ptr<BVH> bvh);
 
-void UpdateObstaclePredicted(Node** nodes, smplx::Points src_points, const int tgt_count,
-                             Mat4& model_matrix, Scalar X_degree);
-
 void UpdateX(Node** nodes, Mat4 model_matrix, int n_nodes);
 
 void InitializePositions(std::shared_ptr<PhysicsMesh> physics_mesh, const int start, const int count,
@@ -39,9 +35,6 @@ void ApplyDeltas(Node** nodes, Vector3* deltas, int* delta_counts);
 void CollideParticles(Vector3* deltas, int* delta_counts, Node** nodes, CONST(uint*) neighbors);
 
 void Finalize(Node** nodes, const Scalar delta_time);
-
-void UpdateSkinnedVertices(std::shared_ptr<PhysicsMesh> physics_mesh,
-                           CONST(smplx::Scalar*) skinned_verts, Scalar X_degree);
 
 void UpdateVertices(Vector3* tgt_positions, std::shared_ptr<PhysicsMesh> physics_mesh);
 

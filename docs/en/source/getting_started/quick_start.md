@@ -13,45 +13,21 @@ This tutorial introduces how to run the *XRTailor* program.
 
 <!-- ### Structure -->
 
-Assets is an directory that contains necessary files for running *XRTailor*, e.g., garment templates, garment configurations, body models. The assets directory should follow the hierarchy below:
+Assets is an directory that contains necessary files for running *XRTailor*, e.g., garment templates and garment configurations. The assets directory should follow the hierarchy below:
 
 ```shell
 - Assets
     - Garment
-        - SMPLH                                               # SMPL and SMPLH share the same template
-            - Template                                        # draped garment meshes in canonical space
-                - upper_top_female.obj
-                - lower_long-skirt_female.obj
+        - JQR                                                 # character name, see CHARACTER_NAME
+            - Template                                        # draped garment meshes in rest pose
+                - lower_mid-skirt.obj
                 - ...
             - Config                                          # garment attributes, e.g., attached vertex indices
-                - upper_top_female.json
-                - lower_long-skirt_female.json
+                - lower_mid-skirt.json
                 - ...
-        - SMPLX
-        - JQR
-    - Body
-        - Model                                               # body models
-            - smpl
-                - SMPL_FEMALE.npz                             # model weights
-                - ...
-            - smplh
-                - ...
-            - smplx  
-                - ...                                     
-        - Template                                            
-            - SMPLH_female.obj                                # body mesh in canonical space
-            - SMPLH_mask.txt                                  # determines whether primitives are used to construct BVH
-            - SMPLX_female.obj
-            - SMPLX_mask.txt
-            - ...
-    - ...
 ```
 
 We provide example assets to test the pipeline, which can be downloaded from [XRTailor Assets](https://drive.google.com/file/d/1uIDpHj3IwgDJpAmNw_X30KlaJTOfRu4r/view?usp=sharing).
-
-### Getting SMPL Models
-
-Note that if you need to use smpl pipeline, you need to manually download the SMPL/SMPL+H/SMPL-X models. See [smpl models setup](https://github.com/sxyu/smplxpp/tree/master/data/models) for more details. The downloaded models should be put under ```Assets/Body/Model```.
 
 (md-download-binary)=
 
@@ -85,7 +61,7 @@ To run the simulation, you need to configure both engine config and simulation c
 }
 ```
 
-The simulation config differs when you run different pipelines and solver modes. We provide some simulation config examples, see [smpl pipeline example](https://github.com/openxrlab/xrtailor/tree/main/examples/smpl/), [gltf pipeline example](https://github.com/openxrlab/xrtailor/tree/main/examples/gltf/) and [universal pipeline example](https://github.com/openxrlab/xrtailor/tree/main/examples/universal/) for more details.
+The simulation config differs when you run different pipelines and solver modes. We provide some simulation config examples, see [gltf pipeline example](https://github.com/openxrlab/xrtailor/tree/main/examples/gltf/) and [universal pipeline example](https://github.com/openxrlab/xrtailor/tree/main/examples/universal/) for more details.
 
 There are plenty of tunable parameters in engine config and simulation config, see [engine config example](./engine_config_example.md) and [simulation config example](./simulation_config_example.md) for more details.
 
@@ -125,7 +101,7 @@ To run the simulation, you need to configure both engine config and simulation c
 }
 ```
 
-The simulation config differs when you run different pipelines and solver modes. We provide some simulation config examples, see [smpl pipeline example](https://github.com/openxrlab/xrtailor/tree/main/examples/smpl/), [gltf pipeline example](https://github.com/openxrlab/xrtailor/tree/main/examples/gltf/) and [universal pipeline example](https://github.com/openxrlab/xrtailor/tree/main/examples/universal/) for more details.
+The simulation config differs when you run different pipelines and solver modes. We provide some simulation config examples, see [gltf pipeline example](https://github.com/openxrlab/xrtailor/tree/main/examples/gltf/) and [universal pipeline example](https://github.com/openxrlab/xrtailor/tree/main/examples/universal/) for more details.
 
 There are plenty of tunable parameters in engine config and simulation config, see [engine config example](./engine_config_example.md) and [simulation config example](./simulation_config_example.md) for more details.
 

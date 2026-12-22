@@ -17,40 +17,6 @@
 namespace XRTailor {
 class Resource {
  public:
-  static std::vector<uint> LoadMask(const std::string& body_model) {
-    filesystem::path full_path(GetBodyTemplateDirectory());
-
-    std::string mask_name = "";
-    if (body_model == "SMPL" || body_model == "SMPLH") {
-      mask_name += "SMPLH";
-    } else {
-      mask_name += "SMPLX";
-    }
-
-    mask_name += "_mask.txt";
-    full_path.append(mask_name);
-
-    LOG_TRACE("Load mask from: {}", full_path.string());
-    std::string mask_code;
-    std::ifstream file;
-    file.exceptions(std::ifstream::failbit | std::ifstream::badbit);
-    try {
-      file.open(full_path.string());
-      std::stringstream mask_stream;
-      mask_stream << file.rdbuf();
-      file.close();
-      mask_code = mask_stream.str();
-    } catch (std::ifstream::failure& e) {
-      LOG_ERROR("Mask::FILE_NOT_SUCCESFULLY_READ: {}", e.what());
-      exit(TAILOR_EXIT::MASK_READ_ERROR);
-    }
-    std::vector<uint> res;
-    for (auto& val : mask_code) {
-      res.push_back(int(val - '0'));
-    }
-    return res;
-  }
-
   static std::shared_ptr<Mesh> LoadMeshDataAndBuildStructure(const std::string& filepath,
                                                              uint ID = -1) {
     LOG_DEBUG("Load mesh from: {}", filepath);

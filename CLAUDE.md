@@ -46,7 +46,7 @@ scripts/docker_run.sh --headless examples/gltf/simulation_conf_gltf.json
 ```
 
 - `--frames` only affects configs with `NUM_FRAMES` (the universal pipeline).
-- The glTF and SMPL examples need assets, downloaded to `Assets/` on first use, see
+- The glTF example needs assets, downloaded to `Assets/` on first use, see
   `google_drive.md`. The universal example needs none. Alembic results, logs
   and the generated configs go to `output/`. Both are ignored by git.
 - The script maps the `H:/OpenXRLab/...` paths of the example configs to this
@@ -56,8 +56,6 @@ scripts/docker_run.sh --headless examples/gltf/simulation_conf_gltf.json
   the script passes the device nodes and the host's driver libraries itself.
 - The first run takes about 30 s longer while the driver compiles the kernels for
   the GPU. They are cached in `output/.cuda-cache`.
-- The SMPL example also needs body models that must be downloaded manually, see
-  `docs/en/source/getting_started/quick_start.md`.
 
 ## Disk space
 

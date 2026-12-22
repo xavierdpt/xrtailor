@@ -11,8 +11,6 @@ namespace XRTailor {
 SimulationConfigParser::SimulationConfigParser() = default;
 
 int ParsePipelineType(const Json::Value& root) {
-  if (!root["PIPELINE_SMPL"].isNull())
-    return PIPELINE::PIPELINE_SMPL;
   if (!root["PIPELINE_GLTF"].isNull())
     return PIPELINE::PIPELINE_GLTF;
   if (!root["PIPELINE_UNIVERSAL"].isNull())
@@ -29,33 +27,6 @@ int ParseSolverModeType(const Json::Value& root) {
 
   return SOLVER_MODE::UNKNOWN;
 }
-
-bool SimulationConfigParser::ParsePipelineSMPL(const Json::Value& root) {
-  Json::Value scope_smpl = root["PIPELINE_SMPL"];
-  Json::Value cloth_styles = scope_smpl["CLOTH_STYLES"];
-  if (!cloth_styles.isArray() || cloth_styles.empty()) {
-    LOG_ERROR("Cloth styles must be an non-empty vector of type string.");
-    return false;
-  }
-  for (int i = 0; i < cloth_styles.size(); i++) {
-    this->smpl_pipeline_settings.cloth_styles.push_back(cloth_styles[i].asString());
-  }
-  this->smpl_pipeline_settings.npz_path = scope_smpl["NPZ_PATH"].asString();
-  this->smpl_pipeline_settings.body_model = scope_smpl["BODY_MODEL"].asString();
-  this->smpl_pipeline_settings.num_lerped_frames = scope_smpl["NUM_LERPED_FRAMES"].asInt();
-  if (!scope_smpl["ENABLE_POSE_BLENDSHAPE"].isNull()) {
-    this->smpl_pipeline_settings.enable_pose_blendshape =
-        scope_smpl["ENABLE_POSE_BLENDSHAPE"].asBool();
-  }
-
-  if (!scope_smpl["ENABLE_COLLISION_FILTER"].isNull()) {
-    this->smpl_pipeline_settings.enable_collision_filter =
-        scope_smpl["ENABLE_COLLISION_FILTER"].asBool();
-  }
-
-  return true;
-}
-
 
 bool SimulationConfigParser::ParsePipelineGLTF(const Json::Value& root) {
   Json::Value scope_gltf = root["PIPELINE_GLTF"];
@@ -366,11 +337,6 @@ bool SimulationConfigParser::LoadFromJson(const std::string& path) {
   pipeline_type = ParsePipelineType(root);
   LOG_DEBUG("{}", pipeline_type);
   switch (pipeline_type) {
-    case PIPELINE::PIPELINE_SMPL: {
-      if (!ParsePipelineSMPL(root))
-        return false;
-      break;
-    }
     case PIPELINE::PIPELINE_GLTF: {
       if (!ParsePipelineGLTF(root))
         return false;
@@ -420,11 +386,6 @@ bool SimulationConfigParser::LoadFromJson(const std::string& path) {
 
 void SimulationConfigParser::Apply() {
   switch (this->pipeline_type) {
-    case PIPELINE::PIPELINE_SMPL: {
-      Global::sim_config.smpl = smpl_pipeline_settings;
-      Global::sim_params.num_lerped_frames = smpl_pipeline_settings.num_lerped_frames;
-      break;
-    }
     case PIPELINE::PIPELINE_GLTF: {
       Global::sim_config.gltf = gltf_pipeline_settings;
       Global::sim_params.num_lerped_frames = gltf_pipeline_settings.num_lerped_frames;

@@ -12,21 +12,6 @@
 #endif  //
 
 namespace XRTailor {
-filesystem::path GetClothTemplateDirectorySMPL() {
-  filesystem::path res(Global::engine_config.asset_directory);
-  const std::string& body_model = Global::sim_config.smpl.body_model;
-  res.append("Garment");
-  if (body_model == "SMPL" || body_model == "SMPLH") {
-    res.append("SMPLH");  // smpl and smplh shares the same template
-  } else {
-    res.append(body_model);
-  }
-
-  res.append("Template");
-
-  return filesystem::absolute(res);
-}
-
 filesystem::path GetClothTemplateDirectoryGLTF(std::string character_id) {
   filesystem::path res(Global::engine_config.asset_directory);
   res.append("Garment");
@@ -36,42 +21,11 @@ filesystem::path GetClothTemplateDirectoryGLTF(std::string character_id) {
   return filesystem::absolute(res);
 }
 
-filesystem::path GetClothConfigDirectorySMPL() {
-  filesystem::path res(Global::engine_config.asset_directory);
-  res.append("Garment");
-  const std::string& body_model = Global::sim_config.smpl.body_model;
-  if (body_model == "SMPL" || body_model == "SMPLH") {
-    res.append("SMPLH");
-  } else {
-    res.append(body_model);
-  }
-
-  res.append("Config");
-
-  return filesystem::absolute(res);
-}
-
 filesystem::path GetClothConfigDirectoryGLTF(std::string character_id) {
   filesystem::path res(Global::engine_config.asset_directory);
   res.append("Garment");
   res.append(character_id);
   res.append("Config");
-
-  return filesystem::absolute(res);
-}
-
-filesystem::path GetBodyTemplateDirectory() {
-  filesystem::path res(Global::engine_config.asset_directory);
-  res.append("Body");
-  res.append("Template");
-
-  return filesystem::absolute(res);
-}
-
-filesystem::path GetBodyModelDirectory() {
-  filesystem::path res(Global::engine_config.asset_directory);
-  res.append("Body");
-  res.append("Model");
 
   return filesystem::absolute(res);
 }

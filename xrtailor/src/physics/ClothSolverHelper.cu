@@ -47,9 +47,9 @@ __global__ void QueryNearestBarycentricClothToObstacle_Kernel(Node** nodes,
   skin_params[i].idx0 = bvh_dev.objects[hit_idx].idx1;
   skin_params[i].idx1 = bvh_dev.objects[hit_idx].idx2;
   skin_params[i].idx2 = bvh_dev.objects[hit_idx].idx3;
-  skin_params[i].u = static_cast<smplx::Scalar>(hit_u);
-  skin_params[i].v = static_cast<smplx::Scalar>(hit_v);
-  skin_params[i].w = static_cast<smplx::Scalar>(hit_w);
+  skin_params[i].u = static_cast<float>(hit_u);
+  skin_params[i].v = static_cast<float>(hit_v);
+  skin_params[i].w = static_cast<float>(hit_w);
 }
 
 void QueryNearestBarycentricClothToObstacle(std::shared_ptr<PhysicsMesh> cloth,
@@ -62,38 +62,6 @@ void QueryNearestBarycentricClothToObstacle(std::shared_ptr<PhysicsMesh> cloth,
   CUDA_CALL(QueryNearestBarycentricClothToObstacle_Kernel, n_cloth_nodes)
   (pointer(cloth->nodes), bvh_dev, skin_params, n_cloth_nodes);
   CUDA_CHECK_LAST();
-}
-
-__host__ Mat4 RotateX(Mat4& target, const Scalar& degree) {
-  return glm::rotate(target, glm::radians(degree), Vector3(1, 0, 0));
-}
-
-__global__ void UpdateObstaclePredicted_Kernel(Node** nodes, smplx::Scalar* src_positions,
-                                               Mat4 model_matrix, Mat4 align_matrix, int n_nodes) {
-  GET_CUDA_ID(i, n_nodes);
-
-  Vector3 src_position(static_cast<Scalar>(src_positions[i * 3]),
-                       static_cast<Scalar>(src_positions[i * 3 + 1]),
-                       static_cast<Scalar>(src_positions[i * 3 + 2]));
-  nodes[i]->x = model_matrix * align_matrix * Vector4(src_position, 1);
-}
-
-void UpdateObstaclePredicted(Node** nodes, smplx::Points src_points, const int tgt_count,
-                             Mat4& model_matrix, Scalar X_degree) {
-  smplx::Scalar* src_positions = nullptr;
-  cudaMalloc((void**)&src_positions, src_points.size() * sizeof(smplx::Scalar));
-  cudaMemcpy(src_positions, src_points.data(), src_points.size() * sizeof(smplx::Scalar),
-             cudaMemcpyHostToDevice);
-  // Due to different coordinate system, all AMASS dada are rotated 90 degs
-  // CCW on x-axis; we undo this rotation using the model matrix
-  Mat4 target = Mat4(1);
-  Mat4 align_matrix = RotateX(target, X_degree);
-
-  CUDA_CALL(UpdateObstaclePredicted_Kernel, tgt_count)
-  (nodes, src_positions, model_matrix, align_matrix, tgt_count);
-  CUDA_CHECK_LAST();
-
-  cudaFree(src_positions);
 }
 
 __global__ void updateX_Kernel(Node** nodes, Mat4 model_matrix, int n_nodes) {
@@ -233,23 +201,6 @@ void Finalize(Node** nodes, const Scalar delta_time) {
   CUDA_CALL(Finalize_Kernel, h_params.num_particles)
   (nodes, delta_time);
   CUDA_CHECK_LAST();
-}
-
-__global__ void UpdateSkinnedVertex_Kernel(Node** nodes, CONST(smplx::Scalar*) skinned_verts,
-                                           const unsigned int n_nodes, Mat4 align_matrix) {
-  GET_CUDA_ID(id, n_nodes);
-  Vector3 skinned_vertex = align_matrix * Vector4(static_cast<Scalar>(skinned_verts[id * 3]),
-                                                 static_cast<Scalar>(skinned_verts[id * 3 + 1]),
-                                                 static_cast<Scalar>(skinned_verts[id * 3 + 2]), 1);
-  nodes[id]->x0 = skinned_vertex;
-}
-
-void UpdateSkinnedVertices(std::shared_ptr<PhysicsMesh> physics_mesh,
-                           CONST(smplx::Scalar*) skinned_verts, Scalar X_degree) {
-  int n_cloth_nodes = physics_mesh->nodes.size();
-  Mat4 align_martrix = MathFunctions::RotateX(Mat4(1), X_degree);
-  CUDA_CALL(UpdateSkinnedVertex_Kernel, n_cloth_nodes)
-  (pointer(physics_mesh->nodes), skinned_verts, n_cloth_nodes, align_martrix);
 }
 
 __global__ void UpdatePredicted_Kernel(Vector3* tgt_positions, Node** src_nodes) {

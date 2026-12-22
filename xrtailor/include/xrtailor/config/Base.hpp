@@ -12,7 +12,7 @@ enum EXTEND_MODE : int { BOUNDARY, NEIGHBOR, NONMANIFOLD_EDGES };
 
 enum SOLVER_MODE : int { QUALITY, SWIFT, UNKNOWN };
 
-enum PIPELINE : int { PIPELINE_SMPL, PIPELINE_GLTF, PIPELINE_UNIVERSAL, PIPELINE_UNKNOWN };
+enum PIPELINE : int { PIPELINE_GLTF, PIPELINE_UNIVERSAL, PIPELINE_UNKNOWN };
 
 enum EXPORT_FORMAT : int { ALEMBIC, OBJ_SEQUENCE };
 
@@ -63,16 +63,6 @@ struct ParticleCollisionSettings {
   bool enable_self_collision{true};
   float particle_diameter{1.3f};
   float hash_cell_size{1.5f};
-};
-
-struct SMPLPipelineSettings {
-  std::vector<std::string> cloth_styles;
-  std::string npz_path;
-  std::string body_model;
-  int num_lerped_frames;
-  bool enable_pose_blendshape{false};
-  bool enable_collision_filter{false};
-  float amass_x_rotation{-90.0f};
 };
 
 struct GLTFPipelineSettings {

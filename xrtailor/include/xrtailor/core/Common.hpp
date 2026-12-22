@@ -113,7 +113,6 @@ struct SimParams {
   float scr HOST_INIT(0.002f);
   float radius HOST_INIT(0.002f);
 
-  uint frame_rate HOST_INIT(60);
 
   void OnDebuggerGUI() {
     IMGUI_LEFT_LABEL(ImGui::SliderFloat, "Player Speed", &player_speed, 0.01f, 1.0f);
@@ -189,7 +188,6 @@ struct EngineConfig {
 };
 
 struct SimConfig {
-  SMPLPipelineSettings smpl;
   GLTFPipelineSettings gltf;
   UniversalPipelineSettings universal;
   AnimationSettings animation;

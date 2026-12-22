@@ -5,7 +5,7 @@
 
 Simulation config is a set of parameters that illustrate the composition of scene and describe how cloth behaves. It is composed of 3 parts:
 
-- pipeline: which pipeline to use. There are 3 pipelines by default: smpl, gltf and universal.
+- pipeline: which pipeline to use. There are 2 pipelines by default: gltf and universal.
 
 - animation: animation settings, e.g., whether record animations, export format, etc.
 
@@ -37,16 +37,6 @@ A simulation config should follow the structure as shown below:
 (md-detailed-description)=
 
 ## Pipeline
-
-### SMPL
-
-|PARAM|FIELD|TYPE|DEFAULT VALUE|DESCRIPTION|
-| :-----: | ----- | ----- | ----- | ----- |
-|CLOTH\_STYLES|Required|vector<string>|\-|Name of clothes in assets to be simulated.|
-|NPZ\_PATH|Required|string|\-|Path to body motion in npz format.|
-|BODY\_MODEL|Required|string|\-|The body model used for simulation, e.g., SMPL, SMPLH, SMPLX.|
-|NUM\_LERPED\_FRAMES| Optional | int | 0 | Number of frames that transform character from rest-pose to motion.|
-|ENABLE\_COLLISION\_FILTER|Optional|bool|false| The collision of hands and head will be ignored when set to True.|
 
 ### GLTF
 

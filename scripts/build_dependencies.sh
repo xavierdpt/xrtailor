@@ -17,9 +17,6 @@ declare -A DEPS=(
     ["imath"]="-DBUILD_DOCS=OFF"
     ["alembic"]="-DImath_DIR=../../../install/Imath/lib/cmake/Imath"
     ["jsoncpp"]="-DCMAKE_PROJECT_INCLUDE=../../scripts/cxx17.cmake"
-    ["zlib"]=""
-    ["cnpy"]="-DCMAKE_PREFIX_PATH=../../install/zlib \
-              -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
     ["spdlog"]="-DCMAKE_CXX_STANDARD=17 -DSPDLOG_BUILD_EXAMPLE=OFF"
 )
 
@@ -104,8 +101,6 @@ declare -a BUILD_ORDER=(
     "imath"
     "alembic"
     "jsoncpp"
-    "zlib"
-    "cnpy"
     "spdlog"
 )
 

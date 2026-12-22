@@ -76,7 +76,5 @@ class ObstacleObjectBase : public Component {
   uint index_offset_ = 0;
 
   uint obstacle_id_ = 0;
-
-  std::vector<uint> mask_;
 };
 }  // namespace XRTailor

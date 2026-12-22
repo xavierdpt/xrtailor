@@ -1,7 +1,6 @@
 # Build From Source
 
 - [Download Dependencies](md-download-dependencies)
-- [Windows](md-windows)
 - [Linux](md-linux)
 
 Building *XRTailor* from source is a non-trivial task. We recommend using our binary distribution, which can be downloaded from release page.
@@ -14,9 +13,7 @@ The following third party libraries are required:
 
 ```text
 alembic: for data exchange
-cnpy: for loading .npz files
 cxxopts: for command line option parsing
-eigen: for linear algebrea
 glad: OpenGL interface
 glfw: for OpenGL context, mouse/keyboard event, etc.
 glm: for 3D mathematics
@@ -26,7 +23,6 @@ jsoncpp: for json formating
 spdlog: for logging
 tinygltf: for gltf loading
 vcglib: for triangle meshes manipulation
-zlib: for data compression
 ```
 
 
@@ -45,44 +41,6 @@ git submodule update --init --recursive
 ```
 
 This will automatically fetch and initialize all required submodules.
-
-(md-windows)=
-
-## Windows
-
-### System Requirements
-
-We built our system using the configuration below:
-
-```
-Operation System: Windows 10
-Visual Studio version: Visual Studio 2019
-Windows SDK version: 10.0.19041.0
-Nvidia driver version: 528.49
-CUDA version: 11.3
-cmake version: 3.31.1
-```
-
-### Install Dependencies
-
-First, make sure that you have cmake installed. Then, change the working directory to ```${PROJECT_ROOT}```. Install 3rd party libraries utilizing the following script:
-
-```shell
-./scripts/build_dependencies.bat
-```
-
-This will automatically compile and install 3rd party libraries used by XRTailor. The dependencies will be installed under ```${PROJECT_ROOT}\install\```.
-
-### Build
-
-Once you have all dependencies successfully installed, change the current working directory to project root and build the project:
-
-```shell
-cmake -S . -B build -G "Visual Studio 16 2019"
-cmake --build build --config Release
-```
-
-If everything is OK, you should see ```XRTailor.exe``` on ```${PROJECT_ROOT}\build\bin\Release```.
 
 (md-linux)=
 

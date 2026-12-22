@@ -122,17 +122,15 @@ configure_file(
 
 set(DEPENDENCY_INCLUDE_DIRS
     "${INSTALL_DIR}/alembic/include"
-    "${INSTALL_DIR}/cnpy/include"
     "${INSTALL_DIR}/glfw/include"
     "${INSTALL_DIR}/imath/include/Imath"
     "${INSTALL_DIR}/jsoncpp/include"
     "${INSTALL_DIR}/spdlog/include"
-    "${INSTALL_DIR}/zlib/include"
     "${VENDOR_DIR}/glm"
     "${VENDOR_DIR}/glad/include"
     "${VENDOR_DIR}/cxxopts/include"
-    "${VENDOR_DIR}/eigen"
     "${VENDOR_DIR}/vcglib"
+    "${VENDOR_DIR}/vcglib/eigenlib"
     "${VENDOR_DIR}/tinygltf"
     "${VENDOR_DIR}/cuda"
     "${IMGUI_DIR}"
@@ -149,24 +147,20 @@ target_include_directories(${PROJECT_NAME}
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     set(PLATFORM_LIBS
         "${INSTALL_DIR}/alembic/lib/libAlembic.so"
-        "${INSTALL_DIR}/cnpy/lib/libcnpy.a"
         "${INSTALL_DIR}/glfw/lib/libglfw3.a"
         "${INSTALL_DIR}/imath/lib/libImath-3_2.so"
         "${INSTALL_DIR}/jsoncpp/lib/libjsoncpp.a"
         "${INSTALL_DIR}/spdlog/lib/libspdlog.a"
-        "${INSTALL_DIR}/zlib/lib/libz.a"
         pthread
         stdc++fs
     )
 elseif(MSVC)
     set(PLATFORM_LIBS
         "${INSTALL_DIR}/alembic/lib/Alembic.lib"
-        "${INSTALL_DIR}/cnpy/lib/cnpy.lib"
         "${INSTALL_DIR}/glfw/lib/glfw3.lib"
         "${INSTALL_DIR}/Imath/lib/Imath-3_2.lib"
         "${INSTALL_DIR}/jsoncpp/lib/jsoncpp.lib"
         "${INSTALL_DIR}/spdlog/lib/spdlog.lib"
-        "${INSTALL_DIR}/zlib/lib/zlib.lib"
     )
 endif()
 

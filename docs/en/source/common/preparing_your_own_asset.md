@@ -6,7 +6,7 @@
 - [Setup Annotations](md-setup-annotation)
 - [Test The Pipeline](md-test-the-pipeline)
 
-This guide demonstrates how to create custom garment assets from scratch and integrate them into the simulation pipeline. We use the SMPL pipeline as an example throughout this tutorial.
+This guide demonstrates how to create custom garment assets from scratch and integrate them into the simulation pipeline. It applies to the glTF pipeline. The screenshots were made with another body model, but the steps are the same.
 
 (md-overview)=
 
@@ -37,9 +37,9 @@ This section covers the process of creating a garment mesh from scratch using Ma
 
 ### Setup Mannequin
 
-In XRTailor, all clothing deformations under different body shapes and poses are synthesized based on a shared garment template. The space where this template resides is called the **canonical space**. Since SMPL's human pose in the canonical space appears in T-pose form (θ=0, β=0), we define the garment under this state as the template.
+In XRTailor, a garment is modeled once, on the character in its rest pose. This mesh is the garment template.
 
-To generate a garment template, a mannequin should be imported into Marvelous Designer first. The required mannequin can be found in the [XRTailor Assets](https://drive.google.com/file/d/1uIDpHj3IwgDJpAmNw_X30KlaJTOfRu4r/view?usp=sharing) under `Assets/Body/Template`.
+To generate a garment template, a mannequin should be imported into Marvelous Designer first. Use your character in its rest pose, exported as an `.obj` file.
 
 #### Import Settings
 
@@ -71,12 +71,7 @@ Notice that there exists penetration between the avatar and the ground plane. To
   <p><em>Ground collision settings</em></p>
 </div>
 
-#### Body Model Considerations
-
-Since body meshes vary across genders and body models, garment templates must be created separately for each body model and gender combination:
-
-- **SMPL and SMPL-H**: These bodies can be perfectly aligned in T-pose, eliminating the need for duplicate construction
-- **SMPL-X**: Exhibits differences in T-pose (including mesh topology and global translation) compared to SMPL and SMPL-H, requiring separate templates
+Garment templates must be created separately for each character.
 
 ### Sewing Pattern Design & Draping
 
@@ -142,21 +137,20 @@ XRTailor requires specific metadata to make garment assets functional in the sim
 
 ### Style
 
-The `STYLE` field must follow the `{PART}_{TYPE}_{GENDER}` naming convention:
+The `STYLE` field must follow the `{PART}_{TYPE}` naming convention:
 
 | COMPONENT | DESCRIPTION | EXAMPLES |
 |-----------|-------------|----------|
 | **PART** | Body region covered by the garment | `upper`, `lower`, `full` |
 | **TYPE** | Specific garment name | `hoody`, `shirt`, `mid-skirt`, `long-straight` |
-| **GENDER** | Target gender | `male`, `female`, `neutral` |
 
 Here are some style examples:
 
 | PART | DESCRIPTION | EXAMPLE TYPE | EXAMPLE STYLE |
 |:-----:|-------------|--------------|---------------|
-| `upper` | Upper body garment | hoody, shirt | `upper_hoody_female`, `upper_shirt_neutral` |
-| `lower` | Lower body garment | mid-skirt, long-straight | `lower_mid-skirt_female`, `lower_long-straight_male` |
-| `full` | Full-body outfit | shift, drop-waist | `full_shift_female`, `full_drop-waist_neutral` |
+| `upper` | Upper body garment | hoody, shirt | `upper_hoody`, `upper_shirt` |
+| `lower` | Lower body garment | mid-skirt, long-straight | `lower_mid-skirt`, `lower_long-straight` |
+| `full` | Full-body outfit | shift, drop-waist | `full_shift`, `full_drop-waist` |
 
 ### Binding
 
@@ -228,15 +222,15 @@ Export the mesh as an `.obj` file with the following settings:
 
 
 
-The exported mesh file should be named as `{PART}_{TYPE}_{GENDER}.obj` and placed in the appropriate assets folder:
+The exported mesh file should be named as `{PART}_{TYPE}.obj` and placed in the appropriate assets folder:
 
 ```
-Assets/Garment/${BODY_MODEL}/Template/{PART}_{TYPE}_{GENDER}.obj
+Assets/Garment/${CHARACTER_NAME}/Template/{PART}_{TYPE}.obj
 ```
 
-**Example**: For a garment with style `upper_tshirt_female` and body model `SMPL(H)`:
+**Example**: For a garment with style `upper_tshirt` and character `JQR`:
 ```
-Assets/Garment/SMPLH/Template/upper_tshirt_female.obj
+Assets/Garment/JQR/Template/upper_tshirt.obj
 ```
 
 #### Configuration File Creation
@@ -244,12 +238,12 @@ Assets/Garment/SMPLH/Template/upper_tshirt_female.obj
 Create a corresponding JSON configuration file:
 
 ```
-Assets/Garment/${BODY_MODEL}/Config/{PART}_{TYPE}_{GENDER}.json
+Assets/Garment/${CHARACTER_NAME}/Config/{PART}_{TYPE}.json
 ```
 
 **Example**: For the same garment:
 ```
-Assets/Garment/SMPLH/Config/upper_tshirt_female.json
+Assets/Garment/JQR/Config/upper_tshirt.json
 ```
 
 ### Configuration File Structure
@@ -258,7 +252,7 @@ The configuration file contains all the metadata required for simulation. Here's
 
 ```json
 {
-    "STYLE": "upper_tshirt_female",
+    "STYLE": "upper_tshirt",
     "MASS": 1.0,
     "ATTACHED_INDICES": [2443],
     "BINDING": {
@@ -294,7 +288,7 @@ The configuration file contains all the metadata required for simulation. Here's
 
 | PARAMETER | TYPE | DESCRIPTION | RANGE |
 |-----------|------|-------------|-------|
-| `STYLE` | String | Garment style following naming convention | `{PART}_{TYPE}_{GENDER}` |
+| `STYLE` | String | Garment style following naming convention | `{PART}_{TYPE}` |
 | `MASS` | Float | Vertex mass for simulation | > 0 |
 | `ATTACHED_INDICES` | Array | LRA reference point indices | Vertex indices |
 | `INDICES` | Array | Marker point vertex indices | Vertex indices |
@@ -310,8 +304,8 @@ The configuration file contains all the metadata required for simulation. Here's
 
 Before testing, double-check that both files are properly placed:
 
-1. **Mesh file**: `Assets/Garment/${BODY_MODEL}/Template/{PART}_{TYPE}_{GENDER}.obj`
-2. **Configuration file**: `Assets/Garment/${BODY_MODEL}/Config/{PART}_{TYPE}_{GENDER}.json`
+1. **Mesh file**: `Assets/Garment/${CHARACTER_NAME}/Template/{PART}_{TYPE}.obj`
+2. **Configuration file**: `Assets/Garment/${CHARACTER_NAME}/Config/{PART}_{TYPE}.json`
 
 (md-test-the-pipeline)=
 
@@ -325,17 +319,17 @@ To use the newly created garment asset, update the `CLOTH_STYLES` field in your 
 
 ```json
 {
-    "PIPELINE_SMPL": {
-        "CLOTH_STYLES": ["{PART}_{TYPE}_{GENDER}"]
+    "PIPELINE_GLTF": {
+        "CLOTH_STYLES": ["{PART}_{TYPE}"]
     }
 }
 ```
 
-**Example**: For a female t-shirt:
+**Example**: For a t-shirt:
 ```json
 {
-    "PIPELINE_SMPL": {
-        "CLOTH_STYLES": ["upper_tshirt_female"]
+    "PIPELINE_GLTF": {
+        "CLOTH_STYLES": ["upper_tshirt"]
     }
 }
 ```

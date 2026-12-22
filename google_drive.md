@@ -3,14 +3,14 @@
 Goal: build and run XRTailor without the asset pack hosted on the original authors'
 Google Drive.
 
-Status: done for the universal example. The glTF and SMPL examples still need the pack.
+Status: done for the universal example. The glTF example still needs its skirt from the pack.
 
 ## Situation
 
 - The pack is `Assets.zip` (8 MB, 28 MB unpacked), linked from
   `docs/en/source/getting_started/quick_start.md`:
   https://drive.google.com/file/d/1uIDpHj3IwgDJpAmNw_X30KlaJTOfRu4r/view
-- `scripts/docker_run.sh` downloads it when a glTF or SMPL config is run and
+- `scripts/docker_run.sh` downloads it when a glTF config is run and
   `Assets/` does not exist, and checks its
   SHA-256 checksum. If the file is replaced, the script stops with an error.
 - `Assets/` is ignored by git, so changes made there are not versioned.
@@ -26,8 +26,7 @@ Status: done for the universal example. The glTF and SMPL examples still need th
 | `Helper/` | Nothing any more, it was a marker showing where the light is |
 | `DroidSans.ttf` | Nothing any more, the font built into ImGui is used |
 | `Garment/JQR/` | glTF example (skirt) |
-| `Garment/SMPLH/`, `Garment/SMPLX/` | SMPL pipeline |
-| `Body/Template/` | SMPL pipeline (meshes and masks) |
+| `Garment/SMPLH/`, `Garment/SMPLX/`, `Body/` | Nothing any more, the SMPL pipeline was removed |
 
 ### Shaders
 
@@ -52,15 +51,14 @@ copies.
 1. **Shaders**: included in the repository.
 2. **Font**: the one built into ImGui is used.
 3. **Light marker**: removed, the lighting is unchanged.
-4. **`docker_run.sh`**: only downloads the pack for the glTF and SMPL pipelines.
+4. **`docker_run.sh`**: only downloads the pack for the glTF pipeline.
+5. **SMPL pipeline**: removed, with its garments and body meshes.
 
 Tested by running the universal example without an `Assets/` folder.
 
 ## Open
 
 - **glTF example**: keep downloading the skirt, or replace it with a garment of our own?
-- **SMPL pipeline**: is it going to be used? It also needs body models that are not in the
-  pack and have their own non-commercial license.
 - **Headless without graphics**: simulating without OpenGL would remove the need for
   shaders and for a screen in that mode. This is a larger change, because the simulation
   shares its mesh data with OpenGL buffers.

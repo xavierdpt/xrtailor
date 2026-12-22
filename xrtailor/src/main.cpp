@@ -11,7 +11,6 @@
 
 #include <xrtailor/config/SimulationConfigParser.hpp>
 #include <xrtailor/config/EngineConfigParser.hpp>
-#include <xrtailor/pipeline/impl/smpl/Scene.hpp>
 #include <xrtailor/pipeline/impl/universal/Scene.hpp>
 
 #include <xrtailor/pipeline/impl/gltf/Scene.hpp>
@@ -104,10 +103,6 @@ int main(int argc, char* argv[]) {
   }
   simulation_config_parsers.push_back(simulation_config_parser);
   switch (simulation_config_parser->pipeline_type) {
-    case PIPELINE::PIPELINE_SMPL: {
-      scenes.push_back(std::make_shared<SceneSMPL>(simulation_config_parser));
-      break;
-    }
     case PIPELINE::PIPELINE_GLTF: {
       scenes.push_back(std::make_shared<SceneGLTF>(simulation_config_parser));
       break;

@@ -2,8 +2,6 @@
 
 #include <glm/glm.hpp>
 
-#include <xrtailor/runtime/rag_doll/smpl/smplx.hpp>
-#include <xrtailor/runtime/rag_doll/smpl/sequence.hpp>
 
 #include <iostream>
 #include <fstream>
@@ -14,14 +12,6 @@
 class Mesh;
 
 namespace XRTailor {
-template <typename ModelConfig>
-void SaveBodyAsObj(const std::string& path, std::shared_ptr<smplx::Body<ModelConfig>> body,
-                   Vector3* h_positions);
-
-template <class ModelConfig>
-void SaveBodyAsObj(const std::string& path, std::shared_ptr<smplx::Body<ModelConfig>> body,
-                   std::shared_ptr<PhysicsMesh> physics_mesh);
-
 void SaveGarmentAsObj(const std::string& path, std::shared_ptr<PhysicsMesh> physics_mesh);
 
 void SaveGarmentAsObj(const std::string& path, Vector3* positions, uint* indices,

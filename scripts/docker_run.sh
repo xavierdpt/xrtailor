@@ -5,7 +5,7 @@
 #   The default config is examples/universal/simulation_conf_universal.json.
 #
 # The H:/OpenXRLab/... paths of the example configs are mapped to this repository:
-# assets are read from Assets/ (downloaded when a glTF or SMPL config needs them), results go to output/.
+# assets are read from Assets/ (downloaded when a glTF config needs them), results go to output/.
 #
 # The host needs the NVIDIA driver and an X server (headless mode still creates a
 # hidden OpenGL window), but neither CUDA nor nvidia-container-toolkit.
@@ -36,8 +36,8 @@ done
 [ -n "${DISPLAY:-}" ] || die "DISPLAY is not set, an X server is required"
 [ -e /dev/nvidia-uvm ] || die "/dev/nvidia-uvm not found, is the NVIDIA driver loaded?"
 
-# Only the glTF and SMPL pipelines need garments and bodies from the asset pack.
-if [ ! -d "${ROOT}/Assets" ] && grep -qE '"PIPELINE_(GLTF|SMPL)"' "${CONFIG}"; then
+# Only the glTF pipeline needs garments from the asset pack.
+if [ ! -d "${ROOT}/Assets" ] && grep -q '"PIPELINE_GLTF"' "${CONFIG}"; then
     echo "Downloading the XRTailor example assets (8 MB)..."
     TMP="$(mktemp -d)"
     trap 'rm -rf "${TMP}"' EXIT

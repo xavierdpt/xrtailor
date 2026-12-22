@@ -9,19 +9,9 @@ namespace filesystem = std::experimental::filesystem;
 #endif
 
 namespace XRTailor {
-filesystem::path GetClothConfigDirectorySMPL();
-
 filesystem::path GetClothConfigDirectoryGLTF(std::string character_id);
 
-filesystem::path GetClothTemplateDirectorySMPL();
-
 filesystem::path GetClothTemplateDirectoryGLTF(std::string character_id);
-
-filesystem::path GetBodyTemplateDirectory();
-
-filesystem::path GetBodyModelDirectory();
-
-
 
 filesystem::path GetShaderDirectory();
 

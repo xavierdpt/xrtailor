@@ -3,7 +3,8 @@
 Goal: support solid colors only, and drop everything that exists for UV coordinates
 or image textures.
 
-Status: code and docs done. One decision is open, see the end.
+Status: done. The SMPL pipeline mentioned below has since been removed, which also settled
+the open question about replacing `UV_ISLAND` for its garments.
 
 ## Removed
 
@@ -61,11 +62,5 @@ Each was reproduced before the fix and checked after it.
 | Alembic files had frame 0 twice, so animations were one frame late | One sample per frame |
 | Alembic normals had the wrong scope and count, and were flipped in the first sample | Written per vertex, pointing outwards |
 | OBJ export of several objects wrote to the same folder, overwriting each other | One folder per object, named like the Alembic files |
-| `mocap_framerate` of SMPL motions was ignored, 120 FPS was always assumed | Values are read one by one, see `sequence.cpp` |
+| `mocap_framerate` of SMPL motions was ignored, 120 FPS was always assumed | Values are read one by one, code since removed |
 | SMPL `dmpls` were filled from the poses (found by reading, not used anywhere yet) | Read from the right array |
-
-## Open
-
-- **Sleeve binding**: if the hoodies matter, `UV_ISLAND` can be replaced by an explicit
-  list of vertices in the garment config, which needs no UVs. Only relevant if the SMPL
-  pipeline is going to be used.

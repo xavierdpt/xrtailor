@@ -7,7 +7,6 @@
 #include <xrtailor/memory/Face.cuh>
 #include <xrtailor/physics/sdf/SDFCollider.cuh>
 #include <xrtailor/physics/sdf/Collider.hpp>
-#include <xrtailor/runtime/rag_doll/smpl/defs.hpp>
 
 const int NODE_POOL_SIZE = 1000000;
 const int EDGE_POOL_SIZE = 1000000;
