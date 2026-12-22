@@ -228,7 +228,8 @@ int ClothSolverUniversal::AddObstacle(std::shared_ptr<Mesh> mesh, Mat4 model_mat
   obstacle_->RegisterNewMesh(mesh->Positions(), mesh->Indices(), h_edges, h_fe_indices,
                              prev_num_obstacle_vertices, false);
 
-  UpdateX(pointer(obstacle_->nodes), model_matrix, obstacle_->NumNodes());
+  UpdateX(pointer(obstacle_->nodes), model_matrix, prev_num_obstacle_vertices,
+          new_num_obstacle_vertices);
   obstacle_->PredictedToPositions();
 
   LOG_DEBUG("Register masked index buffer");
@@ -320,7 +321,8 @@ int ClothSolverUniversal::AddCloth(std::shared_ptr<Mesh> mesh, Mat4 model_matrix
 
     std::vector<int> ev0_indices, ev1_indices;
     std::vector<Scalar> e_lengths;
-    PrepareBasicStretchData(mesh, ev0_indices, ev1_indices, e_lengths, prev_num_particles);
+    PrepareBasicStretchData(mesh, ev0_indices, ev1_indices, e_lengths, prev_num_particles,
+                            model_matrix);
     basic_stretch_solver_->AddCloth(ev0_indices, ev1_indices, e_lengths,
                                     fabric_settings.stretch_compliance);
 

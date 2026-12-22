@@ -46,7 +46,8 @@ struct SDFCollider {
       Scalar distance = glm::length(diff);
       Scalar offset = distance - radius;
       if (offset < 0) {
-        Vector3 direction = diff / distance;
+        // Any direction does at the center, take up
+        Vector3 direction = distance > EPSILON ? diff / distance : Vector3(0, 1, 0);
         return -offset * direction;
       }
     } else if (type == 2) {

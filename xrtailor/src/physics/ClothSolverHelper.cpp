@@ -89,8 +89,12 @@ void GenerateBendingElements(std::shared_ptr<Mesh> mesh, const uint& index_offse
 
 void PrepareBasicStretchData(std::shared_ptr<Mesh> mesh, std::vector<int>& ev0_indices,
                              std::vector<int>& ev1_indices, std::vector<Scalar>& e_lengths,
-                             int prevNumParticles) {
+                             int prevNumParticles, const Mat4& model_matrix) {
+  // The lengths at rest are those of the cloth in the scene, which may be scaled
   auto positions = mesh->Positions();
+  for (auto& position : positions) {
+    position = model_matrix * Vector4(position, 1);
+  }
   LOG_TRACE("[BasicStretchSolver] Generate stretch constraints");
   auto distance_between = [&positions](int idx1, int idx2) {
     return glm::length(positions[idx1] - positions[idx2]);

@@ -31,11 +31,14 @@ __device__ bool ComputeStrainMeta(Vector3 p0, Vector3 p1, Vector3 p2, Scalar& ar
   printf("P (%.4f, %.4f, %.4f, %.4f), det: %.4f\n", P[0][0], P[1][0], P[0][1], P[1][1], det);
 #endif  // FEM_STRAIN_DEBUG
 
-  if (fabs(det) > EPSILON) {
+  // Relative to the size of the triangle, small ones are not degenerate
+  if (fabs(det) > EPSILON * glm::dot(p1 - p0, p1 - p0)) {
     inv_rest_mat = glm::inverse(P);
     return true;
   }
 
+  // Gives no strain correction
+  inv_rest_mat = Mat2x2(static_cast<Scalar>(0));
   return false;
 }
 
@@ -156,8 +159,9 @@ __device__ __inline__ bool ComputeStrainCorrection(Vector3& p0, Vector3& p1, Vec
   sum_norm_grad_c += inv_mass1 * glm::dot(grad_c[1], grad_c[1]);
   sum_norm_grad_c += inv_mass2 * glm::dot(grad_c[2], grad_c[2]);
 
-  // exit early if required
-  if (fabs(sum_norm_grad_c) > EPSILON) {
+  // Only avoids dividing by zero. The gradients decrease with the size of the triangle, a larger
+  // limit would let fine meshes stretch.
+  if (sum_norm_grad_c > static_cast<Scalar>(1e-20)) {
     // compute scaling factor
     const Scalar s = energy / sum_norm_grad_c;
 
@@ -320,6 +324,10 @@ __global__ void SolveIsometricBending_Kernel(IsometricBendingConstraint* constra
   GET_CUDA_ID(id, n_constraints);
 
   if (colors[id] != color)
+    return;
+
+  // No stiffness means no bending, and would divide by zero below
+  if (constraints[id].stiffness <= static_cast<Scalar>(0.0))
     return;
 
   if (iter == 0)

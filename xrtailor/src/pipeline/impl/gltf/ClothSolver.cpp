@@ -51,7 +51,7 @@ void ClothSolverGLTF::Start() {
   Global::sim_params.num_frames =
       gltf_loader_->animation->GetTotalTime() * Global::sim_config.animation.target_frame_rate + 1;
 
-  UpdateX(pointer(obstacle_->nodes), obstacle_model_matrix_, obstacle_->NumNodes());
+  UpdateX(pointer(obstacle_->nodes), obstacle_model_matrix_, 0, obstacle_->NumNodes());
   gltf_loader_->UpdateAnimation(0, pointer(obstacle_->nodes), obstacle_->NumNodes());
 
   obstacle_->PredictedToPositions();
@@ -346,7 +346,8 @@ int ClothSolverGLTF::AddCloth(std::shared_ptr<Mesh> mesh, Mat4 model_matrix,
 
     std::vector<int> ev0_indices, ev1_indices;
     std::vector<Scalar> e_lengths;
-    PrepareBasicStretchData(mesh, ev0_indices, ev1_indices, e_lengths, prev_num_particles);
+    PrepareBasicStretchData(mesh, ev0_indices, ev1_indices, e_lengths, prev_num_particles,
+                            model_matrix);
     basic_stretch_solver_->AddCloth(ev0_indices, ev1_indices, e_lengths,
                                     fabric_settings.stretch_compliance);
 

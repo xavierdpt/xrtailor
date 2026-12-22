@@ -58,7 +58,7 @@ class ClothObjectBase : public Component {
   Scalar particle_diameter_ = 0;
 
   void ApplyTransform(std::vector<Vector3>& positions, Mat4 transform);
-  void GenerateLongRangeConstraints(std::shared_ptr<Mesh> mesh);
+  void GenerateLongRangeConstraints(std::shared_ptr<Mesh> mesh, const Mat4& transform);
   void GenerateGeodesicLongRangeConstraints(const std::vector<Vector3>& positions,
                                             const std::vector<uint>& attached_indices,
                                             std::vector<std::vector<Scalar>> geodesic_distances);

@@ -14,7 +14,7 @@ void GenerateBendingElements(std::shared_ptr<Mesh> mesh, const uint& index_offse
 
 void PrepareBasicStretchData(std::shared_ptr<Mesh> mesh, std::vector<int>& ev0_indices,
                              std::vector<int>& ev1_indices, std::vector<Scalar>& e_lengths,
-                             int prev_num_particles);
+                             int prev_num_particles, const Mat4& model_matrix);
 
 void BuildEFAdjacency(std::shared_ptr<Mesh> mesh, std::vector<std::set<uint>>& nb_ef,
                       int& prev_num_edges, int& prev_num_faces);

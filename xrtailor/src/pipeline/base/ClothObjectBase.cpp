@@ -67,13 +67,25 @@ void ClothObjectBase::ApplyTransform(std::vector<Vector3>& positions, Mat4 trans
   }
 }
 
-void ClothObjectBase::GenerateLongRangeConstraints(std::shared_ptr<Mesh> mesh) {
+void ClothObjectBase::GenerateLongRangeConstraints(std::shared_ptr<Mesh> mesh, const Mat4& transform) {
+  auto positions = mesh->Positions();
+  ApplyTransform(positions, transform);
   if (Global::sim_params.geodesic_LRA) {
     mesh->BuildGeodesic();
-    GenerateGeodesicLongRangeConstraints(mesh->Positions(), mesh->AttachedIndices(),
-                                         mesh->GeodesicDistances());
+    // The distances are those of the mesh without its scale. With different scales along the axes,
+    // the largest is used, so that the cloth is never held too tight.
+    const Scalar scale =
+        std::max({glm::length(Vector3(transform[0])), glm::length(Vector3(transform[1])),
+                  glm::length(Vector3(transform[2]))});
+    auto distances = mesh->GeodesicDistances();
+    for (auto& slot_distances : distances) {
+      for (auto& distance : slot_distances) {
+        distance *= scale;
+      }
+    }
+    GenerateGeodesicLongRangeConstraints(positions, mesh->AttachedIndices(), distances);
   } else {
-    GenerateEuclideanLongRangeConstraints(mesh->Positions(), mesh->AttachedIndices());
+    GenerateEuclideanLongRangeConstraints(positions, mesh->AttachedIndices());
   }
 }
 

@@ -61,8 +61,8 @@ void BendSolver::AddCloth(const std::vector<uint>& bend_indices,
     h_bend_indices[i * 4 + 3] = idx3;
   }
 
-  constraints_ = std::move(h_constraints);
-  bend_indices_ = std::move(h_bend_indices);
+  constraints_.insert(constraints_.end(), h_constraints.begin(), h_constraints.end());
+  bend_indices_.insert(bend_indices_.end(), h_bend_indices.begin(), h_bend_indices.end());
 }
 
 void BendSolver::Solve(Node** nodes, uint color, const Scalar dt, int iter) {

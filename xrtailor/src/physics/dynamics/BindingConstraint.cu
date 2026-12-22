@@ -75,6 +75,10 @@ __global__ void SolveBinding_Kernel(Node** cloth_nodes, Node** obstacle_nodes,
 
   Scalar C = glm::length(p_cloth - p_obstacle) - binding.L;
 
+  // Also avoids normalizing a null vector when the vertex is exactly on the obstacle
+  if (C <= static_cast<Scalar>(0))
+    return;
+
   Vector3 n = glm::normalize(p_cloth - p_obstacle);
 
   //float s = 1.0f + 1.0f * binding.u * binding.u + 1.0f * binding.v * binding.v + 1.0f * binding.w * binding.w;
@@ -82,8 +86,6 @@ __global__ void SolveBinding_Kernel(Node** cloth_nodes, Node** obstacle_nodes,
 
   s = C / s;
 
-  if (C < static_cast<Scalar>(0))
-    return;
   s *= binding.stretch_stiffness;
 
   Vector3 delta_cloth = -s * inv_mass * n;

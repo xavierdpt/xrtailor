@@ -23,7 +23,7 @@ __device__ Vector3 ComputeFriction(Vector3 correction, Vector3 rel_vel);
 void QueryNearestBarycentricClothToObstacle(std::shared_ptr<PhysicsMesh> cloth,
                                             SkinParam* skin_params, std::shared_ptr<BVH> bvh);
 
-void UpdateX(Node** nodes, Mat4 model_matrix, int n_nodes);
+void UpdateX(Node** nodes, Mat4 model_matrix, int start, int count);
 
 void InitializePositions(std::shared_ptr<PhysicsMesh> physics_mesh, const int start, const int count,
                          Mat4& model_matrix);

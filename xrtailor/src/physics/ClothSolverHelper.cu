@@ -64,15 +64,15 @@ void QueryNearestBarycentricClothToObstacle(std::shared_ptr<PhysicsMesh> cloth,
   CUDA_CHECK_LAST();
 }
 
-__global__ void updateX_Kernel(Node** nodes, Mat4 model_matrix, int n_nodes) {
-  GET_CUDA_ID(id, n_nodes);
+__global__ void updateX_Kernel(Node** nodes, Mat4 model_matrix, int start, int count) {
+  GET_CUDA_ID(id, count);
 
-  nodes[id]->x = model_matrix * Vector4(nodes[id]->x, 1);
+  nodes[start + id]->x = model_matrix * Vector4(nodes[start + id]->x, 1);
 }
 
-void UpdateX(Node** nodes, Mat4 model_matrix, int n_nodes) {
-  CUDA_CALL(updateX_Kernel, n_nodes)
-  (nodes, model_matrix, n_nodes);
+void UpdateX(Node** nodes, Mat4 model_matrix, int start, int count) {
+  CUDA_CALL(updateX_Kernel, count)
+  (nodes, model_matrix, start, count);
   CUDA_CHECK_LAST();
 }
 

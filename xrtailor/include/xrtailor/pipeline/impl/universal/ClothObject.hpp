@@ -30,6 +30,7 @@ class ClothObjectUniversal : public ClothObjectBase {
     std::shared_ptr<Mesh> mesh = actor->GetComponent<MeshRenderer>()->mesh();
     auto transform_matrix = actor->transform->matrix();
     auto positions = mesh->Positions();
+    ApplyTransform(positions, transform_matrix);
     auto indices = mesh->Indices();
     auto edges = mesh->TMesh().edge;
 
@@ -40,9 +41,7 @@ class ClothObjectUniversal : public ClothObjectBase {
 
     actor->transform->Reset();
 
-    ApplyTransform(positions, transform_matrix);
-
-    GenerateLongRangeConstraints(mesh);
+    GenerateLongRangeConstraints(mesh, transform_matrix);
 
     Global::sim_params.cloth_exported[cloth_id_] = false;
 

@@ -13,13 +13,17 @@ __global__ void SolveBend_Kernel(BendConstraint* constraints, Node** nodes, uint
   if (color != colors[id])
     return;
 
+  if (iter == 0)
+    constraints[id].lambda = static_cast<Scalar>(0);
+
   BendConstraint c = constraints[id];
 
   uint idx1 = c.idx0;
   uint idx2 = c.idx1;
   uint idx3 = c.idx2;
   uint idx4 = c.idx3;
-  Scalar expected_angle = c.theta;
+  // c.theta is 0 when the cloth is flat, but the angle between n1 and n2 below is then pi
+  Scalar expected_angle = static_cast<Scalar>(M_PI) - c.theta;
 
   Scalar w1 = nodes[idx1]->inv_mass;
   Scalar w2 = nodes[idx2]->inv_mass;
@@ -34,7 +38,7 @@ __global__ void SolveBend_Kernel(BendConstraint* constraints, Node** nodes, uint
   Vector3 n2 = glm::normalize(glm::cross(p2, p4));
 
   Scalar d =
-      MathFunctions::Clamp(glm::dot(n1, n2), static_cast<Scalar>(0.0), static_cast<Scalar>(1.0));
+      MathFunctions::Clamp(glm::dot(n1, n2), static_cast<Scalar>(-1.0), static_cast<Scalar>(1.0));
   Scalar angle = acos(d);
 
   // cross product for two equal vector produces NAN
@@ -50,18 +54,21 @@ __global__ void SolveBend_Kernel(BendConstraint* constraints, Node** nodes, uint
       (glm::cross(p4, n1) + glm::cross(n2, p4) * d) / (glm::length(glm::cross(p2, p4)) + EPSILON);
   Vector3 q1 = -q2 - q3 - q4;
 
-  Scalar xpbd_bend = c.compliance / dt / dt;
-  Scalar denom = xpbd_bend + (w1 * glm::dot(q1, q1) + w2 * glm::dot(q2, q2) +
-                              w3 * glm::dot(q3, q3) + w4 * glm::dot(q4, q4));
+  // The gradients of the angle are q / s. Both terms of the quotient are multiplied by s^2, because
+  // s is 0 when the cloth is flat.
+  Scalar s = sqrt(static_cast<Scalar>(1.0) - d * d);
+  Scalar alpha_tilde = c.compliance / dt / dt;
+  Scalar denom = alpha_tilde * s * s + (w1 * glm::dot(q1, q1) + w2 * glm::dot(q2, q2) +
+                                        w3 * glm::dot(q3, q3) + w4 * glm::dot(q4, q4));
   if (denom < EPSILON)
     return;
-  Scalar lambda = sqrt(static_cast<Scalar>(1.0) - d * d) * (angle - expected_angle) / denom;
-  Scalar scaling = static_cast<Scalar>(1.0);
+  Scalar scaled_lambda = s * (expected_angle - angle - alpha_tilde * c.lambda) / denom;
+  constraints[id].lambda += s * scaled_lambda;
 
-  Vector3 corr1 = scaling * w1 * lambda * q1;
-  Vector3 corr2 = scaling * w2 * lambda * q2;
-  Vector3 corr3 = scaling * w3 * lambda * q3;
-  Vector3 corr4 = scaling * w4 * lambda * q4;
+  Vector3 corr1 = w1 * scaled_lambda * q1;
+  Vector3 corr2 = w2 * scaled_lambda * q2;
+  Vector3 corr3 = w3 * scaled_lambda * q3;
+  Vector3 corr4 = w4 * scaled_lambda * q4;
 
   for (int j = 0; j < 3; j++) {
     atomicAdd(&(nodes[idx1]->x[j]), corr1[j]);
