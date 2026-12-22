@@ -63,11 +63,13 @@ tools/rest_pose.py examples/gltf/jqr_dance.glb Assets/Character/JQR.obj
 `examples/universal/simulation_conf_universal_jqr.json` puts the skirt on it.
 `scripts/docker_run.sh examples/universal/simulation_conf_universal_jqr.json` makes both files
 and runs it.
+`simulation_conf_universal_jqr_quality.json` is the same scene in quality mode, which is much
+slower. It gives finer folds, but the skirt never comes completely to rest.
 
 This pipeline does not read the garment configuration, so nothing holds the waist unless its
-vertices are listed in `ATTACHED_INDICES`: without them the skirt falls to the floor. The example
-lists the 52 vertices of the waist. These numbers change with the sizes of the skirt, so update
-them when you change `lower_skirt`.
+vertices are listed in `ATTACHED_INDICES`: without them the skirt falls to the floor. Both
+examples list the 52 vertices of the waist. These numbers change with the sizes of the skirt, so
+update them when you change `lower_skirt`.
 
 ## Sizes
 
