@@ -13,6 +13,28 @@ Whenever you notice something that looks like a bug, even outside the current ta
 first run tests that show whether it really is one. If it is, fix it, then run the
 tests again to confirm the fix.
 
+## Function audit (in progress)
+
+We are reviewing every function of the project in `languages.md`, against the stated objective at
+the top of that file, to decide what is useful and what can be deleted. The criteria for deletion
+are not decided yet: do not delete functions as part of the audit.
+
+- Work in batches, one folder or a few related files at a time, starting with `physics/`. Read the
+  code and check who calls each function before writing about it.
+- Fill in the three fields of each function: `comment`, `probable_bug` and
+  `role_in_stated_objective`. The words to start the role with are defined under "Functions by
+  file". Write "None found." when there is no bug: an empty field means not reviewed yet.
+- Label what only serves the Quality solver: "Alternative (Quality solver only):" in the role, and
+  "**Quality solver only.**" under the name of a file when it applies to all of it. Whether to keep
+  that solver will be decided later.
+- Handle bugs as described above, and start the field with "Fixed:" once the fix is confirmed.
+  Say so when a suspicion was not tested. Kernels can be tested alone, with a small program
+  outside the repository linked to the objects in `build/`.
+- The line numbers refer to the reference commit at the top of the file, do not update them.
+- The file is edited by hand, also by the user: check for unsaved or new changes before writing,
+  and never regenerate it. It is large, read it in parts.
+- What is left: `grep -c '^  - comment:$' languages.md`.
+
 ## Appearance
 
 Solid colors only: there are no UV coordinates and no image textures, see `uv.md`.
