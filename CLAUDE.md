@@ -46,7 +46,8 @@ scripts/docker_run.sh --headless examples/gltf/simulation_conf_gltf.json
 ```
 
 - `--frames` only affects configs with `NUM_FRAMES` (the universal pipeline).
-- Example assets are downloaded to `Assets/` on first use. Alembic results, logs
+- The glTF and SMPL examples need assets, downloaded to `Assets/` on first use, see
+  `google_drive.md`. The universal example needs none. Alembic results, logs
   and the generated configs go to `output/`. Both are ignored by git.
 - The script maps the `H:/OpenXRLab/...` paths of the example configs to this
   repository, so do not edit the examples to run them.

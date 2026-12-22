@@ -21,7 +21,6 @@ filesystem::path GetBodyTemplateDirectory();
 
 filesystem::path GetBodyModelDirectory();
 
-filesystem::path GetHelperDirectory();
 
 
 filesystem::path GetShaderDirectory();

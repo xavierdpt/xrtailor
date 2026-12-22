@@ -3,17 +3,18 @@
 Goal: build and run XRTailor without the asset pack hosted on the original authors'
 Google Drive.
 
-Status: shaders and font done, the rest is not started.
+Status: done for the universal example. The glTF and SMPL examples still need the pack.
 
 ## Situation
 
 - The pack is `Assets.zip` (8 MB, 28 MB unpacked), linked from
   `docs/en/source/getting_started/quick_start.md`:
   https://drive.google.com/file/d/1uIDpHj3IwgDJpAmNw_X30KlaJTOfRu4r/view
-- `scripts/docker_run.sh` downloads it when `Assets/` does not exist, and checks its
+- `scripts/docker_run.sh` downloads it when a glTF or SMPL config is run and
+  `Assets/` does not exist, and checks its
   SHA-256 checksum. If the file is replaced, the script stops with an error.
 - `Assets/` is ignored by git, so changes made there are not versioned.
-- If the link disappears, a fresh clone can be built but not run.
+- If the link disappears, a fresh clone can only run the universal example.
 - The license of the pack has not been checked, except for the shaders (see below). The
   repository is Apache 2.0, but that may not cover a separate download.
 
@@ -22,8 +23,7 @@ Status: shaders and font done, the rest is not started.
 | Content | Needed by |
 |---|---|
 | `Shader/` | Nothing any more, see below |
-| `Helper/cylinder.obj` | Everything: marker showing where the light is |
-| `Helper/sphere.obj` | To check: only `SpawnSphere` loads it |
+| `Helper/` | Nothing any more, it was a marker showing where the light is |
 | `DroidSans.ttf` | Nothing any more, the font built into ImGui is used |
 | `Garment/JQR/` | glTF example (skirt) |
 | `Garment/SMPLH/`, `Garment/SMPLX/` | SMPL pipeline |
@@ -32,7 +32,7 @@ Status: shaders and font done, the rest is not started.
 ### Shaders
 
 OpenGL needs shaders to draw anything, even solid colors, and the program does not start
-without them, even with `--headless`. The five in use are now in `xrtailor/shaders/`, and
+without them, even with `--headless`. The four in use are now in `xrtailor/shaders/`, and
 are read from there at run time: editing one does not require a rebuild.
 
 They come from [Velvet](https://github.com/vitalight/Velvet), which is under the MIT
@@ -44,21 +44,17 @@ copies.
 | `_Default` | Cloth and body |
 | `_ShadowDepth` | Shadows |
 | `InfinitePlane` | Checkered floor |
-| `UnlitWhite` | Light marker |
 | `_InstancedParticle` | Particle view (K key) |
-| `_InstancedDefault`, `_InstancedShadowDepth`, `_ShadowDebug` | Not used, not copied |
+| `UnlitWhite`, `_InstancedDefault`, `_InstancedShadowDepth`, `_ShadowDebug` | Not used, not copied |
 
-## Proposed plan
+## Done
 
-1. **Shaders**: done, included in the repository.
-2. **Light marker**: remove it, or generate the cylinder in code.
-3. **Font**: done, the one built into ImGui is used.
-4. **`docker_run.sh`**: download the pack only for the examples that need it.
-5. **Check**: run the universal example without `Assets/`, and compare screenshots of the
-   window before and after.
+1. **Shaders**: included in the repository.
+2. **Font**: the one built into ImGui is used.
+3. **Light marker**: removed, the lighting is unchanged.
+4. **`docker_run.sh`**: only downloads the pack for the glTF and SMPL pipelines.
 
-After this, the universal example needs no download. The glTF example still needs its
-skirt, and the SMPL pipeline its garments and body meshes.
+Tested by running the universal example without an `Assets/` folder.
 
 ## Open
 

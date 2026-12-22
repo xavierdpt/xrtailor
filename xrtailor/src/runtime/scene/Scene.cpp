@@ -36,37 +36,9 @@ std::shared_ptr<Actor> Scene::SpawnWatchDogActor(GameInstance* game) {
   return actor;
 }
 
-std::shared_ptr<Actor> Scene::SpawnSphere(GameInstance* game, const std::string& name,
-                                          glm::vec3 color) {
-  auto sphere = game->CreateActor(name);
-  MaterialProperty material_property;
-  material_property.pre_rendering = [color](Material* mat) {
-    mat->SetVec3("material.tint", color);
-  };
-
-  auto material = Resource::LoadMaterial("_Default");
-
-  filesystem::path path = GetHelperDirectory();
-  path.append("sphere.obj");
-  auto mesh = Resource::LoadMeshDataAndBuildStructure(path.string());
-  auto renderer = std::make_shared<MeshRenderer>(mesh, material, true);
-  renderer->SetMaterialProperty(material_property);
-  sphere->AddComponents({renderer});
-
-  return sphere;
-}
-
 std::shared_ptr<Actor> Scene::SpawnLight(GameInstance* game) {
   auto actor = game->CreateActor("Prefab Light");
-
-  filesystem::path path = GetHelperDirectory();
-  path.append("cylinder.obj");
-  auto mesh = Resource::LoadMeshDataAndBuildStructure(path.string());
-  auto material = Resource::LoadMaterial("UnlitWhite");
-  auto renderer = std::make_shared<MeshRenderer>(mesh, material);
-  auto light = std::make_shared<Light>();
-
-  actor->AddComponents({renderer, light});
+  actor->AddComponents({std::make_shared<Light>()});
 
   return actor;
 }
@@ -98,26 +70,6 @@ std::shared_ptr<Actor> Scene::SpawnInfinitePlane(GameInstance* game) {
   inf_plane->AddComponents({renderer, collider});
 
   return inf_plane;
-}
-
-std::shared_ptr<Actor> Scene::SpawnColoredCube(GameInstance* game, glm::vec3 color) {
-  auto cube = game->CreateActor("Cube");
-  auto material = Resource::LoadMaterial("_Default");
-
-  MaterialProperty material_property;
-  material_property.pre_rendering = [color](Material* mat) {
-    mat->SetVec3("material.tint", color);
-  };
-
-  filesystem::path path = GetHelperDirectory();
-  path.append("cube.obj");
-  auto mesh = Resource::LoadMeshDataAndBuildStructure(path.string());
-  auto renderer = std::make_shared<MeshRenderer>(mesh, material, true);
-  renderer->SetMaterialProperty(material_property);
-  auto collider = std::make_shared<Collider>(2);
-  cube->AddComponents({renderer, collider});
-
-  return cube;
 }
 
 }  // namespace XRTailor

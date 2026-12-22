@@ -50,16 +50,11 @@ class Scene {
 
   std::shared_ptr<Actor> SpawnWatchDogActor(GameInstance* game);
 
-  std::shared_ptr<Actor> SpawnSphere(GameInstance* game, const std::string& name,
-                                     glm::vec3 color = glm::vec3(1.0f));
-
   std::shared_ptr<Actor> SpawnLight(GameInstance* game);
 
   std::shared_ptr<Actor> SpawnCamera(GameInstance* game);
 
   std::shared_ptr<Actor> SpawnInfinitePlane(GameInstance* game);
-
-  std::shared_ptr<Actor> SpawnColoredCube(GameInstance* game, glm::vec3 color = glm::vec3(1.0f));
 
  protected:
   std::shared_ptr<SimulationConfigParser> simulation_config_parser_;

@@ -76,13 +76,6 @@ filesystem::path GetBodyModelDirectory() {
   return filesystem::absolute(res);
 }
 
-filesystem::path GetHelperDirectory() {
-  filesystem::path res(Global::engine_config.asset_directory);
-  res.append("Helper");
-
-  return filesystem::absolute(res);
-}
-
 filesystem::path GetShaderDirectory() {
   return filesystem::path(XRTAILOR_SHADER_DIR);
 }
