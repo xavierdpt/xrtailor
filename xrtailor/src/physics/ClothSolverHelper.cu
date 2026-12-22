@@ -187,6 +187,32 @@ void CollideParticles(Vector3* deltas, int* delta_counts, Node** nodes, CONST(ui
   (nodes, deltas, delta_counts);
 }
 
+__global__ void CollideSDF_Kernel(Node** nodes, CONST(SDFCollider*) colliders,
+                                  const uint num_colliders) {
+  GET_CUDA_ID(id, d_params.num_particles);
+
+  if (nodes[id]->inv_mass < EPSILON)
+    return;
+
+  for (uint i = 0; i < num_colliders; i++) {
+    Vector3 correction =
+        colliders[i].ComputeSDF(nodes[id]->x, static_cast<Scalar>(d_params.collision_margin));
+    if (glm::dot(correction, correction) > static_cast<Scalar>(0)) {
+      nodes[id]->x += correction;
+      nodes[id]->x += ComputeFriction(correction, nodes[id]->x - nodes[id]->x0);
+    }
+  }
+}
+
+void CollideSDF(Node** nodes, CONST(SDFCollider*) colliders, const uint num_colliders) {
+  if (num_colliders == 0)
+    return;
+  ScopedTimerGPU timer("Solver_CollideSDF");
+  CUDA_CALL(CollideSDF_Kernel, h_params.num_particles)
+  (nodes, colliders, num_colliders);
+  CUDA_CHECK_LAST();
+}
+
 __global__ void Finalize_Kernel(Node** nodes, const Scalar delta_time) {
   GET_CUDA_ID(id, d_params.num_particles);
 

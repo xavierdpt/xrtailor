@@ -34,6 +34,9 @@ void ApplyDeltas(Node** nodes, Vector3* deltas, int* delta_counts);
 
 void CollideParticles(Vector3* deltas, int* delta_counts, Node** nodes, CONST(uint*) neighbors);
 
+// Pushes the cloth out of the simple shapes of the scene, such as the floor
+void CollideSDF(Node** nodes, CONST(SDFCollider*) colliders, const uint num_colliders);
+
 void Finalize(Node** nodes, const Scalar delta_time);
 
 void UpdateVertices(Vector3* tgt_positions, std::shared_ptr<PhysicsMesh> physics_mesh);

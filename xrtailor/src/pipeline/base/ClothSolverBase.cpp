@@ -181,11 +181,14 @@ void ClothSolverBase::SimulateSwift() {
   SetSimulationParams(&Global::sim_params);
   auto seed = seed_generator_->Get();
 
-  bool b_obstacle_updated = UpdateObstacleAnimationFrame();
+  UpdateObstacleAnimationFrame();
   uint current_step = 0u;
 
-  uint frequency = (Global::sim_params.num_substeps * Global::sim_params.num_iterations) /
-                   Global::sim_params.num_collision_passes;
+  // Collisions are searched every `frequency` iterations. The number of passes is rounded up when
+  // it does not divide the number of iterations, the last one must reach the pose of this frame.
+  uint num_steps = Global::sim_params.num_substeps * Global::sim_params.num_iterations;
+  uint frequency = std::max(1u, num_steps / std::max(1, Global::sim_params.num_collision_passes));
+  uint num_passes = (num_steps + frequency - 1u) / frequency;
   uint cnt = 0;
   for (int substep = 0; substep < Global::sim_params.num_substeps; substep++) {
     PredictPositions(pointer(cloth_->nodes), substep_time, cloth_->NumNodes());
@@ -202,11 +205,10 @@ void ClothSolverBase::SimulateSwift() {
       }
       current_step = substep * Global::sim_params.num_iterations + iteration;
       if (current_step % frequency == 0) {
-        if (b_obstacle_updated) {
-          obstacle_->Interpolate(cnt, Global::sim_params.num_collision_passes);
-          obstacle_->UpdateMidstepNormals();
-          obstacle_bvh_->RefitMidstep(pointer(obstacle_->faces), Global::sim_params.bvh_tolerance);
-        }
+        // Also when the obstacle does not move: this is what keeps the cloth at a distance from it
+        obstacle_->Interpolate(cnt, num_passes);
+        obstacle_->UpdateMidstepNormals();
+        obstacle_bvh_->RefitMidstep(pointer(obstacle_->faces), Global::sim_params.bvh_tolerance);
         pbd_vf_dcd_->Generate(pointer(cloth_->nodes), obstacle_bvh_);
         pbd_vf_ccd_->Generate(pointer(cloth_->nodes), obstacle_bvh_);
         pbd_ee_dcd_->Generate(pointer(cloth_->nodes), pointer(cloth_->edges), obstacle_bvh_);
@@ -233,6 +235,9 @@ void ClothSolverBase::SimulateSwift() {
                          pointer(memory_pool_->delta_counts), obstacle_bvh_);
       ApplyDeltas(pointer(cloth_->nodes), pointer(memory_pool_->deltas),
                   pointer(memory_pool_->delta_counts));
+
+      CollideSDF(pointer(cloth_->nodes), pointer(memory_pool_->sdf_colliders),
+                 memory_pool_->sdf_colliders.size());
 
       binding_->Solve(pointer(cloth_->nodes), pointer(obstacle_->nodes));
     }
@@ -323,6 +328,9 @@ void ClothSolverBase::SimulateQuality() {
       }
 
       SolveLongRangeAttachments(Global::sim_params.geodesic_LRA);
+
+      CollideSDF(pointer(cloth_->nodes), pointer(memory_pool_->sdf_colliders),
+                 memory_pool_->sdf_colliders.size());
 
       binding_->Solve(pointer(cloth_->nodes), pointer(obstacle_->nodes));
     }
@@ -538,21 +546,7 @@ void ClothSolverBase::AddGeodesic(unsigned int src_index, unsigned int tgt_index
 }
 
 void ClothSolverBase::UpdateColliders(std::vector<Collider*>& colliders) {
-  for (int i = 0; i < colliders.size(); i++) {
-    const Collider* c = colliders[i];
-    if (!c->enabled) {
-      continue;
-    }
-    SDFCollider sc;
-    sc.type = c->type;
-    sc.position = c->actor->transform->position;
-    sc.scale = c->actor->transform->scale;
-    sc.cur_transform = c->cur_transform;
-    sc.inv_cur_transform = glm::inverse(c->cur_transform);
-    sc.last_transform = c->last_transform;
-    sc.delta_time = Timer::FixedDeltaTime();
-    memory_pool_->AddSDFCollider(sc);
-  }
+  memory_pool_->UpdateColliders(colliders, Timer::FixedDeltaTime());
 }
 
 void ClothSolverBase::SolveLongRangeAttachments(bool geodesic_LRA) {

@@ -102,9 +102,9 @@ in which the CLOTH and OBSTACLE are defined as follows:
 | |LONG\_RANGE\_STRETCHINESS|Optional|float|1.05f|Control the maximum radius that particles can be reached.|
 | |GEODESIC\_LRA|Optional|bool|true|Measurement of LRA. true: Geodesic distance; false: Euclidean distance.|
 | |SOLVE\_BENDING|Optional|bool|false|Whether solve bending constraint.|
-|COLLISION|NUM\_COLLISION\_PASSES|Optional|int|10|Number of interleaved collisions. Higher iteration count results in better convergency with computational overhead.|
-||SDF\_COLLISION\_MARGIN|Optional|float|0.01f|Distance particles maintain against shapes.|
-| |BVH\_TORLENCE|float|Optional|0.001f|Slightly extend the BVH along the vertex normal.|
+|COLLISION|NUM\_COLLISION\_PASSES|Optional|int|10|Number of times collisions are searched within a frame, rounded up if it does not divide NUM\_SUBSTEPS x NUM\_ITERATIONS. Higher iteration count results in better convergency with computational overhead.|
+||SDF\_COLLISION\_MARGIN|Optional|float|0.01f|Distance, in meters, particles maintain against simple shapes, such as the floor.|
+| |BVH\_TOLERANCE|Optional|float|0.003f|Distance, in meters, by which the obstacle is inflated along its normals. The cloth is kept 1 mm further. If the obstacle shows through the cloth, increase it, or increase NUM\_SUBSTEPS.|
 | COLLISION / PARTICLE |FRICTION|Optional|float|0.1|Strength of friction.|
 ||MAX\_NEIGHBOR\_SIZE|Optional|int|64|Maximum number of neighbor particles to cache.|
 | |INTER\_LEAVED\_HASH|Optional|int|3|Hash once every n substeps. This can improves performance greatly.|

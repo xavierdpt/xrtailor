@@ -48,7 +48,6 @@ class MemoryPool {
   
   void AddGeodesic(unsigned int src_index, unsigned int tgt_index, Scalar rest_length);
   
-  void AddSDFCollider(const SDFCollider& sc);
   
   void UpdateColliders(std::vector<Collider*>& colliders, Scalar dt);
   

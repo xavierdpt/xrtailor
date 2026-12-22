@@ -90,12 +90,8 @@ void MemoryPool::AddGeodesic(unsigned int src_index, unsigned int tgt_index, Sca
   geodesic_rest_length.push_back(rest_length);
 }
 
-void MemoryPool::AddSDFCollider(const SDFCollider& sc) {
-  sdf_colliders.push_back(sc);
-}
-
 void MemoryPool::UpdateColliders(std::vector<Collider*>& colliders, Scalar dt) {
-  sdf_colliders.resize(colliders.size());
+  thrust::host_vector<SDFCollider> h_colliders;
   for (int i = 0; i < colliders.size(); i++) {
     const Collider* c = colliders[i];
     if (!c->enabled)
@@ -108,8 +104,9 @@ void MemoryPool::UpdateColliders(std::vector<Collider*>& colliders, Scalar dt) {
     sc.inv_cur_transform = glm::inverse(c->cur_transform);
     sc.last_transform = c->last_transform;
     sc.delta_time = dt;
-    sdf_colliders[i] = sc;
+    h_colliders.push_back(sc);
   }
+  sdf_colliders = h_colliders;
 }
 
 int MemoryPool::NumGeodesics() {
