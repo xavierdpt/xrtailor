@@ -462,6 +462,18 @@ Each function has three fields to fill in. An empty field means not reviewed yet
 - `probable_bug`: anything in it that looks like a bug.
 - `role_in_stated_objective`: how it serves the [stated objective](#stated-objective), if it does.
 
+The role starts with one of these words:
+
+- **Essential**: needed for the main focus, with the Swift solver.
+- **Useful**: improves the result, or would help with simulated hands.
+- **Alternative (Quality solver only)**: only for the Quality solver, which does the same job in
+  another way. Whether to keep that solver is not decided yet. Files that only serve it say so under
+  their name, even before their functions are reviewed.
+- **Not needed**: used, but only for something else, such as the animated glTF character.
+- **None** or **Unused**: never called.
+
+"Fixed" means that the bug was confirmed by a test and corrected after the reference commit.
+
 ### Functions in CUDA C++
 
 Paths are relative to `xrtailor/`.
@@ -652,12 +664,16 @@ Paths are relative to `xrtailor/`.
 
 #### `include/xrtailor/physics/graph_coloring/impl/FEMIsometricBending.cuh`
 
+**Quality solver only.**
+
 - `FEMIsometricBendingColoring::FEMIsometricBendingColoring` (line 10)
   - comment:
   - probable_bug:
   - role_in_stated_objective:
 
 #### `include/xrtailor/physics/graph_coloring/impl/FEMStrainColoring.cuh`
+
+**Quality solver only.**
 
 - `FEMStrainColoring::FEMStrainColoring` (line 10)
   - comment:
@@ -681,36 +697,36 @@ Paths are relative to `xrtailor/`.
 #### `include/xrtailor/physics/pbd_collision/Constraint.cuh`
 
 - `VFConstraint::VFConstraint` (line 17)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Empty default constructor, leaves `n_verts` uninitialized.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused, the solvers call the constructor with a size.
 - `EEConstraint::EEConstraint` (line 34)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Empty default constructor, leaves `n_edges` uninitialized.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused, the solvers call the constructor with a size.
 - `RTConstraint::RTConstraint` (line 56)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Empty default constructor, leaves `n_verts` uninitialized.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused, the solvers call the constructor with a size.
 
 #### `include/xrtailor/physics/sdf/SDFCollider.cuh`
 
 - `SDFCollider::SDFCollider` (line 18)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Default collider: a unit sphere at the origin.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: the floor and other simple shapes. Spheres are also a candidate for simple simulated hands.
 - `SDFCollider::sgn` (line 29)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Sign of a number: -1, 0 or 1.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: used for the corners of cubes in `ComputeSDF`.
 - `SDFCollider::ComputeSDF` (line 36)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Displacement that pushes a point out of a sphere (type 0), a horizontal plane (1) or a cube (2), with a margin.
+  - probable_bug: Fixed: gave NaN for a vertex exactly at the center of a sphere.
+  - role_in_stated_objective: Essential: collision with the floor and simple static shapes, and with hands if they are made of simple shapes.
 - `SDFCollider::VelocityAt` (line 91)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Velocity of the collider at a point, from its transforms at the last two steps.
+  - probable_bug: Never called, so the friction in `CollideSDF_Kernel` ignores the movement of the collider.
+  - role_in_stated_objective: Unused now, but useful for hands: needed for a moving shape to drag the cloth by friction.
 
 #### `src/core/DeviceHelper.cu`
 
@@ -1193,125 +1209,125 @@ Paths are relative to `xrtailor/`.
 #### `src/physics/ClothSolverHelper.cu`
 
 - `SetSimulationParams` (line 19)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Copies the simulation parameters to the GPU and keeps a copy for the CPU code of this file.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: all the kernels read these parameters.
 - `QueryNearestBarycentricClothToObstacle_Kernel` (line 25, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: finds the body triangle nearest to each cloth vertex, and the barycentric coordinates of the nearest point.
+  - probable_bug: Suspected, not tested: reads out of range if the query finds no triangle, as `hit_idx` is not checked. The local variables `buffer` and `hit` are not used.
+  - role_in_stated_objective: Not needed for a static mesh: glTF only, prepares the bindings. The same search could tell what a hand grabs.
 - `QueryNearestBarycentricClothToObstacle` (line 55)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `QueryNearestBarycentricClothToObstacle_Kernel` on all the cloth vertices.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed for a static mesh: glTF only, prepares the bindings.
 - `updateX_Kernel` (line 67, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: applies a transform to the predicted position of the obstacle nodes.
+  - probable_bug: Fixed: transformed all the nodes, see `UpdateX`.
+  - role_in_stated_objective: Essential: places the static mesh in the scene.
 - `UpdateX` (line 73)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `updateX_Kernel`.
+  - probable_bug: Fixed: transformed all the obstacles each time one was added, so with several obstacles the first ones were misplaced. It now takes a range of nodes.
+  - role_in_stated_objective: Essential: places the static mesh in the scene.
 - `InitializePositions_Kernel` (line 79, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: applies the transform of a cloth to the initial position of its nodes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: places each cloth in the scene.
 - `InitializePositions` (line 85)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `InitializePositions_Kernel` on the nodes of one cloth.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: places each cloth in the scene.
 - `PredictPositions_Kernel` (line 93, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: applies gravity to the velocity, then predicts the next position. Fixed vertices (inverse mass 0) get no gravity.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: first step of each substep, in both modes.
 - `PredictPositions` (line 101)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `PredictPositions_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: first step of each substep, in both modes.
 - `ApplyDeltas_Kernel` (line 107, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: applies the average of the corrections accumulated for each vertex, then resets them.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: used by self-collision and edge collision in Swift mode.
 - `ApplyDeltas` (line 119)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `ApplyDeltas_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: used by edge collision in Swift mode.
 - `ComputeFriction` (line 125)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Friction displacement for a contact, from the correction and the relative movement, limited by a friction coefficient.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: friction with simple shapes and between layers of cloth. Collision with the mesh does not use it, so it has no friction.
 - `CollideParticles_Kernel` (line 140, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: self-collision. Pushes apart the cloth vertices that are closer than the particle diameter, with friction.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: self-collision in Swift mode, matters when the cloth is folded by hands.
 - `CollideParticles` (line 182)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `CollideParticles_Kernel`, then `ApplyDeltas_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: self-collision in Swift mode.
 - `CollideSDF_Kernel` (line 191, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: pushes the cloth out of each simple shape and applies friction.
+  - probable_bug: Friction ignores the movement of the shape, see `SDFCollider::VelocityAt`.
+  - role_in_stated_objective: Essential: collision with the floor and simple shapes, in both modes.
 - `CollideSDF` (line 208)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `CollideSDF_Kernel`, if there is at least one shape.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision with the floor and simple shapes, in both modes.
 - `Finalize_Kernel` (line 217, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: computes the velocity from the displacement, damps it, and accepts the predicted position.
+  - probable_bug: The `MAX_SPEED` setting is never applied, here or elsewhere.
+  - role_in_stated_objective: Essential: last step of each substep, in both modes.
 - `Finalize` (line 226)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `Finalize_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: last step of each substep, in both modes.
 - `UpdatePredicted_Kernel` (line 233, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: copies the predicted positions to an array.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: only called by `UpdatePredicted`, which is unused.
 - `UpdatePredicted` (line 238)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `UpdatePredicted_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
 - `UpdateVertexKernel` (line 243, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: copies the current positions to an array.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: see `UpdateVertices`.
 - `UpdateVertices` (line 249)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `UpdateVertexKernel`. Saves the initial positions of the cloth.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): the shape at rest is computed from these positions. Also runs with Swift, which does not use the result.
 - `SetupNode_Kernel` (line 256, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: fills nodes from arrays of positions and inverse masses.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: only called by `SetupNodes`, which is unused.
 - `SetupNodes` (line 278)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SetupNode_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
 - `FinalizeNodes_Kernel` (line 285, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: copies the predicted positions of nodes to an array.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: only called by `FinalizeNodes`, which is unused.
 - `FinalizeNodes` (line 293)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `FinalizeNodes_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
 - `BuildDeviceEFAdjacency` (line 299)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Copies the list of faces around each edge to the GPU, as one flat array with offsets.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: registered on both meshes, used outside Swift collision. To confirm with `impact_zone` and `icm`.
 - `BuildDeviceVFAdjacency` (line 322)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Copies the list of faces around each vertex to the GPU, as one flat array with offsets.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: needed to build the representative triangles.
 - `BuildVFAdjacency` (line 349)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Older version of the next function, which also returns the adjacency to the CPU.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused, and not declared in the header.
 - `BuildVFAdjacency` (line 373)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Finds the faces around each vertex of a mesh and copies them to the GPU.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: needed to build the representative triangles.
 
 #### `src/physics/PhysicsMesh.cu`
 
@@ -2142,208 +2158,212 @@ Paths are relative to `xrtailor/`.
 #### `src/physics/dynamics/BasicSolver.cu`
 
 - `BendSolver::BendSolver` (line 7)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Empty constructor.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: bending in Swift mode.
 - `BendSolver::SetupGraphColoring` (line 9)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Groups the bend constraints by color, so that those of a color share no vertex and can be solved in parallel.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: bending in Swift mode.
 - `BendSolver::AddCloth` (line 37)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Adds the bend constraints of a cloth.
+  - probable_bug: Fixed: replaced the constraints of the previous clothes, so only the last cloth had bending.
+  - role_in_stated_objective: Useful: bending in Swift mode.
 - `BendSolver::Solve` (line 68)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Solves the bend constraints of one color.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: bending in Swift mode.
 - `BendSolver::Coloring` (line 73)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Returns the coloring.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: gives the solver the number of colors.
 - `StretchSolver::StretchSolver` (line 77)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Constructor, with an over-relaxation factor that is no longer applied.
+  - probable_bug: `sor` has no effect.
+  - role_in_stated_objective: Essential: stretch in Swift mode.
 - `StretchSolver::SetupGraphColoring` (line 79)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Groups the stretch constraints by color, so that those of a color share no vertex and can be solved in parallel.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: stretch in Swift mode.
 - `StretchSolver::AddCloth` (line 108)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Adds the stretch constraints of a cloth, one per edge.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: stretch in Swift mode.
 - `StretchSolver::Coloring` (line 127)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Returns the coloring.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: gives the solver the number of colors.
 - `StretchSolver::Solve` (line 131)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Solves the stretch constraints of one color.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: stretch in Swift mode.
 
 #### `src/physics/dynamics/BasicSolverHelper.cu`
 
 - `SolveBend_Kernel` (line 8, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: moves the 4 vertices of two adjacent triangles towards their fold angle at rest (XPBD).
+  - probable_bug: Fixed: measured a flat cloth as 180 degrees when its angle at rest is recorded as 0, limited the angle to 90 degrees and corrected in the wrong direction. A flat cloth was stretched, and a fold at rest was not kept. Also ignored part of the compliance, so stiffness depended on the number of iterations. A cloth that is flat but should be folded still does not move, as the direction is undefined.
+  - role_in_stated_objective: Useful: bending in Swift mode, gives the cloth its stiffness when it is folded or moved.
 - `SolveBend` (line 74)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SolveBend_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: bending in Swift mode.
 - `SolveStretch_Kernel` (line 80, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: moves the 2 vertices of an edge towards its length at rest (XPBD).
+  - probable_bug: `prev` and `sor` are not used, the code that needed them is commented out.
+  - role_in_stated_objective: Essential: main constraint of the cloth in Swift mode.
 - `SolveStretch` (line 135)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SolveStretch_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: stretch in Swift mode.
 
 #### `src/physics/dynamics/BindingConstraint.cu`
 
 - `BindingConstraint::BindingConstraint` (line 6)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Empty constructor.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed for a static mesh: only the glTF pipeline creates bindings.
 - `BindingConstraint::~BindingConstraint` (line 8)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Empty destructor.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed for a static mesh: only the glTF pipeline creates bindings.
 - `BindingConstraint::Add` (line 10)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Adds the vertices of a cloth to bind to the body, with their stiffness and distance.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed for a static mesh: only the glTF pipeline creates bindings.
 - `GenerateBinding_Kernel` (line 20, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: creates the binding of each vertex to a point of the body surface. A distance of 0 means the current distance.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed for a static mesh: only the glTF pipeline creates bindings.
 - `BindingConstraint::Generate` (line 47)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `GenerateBinding_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed for a static mesh: only the glTF pipeline creates bindings.
 - `SolveBinding_Kernel` (line 56, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: pulls each bound vertex back when it is further from its point of the body than its binding allows.
+  - probable_bug: Fixed: gave NaN for a vertex exactly on the body. The face normal `fn` is computed but not used.
+  - role_in_stated_objective: Not needed for a static mesh: only the glTF pipeline creates bindings. Good model for grabbing: bind vertices to points of a moving hand.
 - `BindingConstraint::Solve` (line 94)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SolveBinding_Kernel`, if there are bindings.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed for a static mesh: only the glTF pipeline creates bindings. Good model for grabbing.
 
 #### `src/physics/dynamics/FEMHelper.cu`
 
+**Quality solver only.**
+
 - `ComputeStrainMeta` (line 10)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Computes the area of a triangle at rest and the inverse of its 2D shape matrix.
+  - probable_bug: Fixed: rejected triangles with edges of about 1 mm or less as degenerate, and left the matrix uninitialized.
+  - role_in_stated_objective: Alternative (Quality solver only): stretch in Quality mode.
 - `InitStrain_Kernel` (line 42, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: creates the strain constraint of each face from its shape at rest and the material settings.
+  - probable_bug: Fixed with `ComputeStrainMeta`, whose result it ignores.
+  - role_in_stated_objective: Alternative (Quality solver only): stretch in Quality mode.
 - `InitStrain` (line 84)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `InitStrain_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): stretch in Quality mode.
 - `ComputeStrainCorrection` (line 94)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Correction of the 3 vertices of a triangle that reduces its elastic energy, for a material with different stiffnesses along two axes.
+  - probable_bug: Fixed: did nothing below an absolute limit, so meshes with edges of 5 mm or less could stretch by 10% without any resistance.
+  - role_in_stated_objective: Alternative (Quality solver only): stretch in Quality mode.
 - `SolveStrain_Kernel` (line 175, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: applies `ComputeStrainCorrection` to the faces of one color.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): stretch in Quality mode.
 - `SolveStrain` (line 214)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SolveStrain_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): stretch in Quality mode.
 - `ComputeHessianEnergy` (line 221)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Matrix of the isometric bending energy of two adjacent triangles.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 - `ComputeHessian` (line 247)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Other version of the same matrix, with other vertex order and factor.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
 - `InitIsometricBending_Kernel` (line 277, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: creates the bending constraint of each pair of adjacent triangles.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 - `InitIsometricBending` (line 307)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `InitIsometricBending_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 - `SolveIsometricBending_Kernel` (line 317, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: moves the 4 vertices of two adjacent triangles to reduce their bending energy (XPBD). The shape at rest is always flat.
+  - probable_bug: Fixed: gave NaN with a stiffness of 0.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 - `SolveIsometricBending` (line 390)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SolveIsometricBending_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 
 #### `src/physics/dynamics/FEMSolver.cu`
 
+**Quality solver only.**
+
 - `StrainSolver::StrainSolver` (line 9)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Constructor: groups the faces by color, so that those of a color share no vertex.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): stretch in Quality mode.
 - `StrainSolver::Init` (line 28)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Creates the strain constraints.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): stretch in Quality mode.
 - `StrainSolver::Solve` (line 36)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Solves the strain constraints of one color.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): stretch in Quality mode.
 - `StrainSolver::Coloring` (line 40)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Returns the coloring.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): stretch in Quality mode.
 - `IsometricBendingSolver::IsometricBendingSolver` (line 44)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Empty constructor.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 - `IsometricBendingSolver::SetupGraphColoring` (line 46)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Groups the bending constraints by color, so that those of a color share no vertex.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 - `IsometricBendingSolver::Init` (line 74)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Creates the bending constraints.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 - `IsometricBendingSolver::Coloring` (line 79)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Returns the coloring.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 - `IsometricBendingSolver::Solve` (line 83)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Solves the bending constraints of one color.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 - `IsometricBendingSolver::AddCloth` (line 88)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Adds the pairs of adjacent triangles of a cloth. The angles are ignored.
+  - probable_bug: Not a bug, but adds the indices to GPU memory one by one, which is slow for large meshes.
+  - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 
 #### `src/physics/dynamics/LongRangeAttachments.cu`
 
 - `SolveGeodesicLRA_Kernel` (line 5, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: keeps each vertex within its distance along the cloth to each attached vertex.
+  - probable_bug: With several attached vertices, two threads can move the same vertex at once and one correction is lost until the next iteration. Seen by reading, no visible effect in the examples.
+  - role_in_stated_objective: Useful: keeps a hanging cloth from stretching. Only acts when some vertices are attached. A grabbed vertex could play the same role.
 - `SolveGeodesicLRA` (line 28)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SolveGeodesicLRA_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: keeps a hanging cloth from stretching. Only acts when some vertices are attached.
 - `SolveEuclideanLRA_Kernel` (line 36, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: same, with straight distances.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused, the call is commented out.
 - `SolveEuclideanLRA` (line 62)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SolveEuclideanLRA_Kernel`.
+  - probable_bug: The call is commented out in `ClothSolverBase::SolveLongRangeAttachments`, so `GEODESIC_LRA: false` disables the attachments instead of using straight distances.
+  - role_in_stated_objective: None: unused.
 
 #### `src/physics/graph_coloring/Base.cu`
 
@@ -2400,12 +2420,16 @@ Paths are relative to `xrtailor/`.
 
 #### `src/physics/graph_coloring/impl/FEMIsometricBending.cu`
 
+**Quality solver only.**
+
 - `FEMIsometricBendingColoring::BuildAdjacencyTable` (line 6)
   - comment:
   - probable_bug:
   - role_in_stated_objective:
 
 #### `src/physics/graph_coloring/impl/FEMStrainColoring.cu`
+
+**Quality solver only.**
 
 - `BuildFEMStrainAdjacencyTable_Kernel` (line 6, kernel)
   - comment:
@@ -2443,6 +2467,8 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective:
 
 #### `src/physics/icm/GlobalIntersectionAnalysis.cu`
+
+**Quality solver only.**
 
 - `GlobalIntersectionAnalysis::GlobalIntersectionAnalysis` (line 11)
   - comment:
@@ -2498,6 +2524,8 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective:
 
 #### `src/physics/icm/IntersectionContourMinimization.cu`
+
+**Quality solver only.**
 
 - `EFIntersectionIsNull::operator()` (line 10)
   - comment:
@@ -2590,6 +2618,8 @@ Paths are relative to `xrtailor/`.
 
 #### `src/physics/impact_zone/Entry.cu`
 
+**Quality solver only.**
+
 - `independentImpacts` (line 25)
   - comment:
   - probable_bug:
@@ -2625,6 +2655,8 @@ Paths are relative to `xrtailor/`.
 
 #### `src/physics/impact_zone/Impact.cu`
 
+**Quality solver only.**
+
 - `Impact::Impact` (line 5)
   - comment:
   - probable_bug:
@@ -2639,6 +2671,8 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective:
 
 #### `src/physics/impact_zone/ImpactHelper.cu`
+
+**Quality solver only.**
 
 - `FaceBounds` (line 19)
   - comment:
@@ -2715,6 +2749,8 @@ Paths are relative to `xrtailor/`.
 
 #### `src/physics/impact_zone/ImpactZone.cu`
 
+**Quality solver only.**
+
 - `ImpactZone::ImpactZone` (line 9)
   - comment:
   - probable_bug:
@@ -2770,6 +2806,8 @@ Paths are relative to `xrtailor/`.
 
 #### `src/physics/impact_zone/ImpactZoneHelper.cu`
 
+**Quality solver only.**
+
 - `ZoneAttribute::ZoneAttribute` (line 20)
   - comment:
   - probable_bug:
@@ -2812,6 +2850,8 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective:
 
 #### `src/physics/impact_zone/ImpactZoneOptimizer.cu`
+
+**Quality solver only.**
 
 - `CollectCollisionNodes_Kernel` (line 12, kernel)
   - comment:
@@ -2875,6 +2915,8 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective:
 
 #### `src/physics/impact_zone/Optimizer.cu`
+
+**Quality solver only.**
 
 - `ClampViolation` (line 12)
   - comment:
@@ -2950,6 +2992,8 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective:
 
 #### `src/physics/impact_zone/ParallelImpactZoneOptimizer.cu`
+
+**Quality solver only.**
 
 - `CollectCollisionNodes_Kernel` (line 14, kernel)
   - comment:
@@ -3049,6 +3093,8 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective:
 
 #### `src/physics/impact_zone/ParallelOptimizer.cu`
+
+**Quality solver only.**
 
 - `PrintVector3` (line 15)
   - comment:
@@ -3190,77 +3236,77 @@ Paths are relative to `xrtailor/`.
 #### `src/physics/pbd_collision/PBDCollision.cu`
 
 - `VFConstraint::VFConstraint` (line 10)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Constructor: one contact per cloth vertex.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, vertex against face.
 - `VFConstraint::~VFConstraint` (line 15)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Empty destructor.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, vertex against face.
 - `GenerateVF_DCD_Kernel` (line 17, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: finds the point of the mesh nearest to each cloth vertex, among the nearby triangles.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, vertex against face.
 - `VFConstraint::Generate` (line 48)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `GenerateVF_DCD_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, vertex against face.
 - `SolveVFDCD_Kernel` (line 57, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: pushes each vertex to at least 1 mm in front of the triangle found.
+  - probable_bug: The 1 mm distance is a constant, not a setting. No friction with the mesh.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, vertex against face.
 - `VFConstraint::Solve` (line 86)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SolveVFDCD_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, vertex against face.
 - `EEConstraint::EEConstraint` (line 96)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Constructor: one contact per cloth edge.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, edge against edge.
 - `EEConstraint::~EEConstraint` (line 102)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Empty destructor.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, edge against edge.
 - `GenerateEE_DCD_Kernel` (line 104, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: finds the edge of the mesh nearest to each cloth edge. Representative triangles avoid testing shared edges twice.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, edge against edge.
 - `EEConstraint::Generate` (line 157)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `GenerateEE_DCD_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, edge against edge.
 - `SolveEEDCD_Kernel` (line 167, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: accumulates corrections that push each cloth edge to at least 1 mm in front of the face of the edge found.
+  - probable_bug: The 1 mm distance is a constant, not a setting. Only part of the correction is applied at each iteration, which slows convergence. `bvh_dev`, `object_rTris` and `dn` are not used.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, edge against edge.
 - `EEConstraint::Solve` (line 218)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SolveEEDCD_Kernel`. The caller then runs `ApplyDeltas`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, edge against edge.
 - `RTConstraint::RTConstraint` (line 233)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Constructor: one contact per cloth vertex.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, for fast vertices.
 - `RTConstraint::~RTConstraint` (line 238)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Empty destructor.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, for fast vertices.
 - `GenerateVFCCD_Kernel` (line 240, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: finds the first triangle crossed by each vertex between its previous and predicted positions.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, for fast vertices.
 - `RTConstraint::Generate` (line 273)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `GenerateVFCCD_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, for fast vertices.
 - `SolveVFCCD_Kernel` (line 283, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Kernel: brings each vertex that crossed a triangle back to its surface.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, for fast vertices.
 - `RTConstraint::Solve` (line 304)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Runs `SolveVFCCD_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, for fast vertices.
 
 #### `src/physics/predictive_contact/Solver.cu`
 
@@ -3382,6 +3428,8 @@ Paths are relative to `xrtailor/`.
 
 #### `src/physics/repulsion/ImminentRepulsion.cu`
 
+**Quality solver only.**
+
 - `ImminentRepulsion::ImminentRepulsion` (line 14)
   - comment:
   - probable_bug:
@@ -3437,6 +3485,8 @@ Paths are relative to `xrtailor/`.
 
 #### `src/physics/repulsion/ImminentRepulsionHelper.cu`
 
+**Quality solver only.**
+
 - `QuadIsNull::operator()` (line 6)
   - comment:
   - probable_bug:
@@ -3463,6 +3513,8 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective:
 
 #### `src/physics/repulsion/PBDRepulsion.cu`
+
+**Quality solver only.**
 
 - `PBDRepulsionSolver::PBDRepulsionSolver` (line 11)
   - comment:
@@ -3547,6 +3599,8 @@ Paths are relative to `xrtailor/`.
 
 #### `src/physics/repulsion/Proximity.cu`
 
+**Quality solver only.**
+
 - `Proximity::Proximity` (line 6)
   - comment:
   - probable_bug:
@@ -3581,6 +3635,8 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective:
 
 #### `src/physics/repulsion/RepulsionSolver.cu`
+
+**Quality solver only.**
 
 - `RepulsionSolver::RepulsionSolver` (line 9)
   - comment:
@@ -4763,44 +4819,44 @@ Paths are relative to `xrtailor/`.
 #### `src/physics/ClothSolverHelper.cpp`
 
 - `GenerateBendingElements` (line 4)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Finds each pair of adjacent triangles and its fold angle at rest.
+  - probable_bug: The test of the vertex order compares text, so vertex 5,1 also matches 5,12. Seen by reading: it can only swap the two vertices of the shared edge, which does not change the results.
+  - role_in_stated_objective: Useful: bending, in both modes.
 - `PrepareBasicStretchData` (line 90)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Computes the length at rest of each edge.
+  - probable_bug: Fixed: ignored the scale of the cloth, so a cloth with `SCALE` 2 shrank back to its original size. The distances of the attachments and the particle diameter had the same bug.
+  - role_in_stated_objective: Essential: stretch in Swift mode.
 - `BuildEFAdjacency` (line 111)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Lists the faces around each edge.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: see `BuildDeviceEFAdjacency`.
 
 #### `src/physics/Collider.cpp`
 
 - `Collider::Collider` (line 12)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Constructor of the scene component for a simple shape: sphere (0), plane (1) or cube (2).
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: the floor uses it. Can also represent simple hands.
 - `Collider::Start` (line 18)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Saves the initial position and transform.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: the floor uses it.
 - `Collider::FixedUpdate` (line 40)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Updates the current and last transforms, and the velocity.
+  - probable_bug: `velocity` is computed but never read.
+  - role_in_stated_objective: Useful: needed for moving shapes, such as hands.
 - `Collider::ComputeSDF` (line 49)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: CPU version of the collision with a shape.
+  - probable_bug: Returns nothing for a cube, which is undefined behavior. No effect, as it is unused.
+  - role_in_stated_objective: None: unused, the GPU version is `SDFCollider::ComputeSDF`.
 - `Collider::ComputePlaneSDF` (line 60)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: CPU version for a plane.
+  - probable_bug: Ignores the height of the plane. No effect, as it is unused.
+  - role_in_stated_objective: None: unused, the GPU version is `SDFCollider::ComputeSDF`.
 - `Collider::ComputeSphereSDF` (line 67)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: CPU version for a sphere.
+  - probable_bug: Divides by zero at the center. No effect, as it is unused.
+  - role_in_stated_objective: None: unused, the GPU version is `SDFCollider::ComputeSDF`.
 
 #### `src/physics/DebugDrawingHelper.cpp`
 
