@@ -34,12 +34,18 @@ done
 [ -n "${DISPLAY:-}" ] || die "DISPLAY is not set, an X server is required"
 [ -e /dev/nvidia-uvm ] || die "/dev/nvidia-uvm not found, is the NVIDIA driver loaded?"
 
-# The glTF examples wear garments generated from the sizes in examples/gltf/garments/.
-if grep -q '"PIPELINE_GLTF"' "${CONFIG}"; then
+# The glTF examples and the universal one with a character wear garments generated from the
+# sizes in examples/gltf/garments/.
+if grep -qE '"PIPELINE_GLTF"|OpenXRLab/Assets/' "${CONFIG}"; then
     python3 -c "import numpy" 2> /dev/null || die "python3 with numpy is required to generate the garments"
     for file in "${ROOT}"/examples/gltf/garments/*.json; do
         python3 "${ROOT}/tools/garment_generator.py" file "${file}" --if-changed --output "${ROOT}/Assets"
     done
+fi
+
+# The universal pipeline reads characters from .obj files.
+if grep -q 'OpenXRLab/Assets/Character/JQR.obj' "${CONFIG}"; then
+    python3 "${ROOT}/tools/rest_pose.py" "${ROOT}/examples/gltf/jqr_dance.glb" "${ROOT}/Assets/Character/JQR.obj"
 fi
 
 # Uses the cache when the image exists, recreates it when it was removed.

@@ -51,6 +51,24 @@ tools/garment_generator.py trousers --inseam 22 --thigh 62 --hem 62 --style lowe
 `--character FILE` selects another character file and `--output` another asset directory.
 `--help` lists everything.
 
+## With the universal pipeline
+
+The universal pipeline reads characters from `.obj` files, and they do not move. This writes the
+whole character in its rest pose, the pose the garments are draped on:
+
+```shell
+tools/rest_pose.py examples/gltf/jqr_dance.glb Assets/Character/JQR.obj
+```
+
+`examples/universal/simulation_conf_universal_jqr.json` puts the skirt on it.
+`scripts/docker_run.sh examples/universal/simulation_conf_universal_jqr.json` makes both files
+and runs it.
+
+This pipeline does not read the garment configuration, so nothing holds the waist unless its
+vertices are listed in `ATTACHED_INDICES`: without them the skirt falls to the floor. The example
+lists the 52 vertices of the waist. These numbers change with the sizes of the skirt, so update
+them when you change `lower_skirt`.
+
 ## Sizes
 
 All sizes are in centimeters, and are those of the finished garment, not of the body: add a few

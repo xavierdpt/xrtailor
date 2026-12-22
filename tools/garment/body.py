@@ -11,8 +11,8 @@ TYPES = {5121: "u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
 
-def load(path):
-    """Vertices and triangles of the skinned meshes, without the arms."""
+def load(path, arms=False):
+    """Vertices and triangles of the skinned meshes, without the arms unless asked for."""
     data = path.read_bytes()
     if data[:4] != b"glTF":
         raise GarmentError(f"{path} is not a .glb file")
@@ -64,7 +64,7 @@ def load(path):
             index = read(primitive["indices"]).reshape(-1, 3).astype(int)
             arm = is_arm[joint[np.arange(len(joint)), weight.argmax(1)]]
             vertices.append(skinned * 100)
-            faces.append(index[~arm[index].any(1)] + offset)
+            faces.append((index if arms else index[~arm[index].any(1)]) + offset)
             offset += len(position)
     if not vertices:
         raise GarmentError(f"{path} contains no skinned mesh")
