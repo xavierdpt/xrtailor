@@ -248,9 +248,10 @@ GUI::GUI(GLFWwindow* window) {
   (void)io;
   io.IniFilename = nullptr;
 
-  filesystem::path font_path(Global::engine_config.asset_directory);
-  font_path.append("DroidSans.ttf");
-  io.Fonts->AddFontFromFileTTF(font_path.string().c_str(), 19);
+  // Font built into ImGui, enlarged from its default of 13 pixels
+  ImFontConfig font_config;
+  font_config.SizePixels = 17;
+  io.Fonts->AddFontDefault(&font_config);
 
   // Setup Dear ImGui style
   CustomizeStyle();

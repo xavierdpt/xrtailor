@@ -3,7 +3,7 @@
 Goal: build and run XRTailor without the asset pack hosted on the original authors'
 Google Drive.
 
-Status: the shaders are now in the repository, the rest is not started.
+Status: shaders and font done, the rest is not started.
 
 ## Situation
 
@@ -24,7 +24,7 @@ Status: the shaders are now in the repository, the rest is not started.
 | `Shader/` | Nothing any more, see below |
 | `Helper/cylinder.obj` | Everything: marker showing where the light is |
 | `Helper/sphere.obj` | To check: only `SpawnSphere` loads it |
-| `DroidSans.ttf` | Interface font. To check: what happens without it |
+| `DroidSans.ttf` | Nothing any more, the font built into ImGui is used |
 | `Garment/JQR/` | glTF example (skirt) |
 | `Garment/SMPLH/`, `Garment/SMPLX/` | SMPL pipeline |
 | `Body/Template/` | SMPL pipeline (meshes and masks) |
@@ -52,7 +52,7 @@ copies.
 
 1. **Shaders**: done, included in the repository.
 2. **Light marker**: remove it, or generate the cylinder in code.
-3. **Font**: use the one built into ImGui.
+3. **Font**: done, the one built into ImGui is used.
 4. **`docker_run.sh`**: download the pack only for the examples that need it.
 5. **Check**: run the universal example without `Assets/`, and compare screenshots of the
    window before and after.
