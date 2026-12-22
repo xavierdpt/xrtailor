@@ -3,7 +3,8 @@
 Goal: during the dance of the glTF example, the body stays under the trousers and the hems stay
 above the floor.
 
-Status: fixed in swift mode, for the garments of the examples. Tangled legs have not been looked at.
+Status: fixed in swift mode, for the garments of the examples and for flared and wide-leg trousers.
+The two legs of wide trousers still cross for a moment in a few frames.
 
 ## Results
 
@@ -22,6 +23,14 @@ Leg area visible through the straight trousers, averaged over 12 views and one f
 
 The simulation is not deterministic: small differences mean nothing. More substeps also lower the
 average stretch, from 3% to 1%, but double the simulation time.
+
+Wide cuts, before and after (one run each, one frame out of 4). A crossing is an edge of one leg that
+goes through the fabric of the other:
+
+| Garment | Leg visible, average | Worst frame | Frames with crossings | Most crossings |
+|---|---|---|---|---|
+| Flared (`knee` 50, `hem` 60) | 8.1 -> 0.02 cm2 | 33 -> 0.4 cm2 | 11 -> 2% | 92 -> 60 |
+| Wide-leg (`thigh` 64, `knee` 64, `hem` 70) | 6.9 -> 0.02 cm2 | 28 -> 1.1 cm2 | 5 -> 5% | 155 -> 60 |
 
 ## Causes
 
@@ -48,7 +57,9 @@ Also fixed on the way:
 
 ## Left
 
-- Tangled legs, with wide hems (flared and wide-leg trousers around frame 165).
+- Wide trousers: the legs cross around frames 100 to 144, when they touch, and come apart again. No
+  tangle was seen around frame 165 any more. Self-collision only keeps vertices apart, so an edge can
+  still go through a triangle.
 - Quality mode with a glTF character: it runs, but at about 0.4 frames per second, and was stopped
   before the end. The result has not been looked at.
 
