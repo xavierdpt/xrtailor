@@ -205,12 +205,9 @@ def print_files(files):
 
 
 def print_functions(file):
-    kernels = any(kernel for _, _, kernel in file["functions"])
     print(f"#### `{file['path']}`\n")
-    print("| Line | Function |" + (" Kernel |" if kernels else ""))
-    print("|--:|---|" + (":-:|" if kernels else ""))
     for line, name, kernel in file["functions"]:
-        print(f"| {line} | `{name}` |" + ((" **K** |" if kernel else " |") if kernels else ""))
+        print(f"- `{name}` (line {line}{', kernel' if kernel else ''})")
     print()
 
 

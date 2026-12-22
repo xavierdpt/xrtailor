@@ -3,6 +3,18 @@
 > **The information below is as of commit `30769556613629c016ab16b743212b75018a9d40`**
 > (measured on 2026-12-22). Later changes to the code are not reflected.
 
+## Stated objective
+
+- **Main focus:** cloth simulation, and collision detection with a static mesh.
+- **Also of interest:** interactive manipulation of the cloth, to simulate grabbing it and moving it
+  around with multiple simulated hands, and so reposition it interactively.
+
+Every function is to be reviewed against this objective, to decide whether it is useful or can be
+deleted. The criteria for deletion are not decided yet. The review is recorded in
+[Functions by file](#functions-by-file).
+
+## About this document
+
 Which languages the project uses, in which files, with lines of code and the list of functions.
 
 This document is edited by hand. `tools/code_stats.py` prints up-to-date figures to compare with it,
@@ -444,1172 +456,3511 @@ All the functions of the project's own code, with the line where each one is def
 functions are left out, and so is the third-party code. Methods are shown with their class, and a
 name that appears several times in a file is usually an overload.
 
+Each function has three fields to fill in. An empty field means not reviewed yet.
+
+- `comment`: what the function is for.
+- `probable_bug`: anything in it that looks like a bug.
+- `role_in_stated_objective`: how it serves the [stated objective](#stated-objective), if it does.
+
 ### Functions in CUDA C++
 
-Paths are relative to `xrtailor/`. **K** marks the kernels.
+Paths are relative to `xrtailor/`.
 
 #### `include/xrtailor/core/Common.cuh`
 
-| Line | Function |
-|--:|---|
-| 49 | `ComputeGridSize` |
+- `ComputeGridSize` (line 49)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/core/DeviceHelper.cuh`
 
-| Line | Function |
-|--:|---|
-| 19 | `IsNull::operator()` |
-| 23 | `IsNull::operator()` |
-| 25 | `IsNull::operator()` |
-| 29 | `IsNull::operator()` |
-| 33 | `IsNull::operator()` |
-| 47 | `pointer` |
-| 52 | `pointer` |
-| 57 | `pointer` |
-| 62 | `pointer` |
-| 67 | `MemcpyHostToHost` |
+- `IsNull::operator()` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsNull::operator()` (line 23)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsNull::operator()` (line 25)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsNull::operator()` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsNull::operator()` (line 33)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `pointer` (line 47)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `pointer` (line 52)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `pointer` (line 57)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `pointer` (line 62)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemcpyHostToHost` (line 67)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/math/MathFunctions.cuh`
 
-| Line | Function |
-|--:|---|
-| 24 | `min` |
-| 29 | `min` |
-| 34 | `min` |
-| 39 | `max` |
-| 44 | `max` |
-| 49 | `max` |
-| 54 | `sqr` |
-| 59 | `abs` |
-| 63 | `Mixed` |
-| 68 | `MySwap` |
-| 75 | `Clamp` |
-| 80 | `Sign` |
+- `min` (line 24)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `min` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `min` (line 34)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `max` (line 39)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `max` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `max` (line 49)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `sqr` (line 54)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `abs` (line 59)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mixed` (line 63)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MySwap` (line 68)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Clamp` (line 75)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Sign` (line 80)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/math/Quaternion.cuh`
 
-| Line | Function |
-|--:|---|
-| 101 | `operator*` |
+- `operator*` (line 101)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/math/Transform3x3.cuh`
 
-| Line | Function |
-|--:|---|
-| 18 | `Transform3x3::Rows` |
-| 20 | `Transform3x3::Cols` |
-| 22 | `Transform3x3::rotation` |
-| 24 | `Transform3x3::rotation` |
-| 26 | `Transform3x3::translation` |
-| 28 | `Transform3x3::translation` |
-| 30 | `Transform3x3::scale` |
-| 32 | `Transform3x3::scale` |
+- `Transform3x3::Rows` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform3x3::Cols` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform3x3::rotation` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform3x3::rotation` (line 24)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform3x3::translation` (line 26)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform3x3::translation` (line 28)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform3x3::scale` (line 30)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform3x3::scale` (line 32)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/memory/Pair.cuh`
 
-| Line | Function |
-|--:|---|
-| 19 | `Pair::Pair` |
-| 23 | `Pair::operator==` |
-| 27 | `Pair::operator!=` |
-| 31 | `Pair::operator<` |
-| 35 | `Pair::operator+` |
+- `Pair::Pair` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Pair::operator==` (line 23)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Pair::operator!=` (line 27)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Pair::operator<` (line 31)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Pair::operator+` (line 35)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/physics/graph_coloring/Base.cuh`
 
-| Line | Function |
-|--:|---|
-| 19 | `GraphColoring::GraphColoring` |
-| 33 | `GraphColoring::~GraphColoring` |
+- `GraphColoring::GraphColoring` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GraphColoring::~GraphColoring` (line 33)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/physics/graph_coloring/impl/BendColoring.cuh`
 
-| Line | Function |
-|--:|---|
-| 10 | `BendColoring::BendColoring` |
+- `BendColoring::BendColoring` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/physics/graph_coloring/impl/FEMIsometricBending.cuh`
 
-| Line | Function |
-|--:|---|
-| 10 | `FEMIsometricBendingColoring::FEMIsometricBendingColoring` |
+- `FEMIsometricBendingColoring::FEMIsometricBendingColoring` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/physics/graph_coloring/impl/FEMStrainColoring.cuh`
 
-| Line | Function |
-|--:|---|
-| 10 | `FEMStrainColoring::FEMStrainColoring` |
+- `FEMStrainColoring::FEMStrainColoring` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/physics/graph_coloring/impl/MeshColoring.cuh`
 
-| Line | Function |
-|--:|---|
-| 10 | `MeshColoring::MeshColoring` |
+- `MeshColoring::MeshColoring` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/physics/graph_coloring/impl/StretchColoring.cuh`
 
-| Line | Function |
-|--:|---|
-| 10 | `StretchColoring::StretchColoring` |
+- `StretchColoring::StretchColoring` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/physics/pbd_collision/Constraint.cuh`
 
-| Line | Function |
-|--:|---|
-| 17 | `VFConstraint::VFConstraint` |
-| 34 | `EEConstraint::EEConstraint` |
-| 56 | `RTConstraint::RTConstraint` |
+- `VFConstraint::VFConstraint` (line 17)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EEConstraint::EEConstraint` (line 34)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTConstraint::RTConstraint` (line 56)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/physics/sdf/SDFCollider.cuh`
 
-| Line | Function |
-|--:|---|
-| 18 | `SDFCollider::SDFCollider` |
-| 29 | `SDFCollider::sgn` |
-| 36 | `SDFCollider::ComputeSDF` |
-| 91 | `SDFCollider::VelocityAt` |
+- `SDFCollider::SDFCollider` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SDFCollider::sgn` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SDFCollider::ComputeSDF` (line 36)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SDFCollider::VelocityAt` (line 91)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/core/DeviceHelper.cu`
 
-| Line | Function |
-|--:|---|
-| 5 | `AtomicAddX` |
-| 14 | `AtomicAdd` |
-| 23 | `AtomicAdd` |
-| 29 | `cudaCheckLast` |
+- `AtomicAddX` (line 5)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AtomicAdd` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AtomicAdd` (line 23)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `cudaCheckLast` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/math/BasicPrimitiveTests.cu`
 
-| Line | Function |
-|--:|---|
-| 6 | `NearestPoint` |
-| 102 | `NearestPoint` |
-| 195 | `RayIntersect` |
-| 242 | `RayIntersect` |
-| 286 | `InEdge` |
-| 303 | `ClosestPtSegmentSegment` |
-| 363 | `MinDist` |
-| 369 | `SignedVertexFaceDistance` |
-| 388 | `GetVertexFaceBarycentricCoordinates` |
-| 404 | `GetEdgeEdgeBarycentricCoordinates` |
-| 420 | `SignedEdgeEdgeDistance` |
-| 438 | `UnsignedVertexEdgeDistance` |
-| 451 | `UnsignedVertexFaceDistance` |
+- `NearestPoint` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `NearestPoint` (line 102)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RayIntersect` (line 195)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RayIntersect` (line 242)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InEdge` (line 286)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClosestPtSegmentSegment` (line 303)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MinDist` (line 363)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SignedVertexFaceDistance` (line 369)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetVertexFaceBarycentricCoordinates` (line 388)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetEdgeEdgeBarycentricCoordinates` (line 404)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SignedEdgeEdgeDistance` (line 420)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UnsignedVertexEdgeDistance` (line 438)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UnsignedVertexFaceDistance` (line 451)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/math/MathFunctions.cu`
 
-| Line | Function |
-|--:|---|
-| 7 | `CotTheta` |
-| 14 | `FaceNormal` |
-| 22 | `TriangleArea` |
-| 26 | `TriangleArea` |
-| 30 | `CopySign` |
-| 38 | `Length2` |
-| 42 | `RotateX` |
-| 46 | `Determinant3x3` |
-| 52 | `ScalarTripleProduct` |
-| 57 | `SameSign` |
-| 61 | `LineTriangleIntersects` |
-| 87 | `XVPos` |
-| 91 | `NewtonsMethod` |
-| 111 | `SolveQuadratic` |
-| 128 | `SolveCubic` |
+- `CotTheta` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FaceNormal` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `TriangleArea` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `TriangleArea` (line 26)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CopySign` (line 30)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Length2` (line 38)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RotateX` (line 42)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Determinant3x3` (line 46)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ScalarTripleProduct` (line 52)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SameSign` (line 57)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineTriangleIntersects` (line 61)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `XVPos` (line 87)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `NewtonsMethod` (line 91)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveQuadratic` (line 111)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveCubic` (line 128)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/math/Quaternion.cu`
 
-| Line | Function |
-|--:|---|
-| 5 | `Quaternion::Quaternion` |
-| 7 | `Quaternion::Quaternion` |
-| 10 | `Quaternion::Quaternion` |
-| 19 | `Quaternion::Quaternion` |
-| 28 | `Quaternion::Quaternion` |
-| 31 | `Quaternion::Quaternion` |
-| 46 | `Quaternion::operator=` |
-| 54 | `Quaternion::operator+=` |
-| 62 | `Quaternion::operator-=` |
-| 70 | `Quaternion::operator-` |
-| 74 | `Quaternion::operator-` |
-| 78 | `Quaternion::operator+` |
-| 82 | `Quaternion::operator*` |
-| 94 | `Quaternion::operator*` |
-| 98 | `Quaternion::operator/` |
-| 102 | `Quaternion::operator==` |
-| 108 | `Quaternion::operator!=` |
-| 114 | `int` |
-| 118 | `Quaternion::Norm` |
-| 125 | `Quaternion::NormSquared` |
-| 129 | `Quaternion::Normalize` |
-| 145 | `Quaternion::Inverse` |
-| 149 | `Quaternion::ToEulerAngle` |
-| 168 | `Quaternion::Angle` |
-| 172 | `Quaternion::Angle` |
-| 179 | `Quaternion::Dot` |
-| 183 | `Quaternion::Identity` |
-| 187 | `Quaternion::FromEulerAngles` |
-| 205 | `Quaternion::Conjugate` |
-| 210 | `Quaternion::Rotate` |
-| 221 | `Quaternion::ToMatrix3x3` |
-| 231 | `Quaternion::ToMatrix4x4` |
-| 264 | `Quaternion::Quaternion` |
-| 298 | `Quaternion::Quaternion` |
-| 332 | `Quaternion::ToRotationAxis` |
+- `Quaternion::Quaternion` (line 5)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Quaternion` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Quaternion` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Quaternion` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Quaternion` (line 28)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Quaternion` (line 31)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator=` (line 46)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator+=` (line 54)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator-=` (line 62)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator-` (line 70)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator-` (line 74)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator+` (line 78)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator*` (line 82)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator*` (line 94)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator/` (line 98)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator==` (line 102)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::operator!=` (line 108)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `int` (line 114)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Norm` (line 118)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::NormSquared` (line 125)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Normalize` (line 129)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Inverse` (line 145)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::ToEulerAngle` (line 149)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Angle` (line 168)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Angle` (line 172)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Dot` (line 179)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Identity` (line 183)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::FromEulerAngles` (line 187)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Conjugate` (line 205)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Rotate` (line 210)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::ToMatrix3x3` (line 221)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::ToMatrix4x4` (line 231)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Quaternion` (line 264)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::Quaternion` (line 298)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Quaternion::ToRotationAxis` (line 332)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/math/Transform3x3.cu`
 
-| Line | Function |
-|--:|---|
-| 7 | `Transform3x3::Transform3x3` |
-| 13 | `Transform3x3::Transform3x3` |
-| 20 | `Transform3x3::Transform3x3` |
-| 26 | `Transform3x3::operator*` |
+- `Transform3x3::Transform3x3` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform3x3::Transform3x3` (line 13)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform3x3::Transform3x3` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform3x3::operator*` (line 26)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/memory/Edge.cu`
 
-| Line | Function |
-|--:|---|
-| 7 | `Edge::Edge` |
-| 9 | `Edge::Edge` |
-| 14 | `Edge::ReplaceNode` |
-| 22 | `Edge::IsFree` |
-| 26 | `Edge::Length` |
-| 30 | `Edge::ComputeBounds` |
-| 42 | `Edge::ComputeNormal` |
+- `Edge::Edge` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Edge::Edge` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Edge::ReplaceNode` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Edge::IsFree` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Edge::Length` (line 26)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Edge::ComputeBounds` (line 30)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Edge::ComputeNormal` (line 42)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/memory/Face.cu`
 
-| Line | Function |
-|--:|---|
-| 4 | `Face::Face` |
-| 6 | `Face::Face` |
-| 9 | `Face::SetEdge` |
-| 23 | `Face::SetEdges` |
-| 29 | `Face::IsFree` |
-| 33 | `Face::Contain` |
-| 37 | `Face::Contain` |
-| 41 | `Face::Adjacent` |
-| 49 | `Face::Update` |
-| 55 | `Face::ComputeBounds` |
-| 67 | `Face::OppositeNode` |
+- `Face::Face` (line 4)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Face::Face` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Face::SetEdge` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Face::SetEdges` (line 23)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Face::IsFree` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Face::Contain` (line 33)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Face::Contain` (line 37)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Face::Adjacent` (line 41)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Face::Update` (line 49)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Face::ComputeBounds` (line 55)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Face::OppositeNode` (line 67)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/memory/MemoryPool.cu`
 
-| Line | Function |
-|--:|---|
-| 10 | `MemoryPool::MemoryPool` |
-| 19 | `MemoryPool::~MemoryPool` |
-| 21 | `MemoryPool::CreateNodes` |
-| 32 | `MemoryPool::CreateEdges` |
-| 42 | `MemoryPool::CreateFaces` |
-| 53 | `MemoryPool::NodeOffset` |
-| 57 | `MemoryPool::EdgeOffset` |
-| 61 | `MemoryPool::FaceOffset` |
-| 65 | `MemoryPool::SetupInitialPositions` |
-| 70 | `MemoryPool::SetupTmpPositions` |
-| 75 | `MemoryPool::SetupDeltas` |
-| 81 | `MemoryPool::AddEuclidean` |
-| 87 | `MemoryPool::AddGeodesic` |
-| 93 | `MemoryPool::UpdateColliders` |
-| 112 | `MemoryPool::NumGeodesics` |
-| 116 | `MemoryPool::SetupObstacleMaskedIndex` |
-| 121 | `MemoryPool::SetupObstacleMaskedIndex` |
-| 126 | `MemoryPool::SetupSkinnedObstacle` |
+- `MemoryPool::MemoryPool` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::~MemoryPool` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::CreateNodes` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::CreateEdges` (line 32)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::CreateFaces` (line 42)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::NodeOffset` (line 53)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::EdgeOffset` (line 57)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::FaceOffset` (line 61)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::SetupInitialPositions` (line 65)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::SetupTmpPositions` (line 70)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::SetupDeltas` (line 75)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::AddEuclidean` (line 81)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::AddGeodesic` (line 87)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::UpdateColliders` (line 93)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::NumGeodesics` (line 112)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::SetupObstacleMaskedIndex` (line 116)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::SetupObstacleMaskedIndex` (line 121)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MemoryPool::SetupSkinnedObstacle` (line 126)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/memory/Node.cu`
 
-| Line | Function |
-|--:|---|
-| 4 | `Node::Node` |
-| 6 | `Node::Node` |
-| 9 | `Node::ComputeBounds` |
-| 18 | `Node::Position` |
+- `Node::Node` (line 4)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Node::Node` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Node::ComputeBounds` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Node::Position` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/memory/RenderableVertex.cu`
 
-| Line | Function |
-|--:|---|
-| 5 | `RenderableVertex::RenderableVertex` |
+- `RenderableVertex::RenderableVertex` (line 5)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/ClothSolverHelper.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 19 | `SetSimulationParams` | |
-| 25 | `QueryNearestBarycentricClothToObstacle_Kernel` | **K** |
-| 55 | `QueryNearestBarycentricClothToObstacle` | |
-| 67 | `updateX_Kernel` | **K** |
-| 73 | `UpdateX` | |
-| 79 | `InitializePositions_Kernel` | **K** |
-| 85 | `InitializePositions` | |
-| 93 | `PredictPositions_Kernel` | **K** |
-| 101 | `PredictPositions` | |
-| 107 | `ApplyDeltas_Kernel` | **K** |
-| 119 | `ApplyDeltas` | |
-| 125 | `ComputeFriction` | |
-| 140 | `CollideParticles_Kernel` | **K** |
-| 182 | `CollideParticles` | |
-| 191 | `CollideSDF_Kernel` | **K** |
-| 208 | `CollideSDF` | |
-| 217 | `Finalize_Kernel` | **K** |
-| 226 | `Finalize` | |
-| 233 | `UpdatePredicted_Kernel` | **K** |
-| 238 | `UpdatePredicted` | |
-| 243 | `UpdateVertexKernel` | **K** |
-| 249 | `UpdateVertices` | |
-| 256 | `SetupNode_Kernel` | **K** |
-| 278 | `SetupNodes` | |
-| 285 | `FinalizeNodes_Kernel` | **K** |
-| 293 | `FinalizeNodes` | |
-| 299 | `BuildDeviceEFAdjacency` | |
-| 322 | `BuildDeviceVFAdjacency` | |
-| 349 | `BuildVFAdjacency` | |
-| 373 | `BuildVFAdjacency` | |
+- `SetSimulationParams` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `QueryNearestBarycentricClothToObstacle_Kernel` (line 25, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `QueryNearestBarycentricClothToObstacle` (line 55)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `updateX_Kernel` (line 67, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateX` (line 73)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializePositions_Kernel` (line 79, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializePositions` (line 85)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PredictPositions_Kernel` (line 93, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PredictPositions` (line 101)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ApplyDeltas_Kernel` (line 107, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ApplyDeltas` (line 119)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeFriction` (line 125)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollideParticles_Kernel` (line 140, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollideParticles` (line 182)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollideSDF_Kernel` (line 191, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollideSDF` (line 208)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Finalize_Kernel` (line 217, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Finalize` (line 226)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdatePredicted_Kernel` (line 233, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdatePredicted` (line 238)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateVertexKernel` (line 243, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateVertices` (line 249)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetupNode_Kernel` (line 256, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetupNodes` (line 278)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FinalizeNodes_Kernel` (line 285, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FinalizeNodes` (line 293)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BuildDeviceEFAdjacency` (line 299)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BuildDeviceVFAdjacency` (line 322)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BuildVFAdjacency` (line 349)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BuildVFAdjacency` (line 373)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/PhysicsMesh.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 14 | `RegisteredBuffer<T>::RegisteredBuffer` | |
-| 17 | `RegisteredBuffer<T>::~RegisteredBuffer` | |
-| 22 | `RegisteredBuffer<T>::Data` | |
-| 27 | `RegisteredBuffer<T>::operator T*` | |
-| 32 | `RegisteredBuffer<T>::operator[]` | |
-| 39 | `RegisteredBuffer<T>::Size` | |
-| 44 | `RegisteredBuffer<T>::Destroy` | |
-| 58 | `RegisteredBuffer<T>::RegisterBuffer` | |
-| 85 | `updateRenderingData_Kernel` | **K** |
-| 94 | `PhysicsMesh::PhysicsMesh` | |
-| 101 | `PhysicsMesh::Destroy` | |
-| 106 | `PhysicsMesh::~PhysicsMesh` | |
-| 110 | `FinalizeBuffer_Kernel` | **K** |
-| 117 | `PhysicsMesh::RegisterNewBuffer` | |
-| 139 | `PhysicsMesh::RegisterNewMesh` | |
-| 245 | `PhysicsMesh::UpdateIndices` | |
-| 250 | `PhysicsMesh::Sync` | |
-| 265 | `PhysicsMesh::GetOffsets` | |
-| 269 | `PhysicsMesh::NumSubmeshVertices` | |
-| 273 | `PhysicsMesh::SubmeshVertexOffsets` | |
-| 277 | `PhysicsMesh::SubmeshIndices` | |
-| 281 | `PhysicsMesh::UpdateNodeGeometries` | |
-| 285 | `PhysicsMesh::UpdateNormals` | |
-| 289 | `PhysicsMesh::UpdateMidstepNormals` | |
-| 293 | `MapPositions_Kernel` | **K** |
-| 299 | `MapPredicted_Kernel` | **K** |
-| 305 | `MapNormals_Kernel` | **K** |
-| 311 | `PhysicsMesh::HostPositions` | |
-| 325 | `PhysicsMesh::HostPredicted` | |
-| 339 | `PhysicsMesh::DevicePositions` | |
-| 350 | `PhysicsMesh::HostNormals` | |
-| 364 | `MapIndices_Kernel` | **K** |
-| 374 | `PhysicsMesh::HostIndices` | |
-| 388 | `mapColors_Kernel` | **K** |
-| 394 | `PhysicsMesh::HostColors` | |
-| 409 | `PhysicsMesh::DeviceIndices` | |
-| 419 | `GetInvMass_Kernel` | **K** |
-| 425 | `SetInvMass_Kernel` | **K** |
-| 431 | `GetX0_Kernel` | **K** |
-| 437 | `SetX0_Kernel` | **K** |
-| 443 | `PhysicsMesh::SetX0` | |
-| 449 | `PhysicsMesh::GetX0` | |
-| 464 | `PhysicsMesh::GetInvMass` | |
-| 480 | `PhysicsMesh::SetInvMass` | |
-| 486 | `setFree_Kernel` | **K** |
-| 492 | `PhysicsMesh::SetFree` | |
-| 498 | `SetVelocity_Kernel` | **K** |
-| 504 | `GetVelocity_Kernel` | **K** |
-| 510 | `PhysicsMesh::SetVelocity` | |
-| 516 | `PhysicsMesh::GetVelocity` | |
-| 531 | `ResetVelocity_Kernel` | **K** |
-| 536 | `PhysicsMesh::ResetVelocities` | |
-| 543 | `resetX_Kernel` | **K** |
-| 548 | `PhysicsMesh::ResetX` | |
-| 555 | `predictedToPosition_Kernel` | **K** |
-| 561 | `PhysicsMesh::PredictedToPositions` | |
-| 567 | `Interpolate_Kernel` | **K** |
-| 573 | `PhysicsMesh::Interpolate` | |
-| 579 | `PhysicsMesh::SetPtrOffset` | |
-| 585 | `PhysicsMesh::NumNodes` | |
-| 594 | `PhysicsMesh::NumEdges` | |
-| 598 | `PhysicsMesh::NumFaces` | |
-| 602 | `RegisterRTri_Kernel` | **K** |
-| 608 | `PhysicsMesh::RegisterRTris` | |
-| 616 | `RegisterEFAdjacency_Kernel` | **K** |
-| 630 | `PhysicsMesh::RegisterEFAdjacency` | |
+- `RegisteredBuffer<T>::RegisteredBuffer` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RegisteredBuffer<T>::~RegisteredBuffer` (line 17)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RegisteredBuffer<T>::Data` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RegisteredBuffer<T>::operator T*` (line 27)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RegisteredBuffer<T>::operator[]` (line 32)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RegisteredBuffer<T>::Size` (line 39)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RegisteredBuffer<T>::Destroy` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RegisteredBuffer<T>::RegisterBuffer` (line 58)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `updateRenderingData_Kernel` (line 85, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::PhysicsMesh` (line 94)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::Destroy` (line 101)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::~PhysicsMesh` (line 106)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FinalizeBuffer_Kernel` (line 110, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::RegisterNewBuffer` (line 117)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::RegisterNewMesh` (line 139)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::UpdateIndices` (line 245)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::Sync` (line 250)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::GetOffsets` (line 265)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::NumSubmeshVertices` (line 269)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::SubmeshVertexOffsets` (line 273)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::SubmeshIndices` (line 277)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::UpdateNodeGeometries` (line 281)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::UpdateNormals` (line 285)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::UpdateMidstepNormals` (line 289)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MapPositions_Kernel` (line 293, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MapPredicted_Kernel` (line 299, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MapNormals_Kernel` (line 305, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::HostPositions` (line 311)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::HostPredicted` (line 325)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::DevicePositions` (line 339)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::HostNormals` (line 350)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MapIndices_Kernel` (line 364, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::HostIndices` (line 374)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `mapColors_Kernel` (line 388, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::HostColors` (line 394)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::DeviceIndices` (line 409)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetInvMass_Kernel` (line 419, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetInvMass_Kernel` (line 425, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetX0_Kernel` (line 431, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetX0_Kernel` (line 437, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::SetX0` (line 443)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::GetX0` (line 449)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::GetInvMass` (line 464)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::SetInvMass` (line 480)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `setFree_Kernel` (line 486, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::SetFree` (line 492)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetVelocity_Kernel` (line 498, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetVelocity_Kernel` (line 504, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::SetVelocity` (line 510)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::GetVelocity` (line 516)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ResetVelocity_Kernel` (line 531, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::ResetVelocities` (line 536)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `resetX_Kernel` (line 543, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::ResetX` (line 548)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `predictedToPosition_Kernel` (line 555, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::PredictedToPositions` (line 561)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Interpolate_Kernel` (line 567, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::Interpolate` (line 573)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::SetPtrOffset` (line 579)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::NumNodes` (line 585)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::NumEdges` (line 594)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::NumFaces` (line 598)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RegisterRTri_Kernel` (line 602, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::RegisterRTris` (line 608)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RegisterEFAdjacency_Kernel` (line 616, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PhysicsMesh::RegisterEFAdjacency` (line 630)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/PhysicsMeshHelper.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 10 | `InitializeNodes_Kernel` | **K** |
-| 21 | `InitializeNodes` | |
-| 28 | `InitializeFaces_Kernel` | **K** |
-| 59 | `InitializeFaces` | |
-| 69 | `initializeEdges_Kernel` | **K** |
-| 84 | `InitializeEdges` | |
-| 91 | `updateNodeIndices_Kernel` | **K** |
-| 98 | `UpdateNodeIndices` | |
-| 118 | `updateFaceGeometries_Kernel` | **K** |
-| 125 | `UpdateFaceGeometries` | |
-| 131 | `InitializeNodeGeometriesLocal_Kernel` | **K** |
-| 142 | `InitializeNodeGeometriesGlobal_Kernel` | **K** |
-| 151 | `InitializeNodeNormals_Kernel` | **K** |
-| 158 | `InitializeNodeMidstepNormals_Kernel` | **K** |
-| 165 | `UpdateNodeGeometriesLocal_Kernel` | **K** |
-| 181 | `UpdateNodeGeometriesGlobal_Kernel` | **K** |
-| 196 | `updateNodeNormals_Kernel` | **K** |
-| 212 | `UpdateNodeMidstepNormals_Kernel` | **K** |
-| 227 | `FinalizeNodeGeometriesLocal_Kernel` | **K** |
-| 234 | `FinalizeNodeGeometriesGlobal_Kernel` | **K** |
-| 240 | `FinalizeNodeNormals_Kernel` | **K** |
-| 246 | `FinalizeNodeMidstepNormals_Kernel` | **K** |
-| 252 | `UpdateNodeGeometriesLocal` | |
-| 268 | `UpdateNodeGeometriesGlobal` | |
-| 282 | `UpdateNodeNormals` | |
-| 297 | `UpdateNodeMidstepNormals` | |
-| 312 | `UpdateFaceTypeAndIndex_Kernel` | **K** |
-| 327 | `UpdateFaceTypeAndIndices` | |
+- `InitializeNodes_Kernel` (line 10, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeNodes` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeFaces_Kernel` (line 28, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeFaces` (line 59)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `initializeEdges_Kernel` (line 69, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeEdges` (line 84)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `updateNodeIndices_Kernel` (line 91, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateNodeIndices` (line 98)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `updateFaceGeometries_Kernel` (line 118, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateFaceGeometries` (line 125)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeNodeGeometriesLocal_Kernel` (line 131, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeNodeGeometriesGlobal_Kernel` (line 142, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeNodeNormals_Kernel` (line 151, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeNodeMidstepNormals_Kernel` (line 158, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateNodeGeometriesLocal_Kernel` (line 165, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateNodeGeometriesGlobal_Kernel` (line 181, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `updateNodeNormals_Kernel` (line 196, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateNodeMidstepNormals_Kernel` (line 212, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FinalizeNodeGeometriesLocal_Kernel` (line 227, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FinalizeNodeGeometriesGlobal_Kernel` (line 234, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FinalizeNodeNormals_Kernel` (line 240, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FinalizeNodeMidstepNormals_Kernel` (line 246, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateNodeGeometriesLocal` (line 252)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateNodeGeometriesGlobal` (line 268)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateNodeNormals` (line 282)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateNodeMidstepNormals` (line 297)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateFaceTypeAndIndex_Kernel` (line 312, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateFaceTypeAndIndices` (line 327)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/broad_phase/Bounds.cu`
 
-| Line | Function |
-|--:|---|
-| 5 | `Bounds::Bounds` |
-| 15 | `Bounds::Bounds` |
-| 18 | `Bounds::Bounds` |
-| 53 | `Bounds::MinVector` |
-| 61 | `Bounds::MaxVector` |
-| 69 | `Bounds::operator+` |
-| 73 | `Bounds::operator+=` |
-| 78 | `Bounds::operator+=` |
-| 83 | `Bounds::Center` |
-| 87 | `Bounds::MajorAxis` |
-| 97 | `Bounds::Dilate` |
-| 107 | `Bounds::Distance` |
-| 115 | `Bounds::Overlap` |
-| 126 | `Bounds::Overlap` |
-| 130 | `Bounds::Overlap` |
-| 138 | `GetIntersection` |
-| 148 | `InBox` |
-| 158 | `Bounds::Overlap` |
-| 193 | `Bounds::Merge` |
-| 204 | `Bounds::Merge` |
+- `Bounds::Bounds` (line 5)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Bounds` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Bounds` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::MinVector` (line 53)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::MaxVector` (line 61)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::operator+` (line 69)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::operator+=` (line 73)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::operator+=` (line 78)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Center` (line 83)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::MajorAxis` (line 87)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Dilate` (line 97)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Distance` (line 107)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Overlap` (line 115)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Overlap` (line 126)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Overlap` (line 130)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetIntersection` (line 138)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InBox` (line 148)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Overlap` (line 158)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Merge` (line 193)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Bounds::Merge` (line 204)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/broad_phase/lbvh/BVH.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 22 | `expand_bits` | |
-| 33 | `morton_code` | |
-| 48 | `common_upper_bits` | |
-| 52 | `common_upper_bits` | |
-| 57 | `determine_range` | |
-| 107 | `determine_range` | |
-| 158 | `find_split` | |
-| 185 | `find_split` | |
-| 212 | `BuildInternalEscapeIndexTable_Kernel` | **K** |
-| 251 | `BuildExternalEscapeIndexTable_Kernel` | **K** |
-| 266 | `BuildEscapeIndexTable` | |
-| 275 | `ConstructInternalNodes32Bits_Kernel` | **K** |
-| 297 | `ConstructInternalNodes64Bits_Kernel` | **K** |
-| 319 | `ConstructInternalNodesCUDA` | |
-| 325 | `ConstructInternalNodesCUDA` | |
-| 331 | `MapHierarchy_Kernel` | **K** |
-| 342 | `DefaultMortonCodeCalculator::DefaultMortonCodeCalculator` | |
-| 344 | `DefaultMortonCodeCalculator::operator()` | |
-| 359 | `BVH::BVH` | |
-| 361 | `BVH::~BVH` | |
-| 363 | `BVH::GetDeviceRepr` | |
-| 372 | `BVH::GetDeviceRepr` | |
-| 382 | `UpdateObjects_Kernel` | **K** |
-| 423 | `InitAABBs_Kernel` | **K** |
-| 464 | `ComputeMortons_Kernel` | **K** |
-| 483 | `InitObjectIndices_Kernel` | **K** |
-| 489 | `ConstructLeafNodes_Kernel` | **K** |
-| 504 | `Merge` | |
-| 515 | `AssignAABBCAS_Kernel` | **K** |
-| 540 | `AssignAABBAtomic_Kernel` | **K** |
-| 559 | `CopyAABB_Kernel` | **K** |
-| 565 | `BVH::UpdateData` | |
-| 575 | `BVH::GetRootAABB` | |
-| 579 | `BVH::ObjectsHost` | |
-| 583 | `BVH::NodesHost` | |
-| 587 | `BVH::AABBsHost` | |
-| 591 | `BVH::DefaultAABBsHost` | |
-| 595 | `BVH::InternalEscapeIndexTableHost` | |
-| 599 | `BVH::ExternalEscapeIndexTableHost` | |
-| 604 | `BVH::NumInternalNodes` | |
-| 607 | `BVH::NumNodes` | |
-| 610 | `BVH::NumObjects` | |
-| 614 | `BVH::IsActive` | |
-| 618 | `BVH::Construct` | |
-| 724 | `RefitExternalNode_Kernel` | **K** |
-| 747 | `RefitExternalNode_Kernel` | **K** |
-| 770 | `RefitExternalNodeMidstep_Kernel` | **K** |
-| 795 | `BVH::RefitMidstep` | |
-| 820 | `Update_Kernel` | **K** |
-| 836 | `BVH::Update` | |
-| 854 | `PredictiveRefitExternalNode_Kernel` | **K** |
-| 881 | `QueryDevice` | |
-| 957 | `QueryDeviceStackless` | |
-| 989 | `QueryDeviceStackless` | |
-| 1023 | `QueryDeviceStackless` | |
-| 1057 | `CountPairsStack_Kernel` | **K** |
-| 1096 | `FindPairsStack_Kernel` | **K** |
-| 1149 | `CountPairs_Kernel` | **K** |
-| 1191 | `FindPairs_Kernel` | **K** |
-| 1237 | `CountPairsSelf_Kernel` | **K** |
-| 1271 | `FindPairsSelf_Kernel` | **K** |
-| 1315 | `Traverse` | |
-| 1342 | `Traverse` | |
-| 1367 | `TraverseStack` | |
-| 1394 | `TraverseStack` | |
-| 1426 | `Traverse` | |
+- `expand_bits` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `morton_code` (line 33)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `common_upper_bits` (line 48)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `common_upper_bits` (line 52)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `determine_range` (line 57)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `determine_range` (line 107)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `find_split` (line 158)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `find_split` (line 185)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BuildInternalEscapeIndexTable_Kernel` (line 212, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BuildExternalEscapeIndexTable_Kernel` (line 251, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BuildEscapeIndexTable` (line 266)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ConstructInternalNodes32Bits_Kernel` (line 275, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ConstructInternalNodes64Bits_Kernel` (line 297, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ConstructInternalNodesCUDA` (line 319)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ConstructInternalNodesCUDA` (line 325)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MapHierarchy_Kernel` (line 331, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `DefaultMortonCodeCalculator::DefaultMortonCodeCalculator` (line 342)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `DefaultMortonCodeCalculator::operator()` (line 344)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::BVH` (line 359)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::~BVH` (line 361)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::GetDeviceRepr` (line 363)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::GetDeviceRepr` (line 372)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateObjects_Kernel` (line 382, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitAABBs_Kernel` (line 423, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeMortons_Kernel` (line 464, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitObjectIndices_Kernel` (line 483, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ConstructLeafNodes_Kernel` (line 489, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Merge` (line 504)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AssignAABBCAS_Kernel` (line 515, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AssignAABBAtomic_Kernel` (line 540, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CopyAABB_Kernel` (line 559, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::UpdateData` (line 565)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::GetRootAABB` (line 575)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::ObjectsHost` (line 579)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::NodesHost` (line 583)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::AABBsHost` (line 587)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::DefaultAABBsHost` (line 591)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::InternalEscapeIndexTableHost` (line 595)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::ExternalEscapeIndexTableHost` (line 599)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::NumInternalNodes` (line 604)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::NumNodes` (line 607)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::NumObjects` (line 610)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::IsActive` (line 614)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::Construct` (line 618)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RefitExternalNode_Kernel` (line 724, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RefitExternalNode_Kernel` (line 747, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RefitExternalNodeMidstep_Kernel` (line 770, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::RefitMidstep` (line 795)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Update_Kernel` (line 820, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BVH::Update` (line 836)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PredictiveRefitExternalNode_Kernel` (line 854, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `QueryDevice` (line 881)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `QueryDeviceStackless` (line 957)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `QueryDeviceStackless` (line 989)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `QueryDeviceStackless` (line 1023)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CountPairsStack_Kernel` (line 1057, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FindPairsStack_Kernel` (line 1096, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CountPairs_Kernel` (line 1149, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FindPairs_Kernel` (line 1191, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CountPairsSelf_Kernel` (line 1237, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FindPairsSelf_Kernel` (line 1271, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Traverse` (line 1315)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Traverse` (line 1342)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `TraverseStack` (line 1367)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `TraverseStack` (line 1394)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Traverse` (line 1426)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/broad_phase/lbvh/BVHHelper.cu`
 
-| Line | Function |
-|--:|---|
-| 9 | `distance_calculator::operator()` |
-| 106 | `Infinity` |
-| 114 | `MinDist` |
-| 128 | `MinMaxDist` |
-| 153 | `AtomicMinFloat` |
-| 165 | `AtomicMinDouble` |
-| 178 | `AtomicMaxFloat` |
-| 189 | `AtomicMaxDouble` |
-| 203 | `AtomicMin` |
-| 211 | `AtomicMax` |
+- `distance_calculator::operator()` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Infinity` (line 106)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MinDist` (line 114)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MinMaxDist` (line 128)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AtomicMinFloat` (line 153)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AtomicMinDouble` (line 165)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AtomicMaxFloat` (line 178)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AtomicMaxDouble` (line 189)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AtomicMin` (line 203)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AtomicMax` (line 211)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/broad_phase/spatial_hash/SpatialHashGPU.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 9 | `ComputeIntCoord` | |
-| 13 | `HashCoords` | |
-| 18 | `HashPosition` | |
-| 27 | `FindCellStart_Kernel` | **K** |
-| 56 | `CacheNeighbors_Kernel` | **K** |
-| 102 | `Sort` | |
-| 121 | `ComputeParticleHash_Kernel` | **K** |
-| 128 | `HashObjects` | |
-| 162 | `SpatialHashGPU::SpatialHashGPU` | |
-| 179 | `SetInitialPositions_Kernel` | **K** |
-| 185 | `SpatialHashGPU::SetInitialPositions` | |
-| 192 | `SpatialHashGPU::Hash` | |
+- `ComputeIntCoord` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `HashCoords` (line 13)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `HashPosition` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FindCellStart_Kernel` (line 27, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CacheNeighbors_Kernel` (line 56, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Sort` (line 102)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeParticleHash_Kernel` (line 121, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `HashObjects` (line 128)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SpatialHashGPU::SpatialHashGPU` (line 162)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetInitialPositions_Kernel` (line 179, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SpatialHashGPU::SetInitialPositions` (line 185)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SpatialHashGPU::Hash` (line 192)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/dynamics/BasicSolver.cu`
 
-| Line | Function |
-|--:|---|
-| 7 | `BendSolver::BendSolver` |
-| 9 | `BendSolver::SetupGraphColoring` |
-| 37 | `BendSolver::AddCloth` |
-| 68 | `BendSolver::Solve` |
-| 73 | `BendSolver::Coloring` |
-| 77 | `StretchSolver::StretchSolver` |
-| 79 | `StretchSolver::SetupGraphColoring` |
-| 108 | `StretchSolver::AddCloth` |
-| 127 | `StretchSolver::Coloring` |
-| 131 | `StretchSolver::Solve` |
+- `BendSolver::BendSolver` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BendSolver::SetupGraphColoring` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BendSolver::AddCloth` (line 37)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BendSolver::Solve` (line 68)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BendSolver::Coloring` (line 73)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `StretchSolver::StretchSolver` (line 77)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `StretchSolver::SetupGraphColoring` (line 79)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `StretchSolver::AddCloth` (line 108)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `StretchSolver::Coloring` (line 127)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `StretchSolver::Solve` (line 131)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/dynamics/BasicSolverHelper.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 8 | `SolveBend_Kernel` | **K** |
-| 74 | `SolveBend` | |
-| 80 | `SolveStretch_Kernel` | **K** |
-| 135 | `SolveStretch` | |
+- `SolveBend_Kernel` (line 8, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveBend` (line 74)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveStretch_Kernel` (line 80, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveStretch` (line 135)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/dynamics/BindingConstraint.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 6 | `BindingConstraint::BindingConstraint` | |
-| 8 | `BindingConstraint::~BindingConstraint` | |
-| 10 | `BindingConstraint::Add` | |
-| 20 | `GenerateBinding_Kernel` | **K** |
-| 47 | `BindingConstraint::Generate` | |
-| 56 | `SolveBinding_Kernel` | **K** |
-| 94 | `BindingConstraint::Solve` | |
+- `BindingConstraint::BindingConstraint` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BindingConstraint::~BindingConstraint` (line 8)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BindingConstraint::Add` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GenerateBinding_Kernel` (line 20, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BindingConstraint::Generate` (line 47)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveBinding_Kernel` (line 56, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BindingConstraint::Solve` (line 94)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/dynamics/FEMHelper.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 10 | `ComputeStrainMeta` | |
-| 42 | `InitStrain_Kernel` | **K** |
-| 84 | `InitStrain` | |
-| 94 | `ComputeStrainCorrection` | |
-| 175 | `SolveStrain_Kernel` | **K** |
-| 214 | `SolveStrain` | |
-| 221 | `ComputeHessianEnergy` | |
-| 247 | `ComputeHessian` | |
-| 277 | `InitIsometricBending_Kernel` | **K** |
-| 307 | `InitIsometricBending` | |
-| 317 | `SolveIsometricBending_Kernel` | **K** |
-| 390 | `SolveIsometricBending` | |
+- `ComputeStrainMeta` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitStrain_Kernel` (line 42, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitStrain` (line 84)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeStrainCorrection` (line 94)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveStrain_Kernel` (line 175, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveStrain` (line 214)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeHessianEnergy` (line 221)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeHessian` (line 247)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitIsometricBending_Kernel` (line 277, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitIsometricBending` (line 307)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveIsometricBending_Kernel` (line 317, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveIsometricBending` (line 390)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/dynamics/FEMSolver.cu`
 
-| Line | Function |
-|--:|---|
-| 9 | `StrainSolver::StrainSolver` |
-| 28 | `StrainSolver::Init` |
-| 36 | `StrainSolver::Solve` |
-| 40 | `StrainSolver::Coloring` |
-| 44 | `IsometricBendingSolver::IsometricBendingSolver` |
-| 46 | `IsometricBendingSolver::SetupGraphColoring` |
-| 74 | `IsometricBendingSolver::Init` |
-| 79 | `IsometricBendingSolver::Coloring` |
-| 83 | `IsometricBendingSolver::Solve` |
-| 88 | `IsometricBendingSolver::AddCloth` |
+- `StrainSolver::StrainSolver` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `StrainSolver::Init` (line 28)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `StrainSolver::Solve` (line 36)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `StrainSolver::Coloring` (line 40)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsometricBendingSolver::IsometricBendingSolver` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsometricBendingSolver::SetupGraphColoring` (line 46)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsometricBendingSolver::Init` (line 74)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsometricBendingSolver::Coloring` (line 79)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsometricBendingSolver::Solve` (line 83)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsometricBendingSolver::AddCloth` (line 88)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/dynamics/LongRangeAttachments.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 5 | `SolveGeodesicLRA_Kernel` | **K** |
-| 28 | `SolveGeodesicLRA` | |
-| 36 | `SolveEuclideanLRA_Kernel` | **K** |
-| 62 | `SolveEuclideanLRA` | |
+- `SolveGeodesicLRA_Kernel` (line 5, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveGeodesicLRA` (line 28)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveEuclideanLRA_Kernel` (line 36, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveEuclideanLRA` (line 62)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/graph_coloring/Base.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 12 | `Initialization_Kernel` | **K** |
-| 30 | `SetupRandState_Kernel` | **K** |
-| 36 | `TentativeColoring_Kernel` | **K** |
-| 71 | `ConflictResolution_Kernel` | **K** |
-| 119 | `FeedTheHungry_Kernel` | **K** |
-| 141 | `ValidateColored_Kernel` | **K** |
-| 148 | `GraphColoring::ColorUsed` | |
-| 163 | `GraphColoring::Paint` | |
+- `Initialization_Kernel` (line 12, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetupRandState_Kernel` (line 30, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `TentativeColoring_Kernel` (line 36, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ConflictResolution_Kernel` (line 71, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FeedTheHungry_Kernel` (line 119, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ValidateColored_Kernel` (line 141, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GraphColoring::ColorUsed` (line 148)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GraphColoring::Paint` (line 163)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/graph_coloring/GraphColoringHelper.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 6 | `BuildBendAdjacencyTable_Kernel` | **K** |
-| 33 | `BuildBendAdjacencyTable` | |
+- `BuildBendAdjacencyTable_Kernel` (line 6, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BuildBendAdjacencyTable` (line 33)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/graph_coloring/impl/BendColoring.cu`
 
-| Line | Function |
-|--:|---|
-| 6 | `BendColoring::BuildAdjacencyTable` |
+- `BendColoring::BuildAdjacencyTable` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/graph_coloring/impl/FEMIsometricBending.cu`
 
-| Line | Function |
-|--:|---|
-| 6 | `FEMIsometricBendingColoring::BuildAdjacencyTable` |
+- `FEMIsometricBendingColoring::BuildAdjacencyTable` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/graph_coloring/impl/FEMStrainColoring.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 6 | `BuildFEMStrainAdjacencyTable_Kernel` | **K** |
-| 30 | `FEMStrainColoring::BuildAdjacencyTable` | |
+- `BuildFEMStrainAdjacencyTable_Kernel` (line 6, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FEMStrainColoring::BuildAdjacencyTable` (line 30)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/graph_coloring/impl/MeshColoring.cu`
 
-| Line | Function |
-|--:|---|
-| 6 | `MeshColoring::BuildAdjacencyTable` |
-| 60 | `MeshColoring::BuildAdjacencyTableDummy` |
-| 119 | `MeshColoring::AssignColors` |
+- `MeshColoring::BuildAdjacencyTable` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshColoring::BuildAdjacencyTableDummy` (line 60)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshColoring::AssignColors` (line 119)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/graph_coloring/impl/StretchColoring.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 6 | `BuildStretchAdjacencyTable_Kernel` | **K** |
-| 26 | `StretchColoring::BuildAdjacencyTable` | |
+- `BuildStretchAdjacencyTable_Kernel` (line 6, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `StretchColoring::BuildAdjacencyTable` (line 26)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/icm/GlobalIntersectionAnalysis.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 11 | `GlobalIntersectionAnalysis::GlobalIntersectionAnalysis` | |
-| 13 | `GlobalIntersectionAnalysis::~GlobalIntersectionAnalysis` | |
-| 15 | `FloodFillColoring_Kernel` | **K** |
-| 56 | `UpdateState_Kernel` | **K** |
-| 70 | `WriteBackColor_Kernel` | **K** |
-| 94 | `GlobalIntersectionAnalysis::FloodFillIntersectionIslands` | |
-| 190 | `IsEFIntersection` | |
-| 229 | `EvaluateIntersection_Kernel` | **K** |
-| 256 | `GlobalIntersectionAnalysis::FindIntersections` | |
-| 276 | `GlobalIntersectionAnalysis::HostIntersections` | |
-| 280 | `GlobalIntersectionAnalysis::HostIntersectionStates` | |
-| 284 | `GlobalIntersectionAnalysis::EdgeStates` | |
-| 288 | `GlobalIntersectionAnalysis::FaceStates` | |
+- `GlobalIntersectionAnalysis::GlobalIntersectionAnalysis` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GlobalIntersectionAnalysis::~GlobalIntersectionAnalysis` (line 13)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FloodFillColoring_Kernel` (line 15, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateState_Kernel` (line 56, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `WriteBackColor_Kernel` (line 70, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GlobalIntersectionAnalysis::FloodFillIntersectionIslands` (line 94)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsEFIntersection` (line 190)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EvaluateIntersection_Kernel` (line 229, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GlobalIntersectionAnalysis::FindIntersections` (line 256)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GlobalIntersectionAnalysis::HostIntersections` (line 276)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GlobalIntersectionAnalysis::HostIntersectionStates` (line 280)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GlobalIntersectionAnalysis::EdgeStates` (line 284)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GlobalIntersectionAnalysis::FaceStates` (line 288)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/icm/IntersectionContourMinimization.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 10 | `EFIntersectionIsNull::operator()` | |
-| 14 | `IntersectionWithGradientIsNull::operator()` | |
-| 19 | `ICM::ICM` | |
-| 21 | `ICM::ICM` | |
-| 29 | `ICM::~ICM` | |
-| 31 | `ICM::UpdatePairs` | |
-| 37 | `EvalGradient` | |
-| 61 | `checkEFPair` | |
-| 129 | `UpdateGradient_Kernel` | **K** |
-| 168 | `ICM::UpdateGradient` | |
-| 180 | `CheckEFPairGIA` | |
-| 241 | `UpdateGradientGIA_Kernel` | **K** |
-| 261 | `AccumulateGradientGIA_Kernel` | **K** |
-| 277 | `WriteBackGradient_Kernel` | **K** |
-| 301 | `ICM::UpdateGradientGIA` | |
-| 333 | `ICM::HostIntersections` | |
-| 338 | `ApplyImpulse_Kernel` | **K** |
-| 360 | `ICM::ApplyImpulse` | |
-| 367 | `AccumulateGradient_Kernel` | **K** |
-| 394 | `ApplyGradient_Kernel` | **K** |
-| 411 | `ICM::ApplyGradient` | |
-| 424 | `DetangleStep` | |
+- `EFIntersectionIsNull::operator()` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IntersectionWithGradientIsNull::operator()` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ICM::ICM` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ICM::ICM` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ICM::~ICM` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ICM::UpdatePairs` (line 31)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EvalGradient` (line 37)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `checkEFPair` (line 61)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateGradient_Kernel` (line 129, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ICM::UpdateGradient` (line 168)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckEFPairGIA` (line 180)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateGradientGIA_Kernel` (line 241, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AccumulateGradientGIA_Kernel` (line 261, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `WriteBackGradient_Kernel` (line 277, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ICM::UpdateGradientGIA` (line 301)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ICM::HostIntersections` (line 333)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ApplyImpulse_Kernel` (line 338, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ICM::ApplyImpulse` (line 360)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AccumulateGradient_Kernel` (line 367, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ApplyGradient_Kernel` (line 394, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ICM::ApplyGradient` (line 411)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `DetangleStep` (line 424)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/impact_zone/Entry.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 25 | `independentImpacts` | |
-| 72 | `ClearColors_Kernel` | **K** |
-| 78 | `ClearObstacleColors_Kernel` | **K** |
-| 84 | `SetupColor_Kernel` | **K** |
-| 114 | `SetupNode_Kernel` | **K** |
-| 120 | `SetupObstacleNode_Kernel` | **K** |
-| 129 | `FillNodeColor_Kernel` | **K** |
-| 140 | `CollisionStep` | |
+- `independentImpacts` (line 25)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClearColors_Kernel` (line 72, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClearObstacleColors_Kernel` (line 78, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetupColor_Kernel` (line 84, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetupNode_Kernel` (line 114, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetupObstacleNode_Kernel` (line 120, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FillNodeColor_Kernel` (line 129, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollisionStep` (line 140)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/impact_zone/Impact.cu`
 
-| Line | Function |
-|--:|---|
-| 5 | `Impact::Impact` |
-| 7 | `Impact::operator<` |
-| 11 | `ImpactDebug::ImpactDebug` |
+- `Impact::Impact` (line 5)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Impact::operator<` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactDebug::ImpactDebug` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/impact_zone/ImpactHelper.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 19 | `FaceBounds` | |
-| 34 | `CheckImpact` | |
-| 89 | `CheckVertexFaceImpact` | |
-| 102 | `CheckEdgeEdgeImpact` | |
-| 116 | `CheckImpacts_Kernel` | **K** |
-| 173 | `CheckImpacts` | |
-| 179 | `ClearColors_Kernel` | **K** |
-| 185 | `ClearObstacleColors_Kernel` | **K** |
-| 192 | `SetupColor_Kernel` | **K** |
-| 216 | `FindImpacts` | |
-| 245 | `InitializeImpactNode_Kernel` | **K** |
-| 259 | `InitializeImpactNodes` | |
-| 265 | `CollectRelativeImpacts_Kernel` | **K** |
-| 293 | `CollectRelativeImpacts` | |
-| 300 | `SetImpactMinIndices_Kernel` | **K** |
-| 306 | `SetImpactMinIndices` | |
-| 312 | `CheckIndependentImpacts_Kernel` | **K** |
-| 337 | `CheckIndependentImpacts` | |
+- `FaceBounds` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckImpact` (line 34)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckVertexFaceImpact` (line 89)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckEdgeEdgeImpact` (line 102)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckImpacts_Kernel` (line 116, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckImpacts` (line 173)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClearColors_Kernel` (line 179, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClearObstacleColors_Kernel` (line 185, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetupColor_Kernel` (line 192, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FindImpacts` (line 216)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeImpactNode_Kernel` (line 245, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeImpactNodes` (line 259)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollectRelativeImpacts_Kernel` (line 265, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollectRelativeImpacts` (line 293)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetImpactMinIndices_Kernel` (line 300, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetImpactMinIndices` (line 306)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckIndependentImpacts_Kernel` (line 312, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckIndependentImpacts` (line 337)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/impact_zone/ImpactZone.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 9 | `ImpactZone::ImpactZone` | |
-| 11 | `ImpactZone::~ImpactZone` | |
-| 13 | `FlattenNode_Kernel` | **K** |
-| 21 | `ImpactZone::FlattenNodes` | |
-| 29 | `ImpactZone::SortNodes` | |
-| 37 | `ImpactZone::Enabled` | |
-| 40 | `ImpactZone::Enable` | |
-| 43 | `ImpactZone::Disable` | |
-| 47 | `ImpactZone::IsActive` | |
-| 51 | `ImpactZone::SetActive` | |
-| 55 | `ImpactZone::SetPassive` | |
-| 59 | `ImpactZone::Merge` | |
-| 76 | `ImpactZone::Intersects` | |
+- `ImpactZone::ImpactZone` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::~ImpactZone` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FlattenNode_Kernel` (line 13, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::FlattenNodes` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::SortNodes` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::Enabled` (line 37)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::Enable` (line 40)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::Disable` (line 43)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::IsActive` (line 47)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::SetActive` (line 51)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::SetPassive` (line 55)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::Merge` (line 59)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZone::Intersects` (line 76)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/impact_zone/ImpactZoneHelper.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 20 | `ZoneAttribute::ZoneAttribute` | |
-| 22 | `InitializeNodeColor_Kernel` | **K** |
-| 38 | `FloodFillColoring_Kernel` | **K** |
-| 97 | `WriteBackNodeColor_Kernel` | **K** |
-| 118 | `EncodeImpactNode_Kernel` | **K** |
-| 131 | `IsolateImpactZones` | |
-| 227 | `IsolateImpacts` | |
-| 336 | `FlattenImpactZone_Kernel` | **K** |
-| 344 | `AddImpacts` | |
-| 386 | `FlattenImpactZones` | |
+- `ZoneAttribute::ZoneAttribute` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitializeNodeColor_Kernel` (line 22, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FloodFillColoring_Kernel` (line 38, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `WriteBackNodeColor_Kernel` (line 97, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EncodeImpactNode_Kernel` (line 118, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsolateImpactZones` (line 131)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsolateImpacts` (line 227)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FlattenImpactZone_Kernel` (line 336, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AddImpacts` (line 344)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FlattenImpactZones` (line 386)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/impact_zone/ImpactZoneOptimizer.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 12 | `CollectCollisionNodes_Kernel` | **K** |
-| 30 | `SetDiff_Kernel` | **K** |
-| 36 | `SetIndices_Kernel` | **K** |
-| 43 | `CollisionInv_Kernel` | **K** |
-| 52 | `CollisionObjective_Kernel` | **K** |
-| 72 | `CollisionObjectiveGradient_Kernel` | **K** |
-| 82 | `CollisionConstraint_Kernel` | **K** |
-| 100 | `CollectCollisionConstraintGradient_Kernel` | **K** |
-| 111 | `AddConstraintGradient_Kernel` | **K** |
-| 118 | `ImpactZoneOptimizer::ImpactZoneOptimizer` | |
-| 164 | `ImpactZoneOptimizer::~ImpactZoneOptimizer` | |
-| 166 | `ImpactZoneOptimizer::Objective` | |
-| 177 | `ImpactZoneOptimizer::ObjectiveGradient` | |
-| 184 | `ImpactZoneOptimizer::Constraint` | |
-| 193 | `ImpactZoneOptimizer::ConstraintGradient` | |
+- `CollectCollisionNodes_Kernel` (line 12, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetDiff_Kernel` (line 30, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetIndices_Kernel` (line 36, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollisionInv_Kernel` (line 43, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollisionObjective_Kernel` (line 52, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollisionObjectiveGradient_Kernel` (line 72, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollisionConstraint_Kernel` (line 82, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollectCollisionConstraintGradient_Kernel` (line 100, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AddConstraintGradient_Kernel` (line 111, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZoneOptimizer::ImpactZoneOptimizer` (line 118)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZoneOptimizer::~ImpactZoneOptimizer` (line 164)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZoneOptimizer::Objective` (line 166)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZoneOptimizer::ObjectiveGradient` (line 177)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZoneOptimizer::Constraint` (line 184)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImpactZoneOptimizer::ConstraintGradient` (line 193)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/impact_zone/Optimizer.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 12 | `ClampViolation` | |
-| 17 | `Initialize_Kernel` | **K** |
-| 23 | `Finalize_Kernel` | **K** |
-| 29 | `ComputeCoefficient_Kernel` | **K** |
-| 36 | `ComputeSquare_Kernel` | **K** |
-| 42 | `ComputeLambda2_Kernel` | **K** |
-| 48 | `UpdateMultiplier_Kernel` | **K** |
-| 55 | `ComputeNorm2_Kernel` | **K** |
-| 70 | `ComputeNextX_Kernel` | **K** |
-| 77 | `ChebyshevAccelerate_Kernel` | **K** |
-| 84 | `Optimizer::Optimizer` | |
-| 86 | `Optimizer::~Optimizer` | |
-| 88 | `Optimizer::Initialize` | |
-| 93 | `Optimizer::Finalize` | |
-| 98 | `Optimizer::Value` | |
-| 124 | `Optimizer::ValueAndGradient` | |
-| 155 | `Optimizer::UpdateMultiplier` | |
-| 165 | `Optimizer::Solve` | |
+- `ClampViolation` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Initialize_Kernel` (line 17, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Finalize_Kernel` (line 23, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeCoefficient_Kernel` (line 29, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeSquare_Kernel` (line 36, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeLambda2_Kernel` (line 42, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateMultiplier_Kernel` (line 48, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeNorm2_Kernel` (line 55, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeNextX_Kernel` (line 70, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ChebyshevAccelerate_Kernel` (line 77, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Optimizer::Optimizer` (line 84)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Optimizer::~Optimizer` (line 86)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Optimizer::Initialize` (line 88)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Optimizer::Finalize` (line 93)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Optimizer::Value` (line 98)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Optimizer::ValueAndGradient` (line 124)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Optimizer::UpdateMultiplier` (line 155)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Optimizer::Solve` (line 165)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/impact_zone/ParallelImpactZoneOptimizer.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 14 | `CollectCollisionNodes_Kernel` | **K** |
-| 36 | `SetDiff_Kernel` | **K** |
-| 42 | `SetIndices_Kernel` | **K** |
-| 49 | `CollisionInv_Kernel` | **K** |
-| 58 | `CollisionObjective_Kernel` | **K** |
-| 71 | `CollisionObjectiveGradient_Kernel` | **K** |
-| 81 | `CollisionConstraint_Kernel` | **K** |
-| 99 | `CollectCollisionConstraintGradient_Kernel` | **K** |
-| 110 | `AddConstraintGradient_Kernel` | **K** |
-| 117 | `PaintNodeWithImpact_Kernel` | **K** |
-| 129 | `NodeComp::operator()` | |
-| 144 | `SetupZoneAttribute_Kernel` | **K** |
-| 167 | `ParallelImpactZoneOptimizer::ParallelImpactZoneOptimizer` | |
-| 284 | `ParallelImpactZoneOptimizer::~ParallelImpactZoneOptimizer` | |
-| 286 | `ParallelImpactZoneOptimizer::Objective` | |
-| 293 | `ParallelImpactZoneOptimizer::ObjectiveGradient` | |
-| 300 | `ParallelImpactZoneOptimizer::Constraint` | |
-| 309 | `ParallelImpactZoneOptimizer::ConstraintGradient` | |
-| 336 | `BacktrackingLineSearchTrivial_Kernel` | **K** |
-| 399 | `WarpReduce` | |
-| 415 | `BacktrackingLineSearchAdvanced_Kernel` | **K** |
-| 499 | `ParallelImpactZoneOptimizer::LineSearchStep` | |
-| 509 | `UpdateConvergency_Kernel` | **K** |
-| 524 | `ParallelImpactZoneOptimizer::UpdateConvergency` | |
+- `CollectCollisionNodes_Kernel` (line 14, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetDiff_Kernel` (line 36, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetIndices_Kernel` (line 42, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollisionInv_Kernel` (line 49, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollisionObjective_Kernel` (line 58, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollisionObjectiveGradient_Kernel` (line 71, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollisionConstraint_Kernel` (line 81, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CollectCollisionConstraintGradient_Kernel` (line 99, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AddConstraintGradient_Kernel` (line 110, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PaintNodeWithImpact_Kernel` (line 117, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `NodeComp::operator()` (line 129)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetupZoneAttribute_Kernel` (line 144, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelImpactZoneOptimizer::ParallelImpactZoneOptimizer` (line 167)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelImpactZoneOptimizer::~ParallelImpactZoneOptimizer` (line 284)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelImpactZoneOptimizer::Objective` (line 286)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelImpactZoneOptimizer::ObjectiveGradient` (line 293)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelImpactZoneOptimizer::Constraint` (line 300)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelImpactZoneOptimizer::ConstraintGradient` (line 309)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BacktrackingLineSearchTrivial_Kernel` (line 336, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `WarpReduce` (line 399)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BacktrackingLineSearchAdvanced_Kernel` (line 415, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelImpactZoneOptimizer::LineSearchStep` (line 499)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateConvergency_Kernel` (line 509, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelImpactZoneOptimizer::UpdateConvergency` (line 524)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/impact_zone/ParallelOptimizer.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 15 | `PrintVector3` | |
-| 27 | `PrintScalar` | |
-| 40 | `ClampViolation` | |
-| 45 | `Initialize_Kernel` | **K** |
-| 51 | `Finalize_Kernel` | **K** |
-| 57 | `ComputeCoefficient_Kernel` | **K** |
-| 64 | `ComputeSquare_Kernel` | **K** |
-| 70 | `UpdateMultiplier_Kernel` | **K** |
-| 77 | `ComputeNextX_Kernel` | **K** |
-| 84 | `NextX_Kernel` | **K** |
-| 102 | `ChebyshevAccelerate_Kernel` | **K** |
-| 121 | `ParallelOptimizer::ParallelOptimizer` | |
-| 123 | `ParallelOptimizer::~ParallelOptimizer` | |
-| 125 | `ParallelOptimizer::Initialize` | |
-| 130 | `ParallelOptimizer::Finalize` | |
-| 135 | `ParallelOptimizer::TotalGradient` | |
-| 148 | `ParallelOptimizer::UpdateMultiplier` | |
-| 158 | `ResetWolfeCondition_Kernel` | **K** |
-| 165 | `InitStepLength_Kernel` | **K** |
-| 172 | `PreconditionStepLength_Kernel` | **K** |
-| 180 | `AdjustStepLength_Kernel` | **K** |
-| 188 | `GetNumBlocks` | |
-| 194 | `WarpReduce` | |
-| 210 | `WarpReduceLocal_Kernel` | **K** |
-| 279 | `WarpReduceGlobal_Kernel` | **K** |
-| 335 | `ReduceBaselineLocal_Kernel` | **K** |
-| 389 | `ReduceBaselineGlobal_Kernel` | **K** |
-| 430 | `ParallelOptimizer::ReduceLocal` | |
-| 462 | `ComputeNorm2_Kernel` | **K** |
-| 469 | `ComputeNorm2Debug_Kernel` | **K** |
-| 478 | `ParallelOptimizer::Reduce` | |
-| 504 | `WolfeConditionSatisfiedComp::operator()` | |
-| 510 | `ZoneConvergeComp::operator()` | |
-| 513 | `ParallelOptimizer::Solve` | |
+- `PrintVector3` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PrintScalar` (line 27)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClampViolation` (line 40)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Initialize_Kernel` (line 45, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Finalize_Kernel` (line 51, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeCoefficient_Kernel` (line 57, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeSquare_Kernel` (line 64, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateMultiplier_Kernel` (line 70, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeNextX_Kernel` (line 77, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `NextX_Kernel` (line 84, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ChebyshevAccelerate_Kernel` (line 102, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelOptimizer::ParallelOptimizer` (line 121)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelOptimizer::~ParallelOptimizer` (line 123)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelOptimizer::Initialize` (line 125)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelOptimizer::Finalize` (line 130)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelOptimizer::TotalGradient` (line 135)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelOptimizer::UpdateMultiplier` (line 148)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ResetWolfeCondition_Kernel` (line 158, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `InitStepLength_Kernel` (line 165, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PreconditionStepLength_Kernel` (line 172, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AdjustStepLength_Kernel` (line 180, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetNumBlocks` (line 188)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `WarpReduce` (line 194)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `WarpReduceLocal_Kernel` (line 210, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `WarpReduceGlobal_Kernel` (line 279, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ReduceBaselineLocal_Kernel` (line 335, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ReduceBaselineGlobal_Kernel` (line 389, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelOptimizer::ReduceLocal` (line 430)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeNorm2_Kernel` (line 462, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeNorm2Debug_Kernel` (line 469, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelOptimizer::Reduce` (line 478)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `WolfeConditionSatisfiedComp::operator()` (line 504)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ZoneConvergeComp::operator()` (line 510)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParallelOptimizer::Solve` (line 513)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/pbd_collision/PBDCollision.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 10 | `VFConstraint::VFConstraint` | |
-| 15 | `VFConstraint::~VFConstraint` | |
-| 17 | `GenerateVF_DCD_Kernel` | **K** |
-| 48 | `VFConstraint::Generate` | |
-| 57 | `SolveVFDCD_Kernel` | **K** |
-| 86 | `VFConstraint::Solve` | |
-| 96 | `EEConstraint::EEConstraint` | |
-| 102 | `EEConstraint::~EEConstraint` | |
-| 104 | `GenerateEE_DCD_Kernel` | **K** |
-| 157 | `EEConstraint::Generate` | |
-| 167 | `SolveEEDCD_Kernel` | **K** |
-| 218 | `EEConstraint::Solve` | |
-| 233 | `RTConstraint::RTConstraint` | |
-| 238 | `RTConstraint::~RTConstraint` | |
-| 240 | `GenerateVFCCD_Kernel` | **K** |
-| 273 | `RTConstraint::Generate` | |
-| 283 | `SolveVFCCD_Kernel` | **K** |
-| 304 | `RTConstraint::Solve` | |
+- `VFConstraint::VFConstraint` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VFConstraint::~VFConstraint` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GenerateVF_DCD_Kernel` (line 17, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VFConstraint::Generate` (line 48)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveVFDCD_Kernel` (line 57, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VFConstraint::Solve` (line 86)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EEConstraint::EEConstraint` (line 96)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EEConstraint::~EEConstraint` (line 102)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GenerateEE_DCD_Kernel` (line 104, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EEConstraint::Generate` (line 157)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveEEDCD_Kernel` (line 167, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EEConstraint::Solve` (line 218)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTConstraint::RTConstraint` (line 233)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTConstraint::~RTConstraint` (line 238)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GenerateVFCCD_Kernel` (line 240, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTConstraint::Generate` (line 273)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveVFCCD_Kernel` (line 283, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTConstraint::Solve` (line 304)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/predictive_contact/Solver.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 19 | `SetSelfCollisionParams` | |
-| 24 | `VVConstraint::VVConstraint` | |
-| 30 | `VVConstraint::~VVConstraint` | |
-| 32 | `GenerateVV_Kernel` | **K** |
-| 101 | `VVConstraint::GenerateStackless` | |
-| 132 | `SolveVV_Kernel` | **K** |
-| 173 | `VVConstraint::Solve` | |
-| 187 | `VFConstraint::VFConstraint` | |
-| 193 | `VFConstraint::~VFConstraint` | |
-| 195 | `GenerateVF_Kernel` | **K** |
-| 283 | `VFConstraint::GenerateStackless` | |
-| 314 | `SolveVF_Kernel` | **K** |
-| 395 | `VFConstraint::Solve` | |
-| 410 | `EEConstraint::EEConstraint` | |
-| 416 | `EEConstraint::~EEConstraint` | |
-| 418 | `GenerateEE_Kernel` | **K** |
-| 511 | `EEConstraint::GenerateStackless` | |
-| 544 | `SolveEE_Kernel` | **K** |
-| 610 | `EEConstraint::Solve` | |
+- `SetSelfCollisionParams` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VVConstraint::VVConstraint` (line 24)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VVConstraint::~VVConstraint` (line 30)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GenerateVV_Kernel` (line 32, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VVConstraint::GenerateStackless` (line 101)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveVV_Kernel` (line 132, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VVConstraint::Solve` (line 173)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VFConstraint::VFConstraint` (line 187)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VFConstraint::~VFConstraint` (line 193)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GenerateVF_Kernel` (line 195, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VFConstraint::GenerateStackless` (line 283)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveVF_Kernel` (line 314, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VFConstraint::Solve` (line 395)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EEConstraint::EEConstraint` (line 410)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EEConstraint::~EEConstraint` (line 416)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GenerateEE_Kernel` (line 418, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EEConstraint::GenerateStackless` (line 511)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolveEE_Kernel` (line 544, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EEConstraint::Solve` (line 610)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/representative_triangle/RTriangle.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 6 | `SetRTriVertex` | |
-| 9 | `SetRTriEdge` | |
-| 12 | `RTriVertex` | |
-| 15 | `RTriEdge` | |
-| 19 | `RTriBuild_Kernel` | **K** |
-| 76 | `RTriangle::param` | |
-| 84 | `RTriangle::RTriangle` | |
-| 85 | `RTriangle::~RTriangle` | |
-| 87 | `RTriangle::Init` | |
+- `SetRTriVertex` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SetRTriEdge` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTriVertex` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTriEdge` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTriBuild_Kernel` (line 19, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTriangle::param` (line 76)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTriangle::RTriangle` (line 84)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTriangle::~RTriangle` (line 85)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTriangle::Init` (line 87)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/repulsion/ImminentRepulsion.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 14 | `ImminentRepulsion::ImminentRepulsion` | |
-| 16 | `ImminentRepulsion::InitializeDeltas` | |
-| 21 | `ImminentRepulsion::UpdateProximity` | |
-| 30 | `EvaluateVFQuadrature_Kernel` | **K** |
-| 49 | `EvaluateEEQuadrature_Kernel` | **K** |
-| 72 | `ImminentRepulsion::Generate` | |
-| 104 | `ComputeImminentImpulse_Kernel` | **K** |
-| 122 | `ApplyImminentImpulse_Kernel` | **K** |
-| 138 | `ApplyImminentImpulse` | |
-| 147 | `UpdateVelocity_Kernel` | **K** |
-| 153 | `ImminentRepulsion::Solve` | |
-| 171 | `MapQuadIndex_Kernel` | **K** |
-| 180 | `ImminentRepulsion::HostQuadIndices` | |
+- `ImminentRepulsion::ImminentRepulsion` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImminentRepulsion::InitializeDeltas` (line 16)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImminentRepulsion::UpdateProximity` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EvaluateVFQuadrature_Kernel` (line 30, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EvaluateEEQuadrature_Kernel` (line 49, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImminentRepulsion::Generate` (line 72)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeImminentImpulse_Kernel` (line 104, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ApplyImminentImpulse_Kernel` (line 122, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ApplyImminentImpulse` (line 138)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateVelocity_Kernel` (line 147, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImminentRepulsion::Solve` (line 153)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MapQuadIndex_Kernel` (line 171, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImminentRepulsion::HostQuadIndices` (line 180)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/repulsion/ImminentRepulsionHelper.cu`
 
-| Line | Function |
-|--:|---|
-| 6 | `QuadIsNull::operator()` |
-| 10 | `CheckImminentVFQuadrature` |
-| 45 | `CheckImminentEEQuadrature` |
-| 77 | `EvaluateImminentImpulse` |
-| 148 | `evaluateImminentRepulsiveImpulse` |
-| 195 | `AccumulateImpulses` |
+- `QuadIsNull::operator()` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckImminentVFQuadrature` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckImminentEEQuadrature` (line 45)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EvaluateImminentImpulse` (line 77)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `evaluateImminentRepulsiveImpulse` (line 148)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AccumulateImpulses` (line 195)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/repulsion/PBDRepulsion.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 11 | `PBDRepulsionSolver::PBDRepulsionSolver` | |
-| 13 | `PBDRepulsionSolver::PBDRepulsionSolver` | |
-| 20 | `PBDRepulsionSolver::~PBDRepulsionSolver` | |
-| 22 | `PBDRepulsionSolver::UpdatePairs` | |
-| 35 | `CheckVFProximity` | |
-| 46 | `CheckEEProximity` | |
-| 58 | `EvaluateProximity_Kernel` | **K** |
-| 115 | `PBDRepulsionSolver::UpdateProximities` | |
-| 151 | `CheckEEImpulse` | |
-| 195 | `CheckVFImpulse` | |
-| 264 | `AccumulateRepulsions` | |
-| 279 | `EvaluatePBDRepulsion_Kernel` | **K** |
-| 299 | `ApplyPBDImpulse_Kernel` | **K** |
-| 315 | `PBDRepulsionSolver::Solve` | |
-| 329 | `EvaluateVFProximity` | |
-| 411 | `EvaluateEEProximity` | |
-| 470 | `EvaluateRep_Kernel` | **K** |
-| 503 | `PBDRepulsionSolver::SolveNoProximity` | |
-| 518 | `MapQuad_Kernel` | **K** |
-| 527 | `PBDRepulsionSolver::HostQuadIndices` | |
+- `PBDRepulsionSolver::PBDRepulsionSolver` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PBDRepulsionSolver::PBDRepulsionSolver` (line 13)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PBDRepulsionSolver::~PBDRepulsionSolver` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PBDRepulsionSolver::UpdatePairs` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckVFProximity` (line 35)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckEEProximity` (line 46)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EvaluateProximity_Kernel` (line 58, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PBDRepulsionSolver::UpdateProximities` (line 115)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckEEImpulse` (line 151)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CheckVFImpulse` (line 195)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AccumulateRepulsions` (line 264)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EvaluatePBDRepulsion_Kernel` (line 279, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ApplyPBDImpulse_Kernel` (line 299, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PBDRepulsionSolver::Solve` (line 315)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EvaluateVFProximity` (line 329)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EvaluateEEProximity` (line 411)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EvaluateRep_Kernel` (line 470, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PBDRepulsionSolver::SolveNoProximity` (line 503)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MapQuad_Kernel` (line 518, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PBDRepulsionSolver::HostQuadIndices` (line 527)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/repulsion/Proximity.cu`
 
-| Line | Function |
-|--:|---|
-| 6 | `Proximity::Proximity` |
-| 10 | `Proximity::Proximity` |
-| 21 | `Proximity::Proximity` |
-| 38 | `ProximityIsNull::operator()` |
-| 42 | `VFProximity::VFProximity` |
-| 44 | `VFProximity::operator<` |
-| 51 | `EEProximity::EEProximity` |
-| 53 | `RTProximity::RTProximity` |
+- `Proximity::Proximity` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Proximity::Proximity` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Proximity::Proximity` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ProximityIsNull::operator()` (line 38)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VFProximity::VFProximity` (line 42)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `VFProximity::operator<` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EEProximity::EEProximity` (line 51)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RTProximity::RTProximity` (line 53)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/repulsion/RepulsionSolver.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 9 | `RepulsionSolver::RepulsionSolver` | |
-| 11 | `RepulsionSolver::~RepulsionSolver` | |
-| 13 | `RepulsionSolver::CheckProximity` | |
-| 20 | `GenerateVFProximity` | |
-| 32 | `GenerateProximity_Kernel` | **K** |
-| 52 | `is_duplicate_vf_proximity::operator()` | |
-| 57 | `RepulsionSolver::GenerateRepulsiveConstraints` | |
-| 78 | `solveVFProximity_Kernel` | **K** |
-| 95 | `RepulsionSolver::Solve` | |
+- `RepulsionSolver::RepulsionSolver` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RepulsionSolver::~RepulsionSolver` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RepulsionSolver::CheckProximity` (line 13)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GenerateVFProximity` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GenerateProximity_Kernel` (line 32, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `is_duplicate_vf_proximity::operator()` (line 52)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RepulsionSolver::GenerateRepulsiveConstraints` (line 57)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `solveVFProximity_Kernel` (line 78, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RepulsionSolver::Solve` (line 95)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rag_doll/gltf/GLTFHelper.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 5 | `JointAnimation_Kernel` | **K** |
-| 20 | `JointAnimation` | |
-| 29 | `PointsAnimation` | **K** |
-| 84 | `Skin_Kernel` | **K** |
-| 136 | `SkinAnimation` | |
-| 149 | `SkinAnimation` | |
+- `JointAnimation_Kernel` (line 5, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimation` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointsAnimation` (line 29, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Skin_Kernel` (line 84, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SkinAnimation` (line 136)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SkinAnimation` (line 149)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rag_doll/gltf/GLTFLoader.cu`
 
-| Line | Function |
-|--:|---|
-| 14 | `LogDeviceMat4` |
-| 31 | `LogDeviceInt` |
-| 39 | `LogDeviceVector3` |
-| 52 | `LogDeviceVector4` |
-| 65 | `GLTFLoader::GLTFLoader` |
-| 71 | `GLTFLoader::~GLTFLoader` |
-| 73 | `LoadImageData` |
-| 79 | `GLTFLoader::InsertMidstepAnimation` |
-| 183 | `GLTFLoader::LoadGltf` |
-| 467 | `GLTFLoader::UpdateTransformState` |
-| 478 | `GLTFLoader::BuildInverseBindMatrices` |
-| 528 | `GLTFLoader::GetVertexLocationWithJointTransform` |
-| 548 | `GLTFLoader::UpdateAnimationMatrix` |
-| 625 | `GLTFLoader::UpdateJointWorldMatrix` |
-| 647 | `GLTFLoader::TestLBS` |
-| 659 | `GLTFLoader::UpdateAnimation` |
-| 690 | `GLTFLoader::UpdateAnimation` |
-| 718 | `GLTFLoader::InitializeData` |
+- `LogDeviceMat4` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LogDeviceInt` (line 31)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LogDeviceVector3` (line 39)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LogDeviceVector4` (line 52)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::GLTFLoader` (line 65)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::~GLTFLoader` (line 71)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LoadImageData` (line 73)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::InsertMidstepAnimation` (line 79)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::LoadGltf` (line 183)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::UpdateTransformState` (line 467)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::BuildInverseBindMatrices` (line 478)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::GetVertexLocationWithJointTransform` (line 528)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::UpdateAnimationMatrix` (line 548)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::UpdateJointWorldMatrix` (line 625)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::TestLBS` (line 647)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::UpdateAnimation` (line 659)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::UpdateAnimation` (line 690)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GLTFLoader::InitializeData` (line 718)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rag_doll/gltf/GltfFunc.cu`
 
-| Line | Function |
-|--:|---|
-| 5 | `GetBoundingBoxByName` |
-| 31 | `GetVec3ByAttributeName` |
-| 61 | `GetVec4ByAttributeName` |
-| 102 | `GetTriangles` |
-| 141 | `GetScalarByIndex` |
-| 167 | `GetVec3ByIndex` |
-| 182 | `GetQuatByIndex` |
-| 199 | `GetVertexBindJoint` |
-| 258 | `GetNodesAndHierarchy` |
-| 276 | `TraverseNode` |
-| 292 | `GetJointsTransformData` |
-| 359 | `GetJointDirByJointIndex` |
-| 375 | `BuildInverseBindMatrices` |
-| 428 | `UpdateJointMeshCameraDir` |
-| 457 | `GetMeshMatrix` |
-| 507 | `ImportAnimation` |
+- `GetBoundingBoxByName` (line 5)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetVec3ByAttributeName` (line 31)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetVec4ByAttributeName` (line 61)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetTriangles` (line 102)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetScalarByIndex` (line 141)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetVec3ByIndex` (line 167)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetQuatByIndex` (line 182)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetVertexBindJoint` (line 199)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetNodesAndHierarchy` (line 258)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `TraverseNode` (line 276)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetJointsTransformData` (line 292)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetJointDirByJointIndex` (line 359)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BuildInverseBindMatrices` (line 375)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateJointMeshCameraDir` (line 428)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetMeshMatrix` (line 457)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ImportAnimation` (line 507)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rag_doll/gltf/JointInfo.cu`
 
-| Line | Function | Kernel |
-|--:|---|:-:|
-| 9 | `Pose::Pose` | |
-| 11 | `Pose::Pose` | |
-| 18 | `Pose::~Pose` | |
-| 24 | `Pose::Size` | |
-| 28 | `Pose::Resize` | |
-| 34 | `JointInfo::JointInfo` | |
-| 36 | `UpdateLocalMatrix` | **K** |
-| 53 | `JointInfo::UpdateWorldMatrixByTransform` | |
-| 82 | `JointInfo::SetJointName` | |
-| 86 | `JointInfo::SetJoint` | |
-| 104 | `JointInfo::IsEmpty` | |
-| 112 | `JointInfo::UpdateJointInfo` | |
-| 157 | `JointInfo::~JointInfo` | |
-| 175 | `JointInfo::JointInfo` | |
-| 187 | `JointAnimationInfo::JointAnimationInfo` | |
-| 189 | `JointAnimationInfo::SetAnimationData` | |
-| 298 | `JointAnimationInfo::UpdateJointsTransform` | |
-| 312 | `JointAnimationInfo::UpdateTransform` | |
-| 400 | `JointAnimationInfo::GetJointsTranslation` | |
-| 405 | `JointAnimationInfo::GetJointsRotation` | |
-| 410 | `JointAnimationInfo::GetJointsScale` | |
-| 415 | `JointAnimationInfo::GetTotalTime` | |
-| 419 | `JointAnimationInfo::FindMaxSmallerIndex` | |
-| 446 | `JointAnimationInfo::NLerp` | |
-| 468 | `JointAnimationInfo::SLerp` | |
-| 509 | `JointAnimationInfo::GetJointDir` | |
-| 521 | `JointAnimationInfo::SetLoop` | |
-| 525 | `JointAnimationInfo::GetPose` | |
-| 539 | `JointAnimationInfo::GetCurrentAnimationTime` | |
-| 543 | `JointAnimationInfo::GetBlendInTime` | |
-| 547 | `JointAnimationInfo::GetBlendOutTime` | |
-| 551 | `JointAnimationInfo::GetPlayRate` | |
-| 555 | `JointAnimationInfo::Normalize` | |
-| 560 | `JointAnimationInfo::Lerp` | |
-| 564 | `JointAnimationInfo::~JointAnimationInfo` | |
+- `Pose::Pose` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Pose::Pose` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Pose::~Pose` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Pose::Size` (line 24)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Pose::Resize` (line 28)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointInfo::JointInfo` (line 34)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `UpdateLocalMatrix` (line 36, kernel)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointInfo::UpdateWorldMatrixByTransform` (line 53)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointInfo::SetJointName` (line 82)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointInfo::SetJoint` (line 86)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointInfo::IsEmpty` (line 104)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointInfo::UpdateJointInfo` (line 112)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointInfo::~JointInfo` (line 157)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointInfo::JointInfo` (line 175)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::JointAnimationInfo` (line 187)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::SetAnimationData` (line 189)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::UpdateJointsTransform` (line 298)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::UpdateTransform` (line 312)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::GetJointsTranslation` (line 400)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::GetJointsRotation` (line 405)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::GetJointsScale` (line 410)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::GetTotalTime` (line 415)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::FindMaxSmallerIndex` (line 419)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::NLerp` (line 446)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::SLerp` (line 468)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::GetJointDir` (line 509)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::SetLoop` (line 521)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::GetPose` (line 525)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::GetCurrentAnimationTime` (line 539)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::GetBlendInTime` (line 543)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::GetBlendOutTime` (line 547)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::GetPlayRate` (line 551)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::Normalize` (line 555)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::Lerp` (line 560)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `JointAnimationInfo::~JointAnimationInfo` (line 564)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rag_doll/gltf/SkinInfo.cu`
 
-| Line | Function |
-|--:|---|
-| 7 | `SkinInfo::SkinInfo` |
-| 9 | `SkinInfo::~SkinInfo` |
-| 27 | `SkinInfo::PushBackData` |
-| 44 | `SkinInfo::ClearSkinInfo` |
-| 65 | `SkinInfo::Size` |
-| 69 | `SkinInfo::SetInitialPosition` |
-| 73 | `SkinInfo::SetInitialNormal` |
+- `SkinInfo::SkinInfo` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SkinInfo::~SkinInfo` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SkinInfo::PushBackData` (line 27)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SkinInfo::ClearSkinInfo` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SkinInfo::Size` (line 65)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SkinInfo::SetInitialPosition` (line 69)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SkinInfo::SetInitialNormal` (line 73)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 ### Functions in C++
 
@@ -1617,969 +3968,2339 @@ Paths are relative to `xrtailor/`.
 
 #### `include/xrtailor/core/Common.hpp`
 
-| Line | Function |
-|--:|---|
-| 117 | `SimParams::OnDebuggerGUI` |
-| 134 | `SimParams::OnAnimationGUI` |
-| 143 | `SimParams::OnShared` |
-| 157 | `SimParams::OnSwift` |
-| 163 | `SimParams::OnQuality` |
+- `SimParams::OnDebuggerGUI` (line 117)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SimParams::OnAnimationGUI` (line 134)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SimParams::OnShared` (line 143)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SimParams::OnSwift` (line 157)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SimParams::OnQuality` (line 163)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/pipeline/base/ClothObjectBase.hpp`
 
-| Line | Function |
-|--:|---|
-| 32 | `ClothObjectBase::ClothObjectBase` |
-| 34 | `ClothObjectBase::ClothObjectBase` |
-| 41 | `ClothObjectBase::particle_diameter` |
-| 44 | `ClothObjectBase::Start` |
-| 46 | `ClothObjectBase::FixedUpdate` |
+- `ClothObjectBase::ClothObjectBase` (line 32)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::ClothObjectBase` (line 34)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::particle_diameter` (line 41)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::Start` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::FixedUpdate` (line 46)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/pipeline/base/ClothSolverBase.hpp`
 
-| Line | Function |
-|--:|---|
-| 71 | `ClothSolverBase::UpdateObstacleAnimationFrame` |
-| 74 | `ClothSolverBase::SaveCache` |
+- `ClothSolverBase::UpdateObstacleAnimationFrame` (line 71)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::SaveCache` (line 74)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/pipeline/base/ObstacleObjectBase.hpp`
 
-| Line | Function |
-|--:|---|
-| 18 | `ObstacleObjectBase::ObstacleObjectBase` |
-| 20 | `ObstacleObjectBase::ObstacleObjectBase` |
-| 22 | `ObstacleObjectBase::Start` |
-| 24 | `ObstacleObjectBase::FixedUpdate` |
-| 26 | `ObstacleObjectBase::CheckStatus` |
-| 47 | `ObstacleObjectBase::ExportAlembic` |
-| 57 | `ObstacleObjectBase::ExportObjSequence` |
-| 67 | `ObstacleObjectBase::ApplyTransform` |
+- `ObstacleObjectBase::ObstacleObjectBase` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectBase::ObstacleObjectBase` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectBase::Start` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectBase::FixedUpdate` (line 24)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectBase::CheckStatus` (line 26)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectBase::ExportAlembic` (line 47)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectBase::ExportObjSequence` (line 57)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectBase::ApplyTransform` (line 67)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/pipeline/impl/gltf/ClothObject.hpp`
 
-| Line | Function |
-|--:|---|
-| 12 | `ClothObjectGLTF::ClothObjectGLTF` |
-| 18 | `ClothObjectGLTF::Start` |
-| 55 | `ClothObjectGLTF::FixedUpdate` |
+- `ClothObjectGLTF::ClothObjectGLTF` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectGLTF::Start` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectGLTF::FixedUpdate` (line 55)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/pipeline/impl/gltf/ObstacleObject.hpp`
 
-| Line | Function |
-|--:|---|
-| 11 | `ObstacleObjectGLTF::ObstacleObjectGLTF` |
-| 15 | `ObstacleObjectGLTF::Start` |
-| 42 | `ObstacleObjectGLTF::FixedUpdate` |
-| 44 | `ObstacleObjectGLTF::SetGltfLoader` |
+- `ObstacleObjectGLTF::ObstacleObjectGLTF` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectGLTF::Start` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectGLTF::FixedUpdate` (line 42)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectGLTF::SetGltfLoader` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/pipeline/impl/universal/ClothObject.hpp`
 
-| Line | Function |
-|--:|---|
-| 10 | `ClothObjectUniversal::ClothObjectUniversal` |
-| 16 | `ClothObjectUniversal::Start` |
-| 55 | `ClothObjectUniversal::FixedUpdate` |
+- `ClothObjectUniversal::ClothObjectUniversal` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectUniversal::Start` (line 16)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectUniversal::FixedUpdate` (line 55)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/pipeline/impl/universal/ObstacleObject.hpp`
 
-| Line | Function |
-|--:|---|
-| 10 | `ObstacleObjectUniversal::ObstacleObjectUniversal` |
-| 12 | `ObstacleObjectUniversal::Start` |
-| 35 | `ObstacleObjectUniversal::FixedUpdate` |
+- `ObstacleObjectUniversal::ObstacleObjectUniversal` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectUniversal::Start` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObstacleObjectUniversal::FixedUpdate` (line 35)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/engine/GameInstance.hpp`
 
-| Line | Function |
-|--:|---|
-| 36 | `GameInstance::FindComponents` |
+- `GameInstance::FindComponents` (line 36)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/export/AlembicExporter.hpp`
 
-| Line | Function |
-|--:|---|
-| 16 | `AlembicExporter::AlembicExporter` |
+- `AlembicExporter::AlembicExporter` (line 16)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/export/ObjSequenceExporter.hpp`
 
-| Line | Function |
-|--:|---|
-| 10 | `ObjSequenceExporter::ObjSequenceExporter` |
+- `ObjSequenceExporter::ObjSequenceExporter` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/input/Input.hpp`
 
-| Line | Function |
-|--:|---|
-| 29 | `Input::GetMousePos` |
+- `Input::GetMousePos` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/input/MouseGrabber.hpp`
 
-| Line | Function |
-|--:|---|
-| 30 | `MouseGrabber::Initialize` |
-| 32 | `MouseGrabber::HandleMouseInteraction` |
-| 54 | `MouseGrabber::UpdateGrappedVertex` |
-| 75 | `MouseGrabber::FindClosestVertexToRay` |
-| 94 | `MouseGrabber::GetMouseRay` |
+- `MouseGrabber::Initialize` (line 30)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MouseGrabber::HandleMouseInteraction` (line 32)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MouseGrabber::UpdateGrappedVertex` (line 54)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MouseGrabber::FindClosestVertexToRay` (line 75)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MouseGrabber::GetMouseRay` (line 94)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/input/PlayerController.hpp`
 
-| Line | Function |
-|--:|---|
-| 21 | `PlayerController::PlayerController` |
-| 23 | `PlayerController::Start` |
-| 29 | `PlayerController::on_god_update` |
-| 62 | `PlayerController::on_mouse_scroll` |
-| 71 | `PlayerController::on_mouse_move` |
+- `PlayerController::PlayerController` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PlayerController::Start` (line 23)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PlayerController::on_god_update` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PlayerController::on_mouse_scroll` (line 62)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PlayerController::on_mouse_move` (line 71)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/mesh/Mesh.hpp`
 
-| Line | Function |
-|--:|---|
-| 18 | `Mesh::Mesh` |
-| 82 | `Mesh::Mesh` |
-| 90 | `Mesh::~Mesh` |
-| 102 | `Mesh::Index` |
-| 104 | `Mesh::VAO` |
-| 111 | `Mesh::UseIndices` |
-| 113 | `Mesh::DrawCount` |
-| 121 | `Mesh::Positions` |
-| 123 | `Mesh::Normals` |
-| 125 | `Mesh::Indices` |
-| 127 | `Mesh::AttachedIndices` |
-| 129 | `Mesh::BindDistances` |
-| 131 | `Mesh::BindStiffnesses` |
-| 133 | `Mesh::BindedIndices` |
-| 135 | `Mesh::FixedIndices` |
-| 137 | `Mesh::GeodesicDistances` |
-| 139 | `Mesh::TMesh` |
-| 141 | `Mesh::VBO` |
-| 143 | `Mesh::ComputeNormals` |
-| 166 | `Mesh::BindingComp::operator()` |
-| 221 | `Mesh::VertexNormals` |
-| 247 | `Mesh::Initialize` |
+- `Mesh::Mesh` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::Mesh` (line 82)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::~Mesh` (line 90)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::Index` (line 102)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::VAO` (line 104)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::UseIndices` (line 111)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::DrawCount` (line 113)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::Positions` (line 121)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::Normals` (line 123)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::Indices` (line 125)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::AttachedIndices` (line 127)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::BindDistances` (line 129)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::BindStiffnesses` (line 131)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::BindedIndices` (line 133)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::FixedIndices` (line 135)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::GeodesicDistances` (line 137)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::TMesh` (line 139)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::VBO` (line 141)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::ComputeNormals` (line 143)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::BindingComp::operator()` (line 166)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::VertexNormals` (line 221)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::Initialize` (line 247)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/mesh/MeshIO.hpp`
 
-| Line | Function |
-|--:|---|
-| 10 | `Index::Index` |
-| 12 | `Index::Index` |
-| 14 | `Index::operator<` |
+- `Index::Index` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Index::Index` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Index::operator<` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/rendering/Light.hpp`
 
-| Line | Function |
-|--:|---|
-| 15 | `Light::Light` |
-| 21 | `Light::~Light` |
-| 29 | `Light::position` |
+- `Light::Light` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Light::~Light` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Light::position` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/rendering/ParticleGeometryRenderer.hpp`
 
-| Line | Function |
-|--:|---|
-| 9 | `ParticleGeometryRenderer::ParticleGeometryRenderer` |
-| 18 | `ParticleGeometryRenderer::Start` |
-| 23 | `ParticleGeometryRenderer::CustomMesh` |
-| 45 | `ParticleGeometryRenderer::DrawCall` |
-| 56 | `ParticleGeometryRenderer::SetParticleDiameter` |
+- `ParticleGeometryRenderer::ParticleGeometryRenderer` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParticleGeometryRenderer::Start` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParticleGeometryRenderer::CustomMesh` (line 23)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParticleGeometryRenderer::DrawCall` (line 45)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParticleGeometryRenderer::SetParticleDiameter` (line 56)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/rendering/RenderPipeline.hpp`
 
-| Line | Function |
-|--:|---|
-| 14 | `RenderPipeline::RenderPipeline` |
-| 40 | `RenderPipeline::~RenderPipeline` |
-| 49 | `RenderPipeline::Render` |
-| 72 | `RenderPipeline::ComputeLightMatrix` |
-| 97 | `RenderPipeline::RenderShadow` |
-| 120 | `RenderPipeline::RenderLines` |
-| 128 | `RenderPipeline::RenderAABBs` |
-| 136 | `RenderPipeline::RenderPoints` |
-| 144 | `RenderPipeline::RenderArrows` |
-| 152 | `RenderPipeline::RenderObjects` |
+- `RenderPipeline::RenderPipeline` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RenderPipeline::~RenderPipeline` (line 40)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RenderPipeline::Render` (line 49)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RenderPipeline::ComputeLightMatrix` (line 72)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RenderPipeline::RenderShadow` (line 97)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RenderPipeline::RenderLines` (line 120)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RenderPipeline::RenderAABBs` (line 128)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RenderPipeline::RenderPoints` (line 136)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RenderPipeline::RenderArrows` (line 144)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RenderPipeline::RenderObjects` (line 152)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/resources/Material.hpp`
 
-| Line | Function |
-|--:|---|
-| 14 | `Material::Material` |
-| 16 | `Material::Material` |
-| 25 | `Material::~Material` |
-| 27 | `Material::CompileShader` |
-| 62 | `Material::shaderID` |
-| 64 | `Material::Use` |
-| 66 | `Material::GetLocation` |
-| 72 | `Material::SetTexture` |
-| 74 | `Material::SetBool` |
-| 79 | `Material::SetInt` |
-| 84 | `Material::SetUInt` |
-| 89 | `Material::SetFloat` |
-| 99 | `Material::SetVec2` |
-| 103 | `Material::SetVec2` |
-| 108 | `Material::SetVec3` |
-| 112 | `Material::SetVec3` |
-| 117 | `Material::SetVec4` |
-| 121 | `Material::SetVec4` |
-| 126 | `Material::SetMat2` |
-| 131 | `Material::SetMat3` |
-| 136 | `Material::SetMat4` |
-| 150 | `Material::CheckCompileErrors` |
+- `Material::Material` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::Material` (line 16)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::~Material` (line 25)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::CompileShader` (line 27)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::shaderID` (line 62)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::Use` (line 64)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::GetLocation` (line 66)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetTexture` (line 72)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetBool` (line 74)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetInt` (line 79)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetUInt` (line 84)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetFloat` (line 89)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetVec2` (line 99)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetVec2` (line 103)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetVec3` (line 108)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetVec3` (line 112)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetVec4` (line 117)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetVec4` (line 121)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetMat2` (line 126)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetMat3` (line 131)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::SetMat4` (line 136)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Material::CheckCompileErrors` (line 150)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/resources/Resource.hpp`
 
-| Line | Function |
-|--:|---|
-| 20 | `Resource::LoadMeshDataAndBuildStructure` |
-| 37 | `Resource::LoadGLBAndBuildStructure` |
-| 51 | `Resource::LoadMaterial` |
-| 99 | `Resource::LoadText` |
-| 116 | `Resource::ClearCache` |
+- `Resource::LoadMeshDataAndBuildStructure` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Resource::LoadGLBAndBuildStructure` (line 37)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Resource::LoadMaterial` (line 51)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Resource::LoadText` (line 99)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Resource::ClearCache` (line 116)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/scene/Actor.hpp`
 
-| Line | Function |
-|--:|---|
-| 38 | `Actor::GetComponent` |
-| 49 | `Actor::GetComponents` |
+- `Actor::GetComponent` (line 38)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::GetComponents` (line 49)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/scene/Component.hpp`
 
-| Line | Function |
-|--:|---|
-| 15 | `Component::Start` |
-| 17 | `Component::Update` |
-| 19 | `Component::FixedUpdate` |
-| 21 | `Component::OnDestroy` |
+- `Component::Start` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Component::Update` (line 17)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Component::FixedUpdate` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Component::OnDestroy` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/scene/Scene.hpp`
 
-| Line | Function |
-|--:|---|
-| 39 | `Scene::ModifyParameter` |
+- `Scene::ModifyParameter` (line 39)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/runtime/scene/WatchDog.hpp`
 
-| Line | Function |
-|--:|---|
-| 13 | `WatchDog::WatchDog` |
-| 15 | `WatchDog::FixedUpdate` |
+- `WatchDog::WatchDog` (line 13)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `WatchDog::FixedUpdate` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/utils/Callback.hpp`
 
-| Line | Function |
-|--:|---|
-| 7 | `Callback::Register` |
-| 10 | `Callback::Invoke` |
-| 16 | `Callback::Clear` |
-| 18 | `Callback::Empty` |
+- `Callback::Register` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Callback::Invoke` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Callback::Clear` (line 16)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Callback::Empty` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/utils/Geodesic.hpp`
 
-| Line | Function |
-|--:|---|
-| 19 | `Geodesic::Geodesic` |
+- `Geodesic::Geodesic` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/utils/Helper.hpp`
 
-| Line | Function |
-|--:|---|
-| 17 | `Lerp` |
+- `Lerp` (line 17)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/utils/Logger.hpp`
 
-| Line | Function |
-|--:|---|
-| 23 | `ToDateInt` |
-| 27 | `ToTimeInt` |
-| 31 | `NowDateTimeToInt` |
-| 43 | `Logger::GetInstance` |
-| 48 | `Logger::GetLogger` |
-| 50 | `Logger::SwitchLogLevel` |
-| 58 | `Logger::Logger` |
-| 99 | `Logger::~Logger` |
+- `ToDateInt` (line 23)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ToTimeInt` (line 27)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `NowDateTimeToInt` (line 31)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Logger::GetInstance` (line 43)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Logger::GetLogger` (line 48)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Logger::SwitchLogLevel` (line 50)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Logger::Logger` (line 58)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Logger::~Logger` (line 99)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `include/xrtailor/utils/Timer.hpp`
 
-| Line | Function |
-|--:|---|
-| 17 | `Timer::Timer` |
-| 24 | `Timer::~Timer` |
-| 32 | `Timer::StartTimer` |
-| 36 | `Timer::EndTimer` |
-| 56 | `Timer::GetTimer` |
-| 64 | `Timer::CurrentTime` |
-| 67 | `Timer::StartTimerGPU` |
-| 84 | `Timer::EndTimerGPU` |
-| 91 | `Timer::GetTimerGPU` |
-| 117 | `Timer::UpdateDeltaTime` |
-| 123 | `Timer::NextFrame` |
-| 129 | `Timer::NextFixedFrame` |
-| 140 | `Timer::PeriodicUpdate` |
-| 154 | `Timer::FrameCount` |
-| 156 | `Timer::PhysicsFrameCount` |
-| 158 | `Timer::ElapsedTime` |
-| 160 | `Timer::DeltaTime` |
-| 162 | `Timer::FixedDeltaTime` |
-| 185 | `ScopedTimerGPU::ScopedTimerGPU` |
-| 190 | `ScopedTimerGPU::~ScopedTimerGPU` |
+- `Timer::Timer` (line 17)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::~Timer` (line 24)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::StartTimer` (line 32)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::EndTimer` (line 36)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::GetTimer` (line 56)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::CurrentTime` (line 64)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::StartTimerGPU` (line 67)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::EndTimerGPU` (line 84)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::GetTimerGPU` (line 91)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::UpdateDeltaTime` (line 117)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::NextFrame` (line 123)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::NextFixedFrame` (line 129)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::PeriodicUpdate` (line 140)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::FrameCount` (line 154)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::PhysicsFrameCount` (line 156)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::ElapsedTime` (line 158)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::DeltaTime` (line 160)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Timer::FixedDeltaTime` (line 162)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ScopedTimerGPU::ScopedTimerGPU` (line 185)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ScopedTimerGPU::~ScopedTimerGPU` (line 190)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/config/ClothConfigParser.cpp`
 
-| Line | Function |
-|--:|---|
-| 16 | `ClothConfigParser::LoadFromJson` |
+- `ClothConfigParser::LoadFromJson` (line 16)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/config/EngineConfigParser.cpp`
 
-| Line | Function |
-|--:|---|
-| 12 | `EngineConfigParser::LoadFromJson` |
-| 37 | `EngineConfigParser::Apply` |
+- `EngineConfigParser::LoadFromJson` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `EngineConfigParser::Apply` (line 37)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/config/SimulationConfigParser.cpp`
 
-| Line | Function |
-|--:|---|
-| 13 | `ParsePipelineType` |
-| 22 | `ParseSolverModeType` |
-| 31 | `SimulationConfigParser::ParsePipelineGLTF` |
-| 49 | `SimulationConfigParser::ParsePipelineUniversal` |
-| 119 | `SimulationConfigParser::ParseSwift` |
-| 219 | `SimulationConfigParser::ParseQuality` |
-| 318 | `SimulationConfigParser::LoadFromJson` |
-| 388 | `SimulationConfigParser::Apply` |
+- `ParsePipelineType` (line 13)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ParseSolverModeType` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SimulationConfigParser::ParsePipelineGLTF` (line 31)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SimulationConfigParser::ParsePipelineUniversal` (line 49)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SimulationConfigParser::ParseSwift` (line 119)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SimulationConfigParser::ParseQuality` (line 219)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SimulationConfigParser::LoadFromJson` (line 318)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SimulationConfigParser::Apply` (line 388)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/main.cpp`
 
-| Line | Function |
-|--:|---|
-| 23 | `PrintUsage` |
-| 41 | `main` |
+- `PrintUsage` (line 23)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `main` (line 41)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/ClothSolverHelper.cpp`
 
-| Line | Function |
-|--:|---|
-| 4 | `GenerateBendingElements` |
-| 90 | `PrepareBasicStretchData` |
-| 111 | `BuildEFAdjacency` |
+- `GenerateBendingElements` (line 4)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PrepareBasicStretchData` (line 90)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `BuildEFAdjacency` (line 111)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/Collider.cpp`
 
-| Line | Function |
-|--:|---|
-| 12 | `Collider::Collider` |
-| 18 | `Collider::Start` |
-| 40 | `Collider::FixedUpdate` |
-| 49 | `Collider::ComputeSDF` |
-| 60 | `Collider::ComputePlaneSDF` |
-| 67 | `Collider::ComputeSphereSDF` |
+- `Collider::Collider` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Collider::Start` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Collider::FixedUpdate` (line 40)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Collider::ComputeSDF` (line 49)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Collider::ComputePlaneSDF` (line 60)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Collider::ComputeSphereSDF` (line 67)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/physics/DebugDrawingHelper.cpp`
 
-| Line | Function |
-|--:|---|
-| 6 | `DrawEEProximities` |
-| 29 | `DrawICMIntersections` |
-| 78 | `DrawGIAContours` |
+- `DrawEEProximities` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `DrawICMIntersections` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `DrawGIAContours` (line 78)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/pipeline/base/ClothObjectBase.cpp`
 
-| Line | Function |
-|--:|---|
-| 11 | `ClothObjectBase::CheckStatus` |
-| 28 | `ClothObjectBase::ExportAlembic` |
-| 43 | `ClothObjectBase::ExportObjSequence` |
-| 52 | `ClothObjectBase::ExportLastFrame` |
-| 64 | `ClothObjectBase::ApplyTransform` |
-| 70 | `ClothObjectBase::GenerateLongRangeConstraints` |
-| 80 | `ClothObjectBase::GenerateGeodesicLongRangeConstraints` |
-| 96 | `ClothObjectBase::GenerateEuclideanLongRangeConstraints` |
+- `ClothObjectBase::CheckStatus` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::ExportAlembic` (line 28)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::ExportObjSequence` (line 43)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::ExportLastFrame` (line 52)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::ApplyTransform` (line 64)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::GenerateLongRangeConstraints` (line 70)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::GenerateGeodesicLongRangeConstraints` (line 80)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothObjectBase::GenerateEuclideanLongRangeConstraints` (line 96)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/pipeline/base/ClothSolverBase.cpp`
 
-| Line | Function |
-|--:|---|
-| 34 | `ClothSolverBase::ClothSolverBase` |
-| 130 | `ClothSolverBase::Start` |
-| 141 | `ClothSolverBase::Update` |
-| 147 | `ClothSolverBase::FixedUpdate` |
-| 164 | `ClothSolverBase::OnDestroy` |
-| 171 | `ClothSolverBase::SimulateSwift` |
-| 268 | `ClothSolverBase::SimulateQuality` |
-| 372 | `GIADetangleStep` |
-| 413 | `ClothSolverBase::ClearAnimationCache` |
-| 433 | `ClothSolverBase::PrintPreSimulationProgress` |
-| 444 | `ClothSolverBase::PrintSimulationProgress` |
-| 456 | `ClothSolverBase::SetupBinding` |
-| 461 | `ClothSolverBase::SetupInternalDynamics` |
-| 497 | `ClothSolverBase::SetupRTriangle` |
-| 535 | `ClothSolverBase::AddEuclidean` |
-| 543 | `ClothSolverBase::AddGeodesic` |
-| 548 | `ClothSolverBase::UpdateColliders` |
-| 552 | `ClothSolverBase::SolveLongRangeAttachments` |
-| 578 | `ClothSolverBase::GetIdentifier` |
-| 582 | `ClothSolverBase::SetIdentifier` |
-| 587 | `ClothSolverBase::DrawObstacleAABBs` |
-| 605 | `ClothSolverBase::DrawInternalNodes` |
-| 624 | `ClothSolverBase::DrawExternalNodes` |
-| 643 | `ClothSolverBase::DrawPairFFs` |
+- `ClothSolverBase::ClothSolverBase` (line 34)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::Start` (line 130)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::Update` (line 141)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::FixedUpdate` (line 147)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::OnDestroy` (line 164)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::SimulateSwift` (line 171)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::SimulateQuality` (line 268)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GIADetangleStep` (line 372)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::ClearAnimationCache` (line 413)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::PrintPreSimulationProgress` (line 433)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::PrintSimulationProgress` (line 444)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::SetupBinding` (line 456)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::SetupInternalDynamics` (line 461)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::SetupRTriangle` (line 497)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::AddEuclidean` (line 535)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::AddGeodesic` (line 543)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::UpdateColliders` (line 548)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::SolveLongRangeAttachments` (line 552)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::GetIdentifier` (line 578)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::SetIdentifier` (line 582)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::DrawObstacleAABBs` (line 587)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::DrawInternalNodes` (line 605)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::DrawExternalNodes` (line 624)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverBase::DrawPairFFs` (line 643)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/pipeline/impl/gltf/ActorConfig.cpp`
 
-| Line | Function |
-|--:|---|
-| 7 | `GLTFActorConfig::GLTFActorConfig` |
+- `GLTFActorConfig::GLTFActorConfig` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/pipeline/impl/gltf/ClothSolver.cpp`
 
-| Line | Function |
-|--:|---|
-| 42 | `ClothSolverGLTF::ClothSolverGLTF` |
-| 46 | `ClothSolverGLTF::Start` |
-| 118 | `ClothSolverGLTF::Update` |
-| 122 | `ClothSolverGLTF::FixedUpdate` |
-| 126 | `ClothSolverGLTF::OnDestroy` |
-| 130 | `ClothSolverGLTF::SaveCache` |
-| 173 | `ClothSolverGLTF::UpdateObstacleAnimationFrame` |
-| 226 | `ClothSolverGLTF::AddObstacle` |
-| 274 | `ClothSolverGLTF::AddCloth` |
-| 378 | `ClothSolverGLTF::SetGltfLoader` |
+- `ClothSolverGLTF::ClothSolverGLTF` (line 42)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverGLTF::Start` (line 46)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverGLTF::Update` (line 118)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverGLTF::FixedUpdate` (line 122)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverGLTF::OnDestroy` (line 126)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverGLTF::SaveCache` (line 130)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverGLTF::UpdateObstacleAnimationFrame` (line 173)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverGLTF::AddObstacle` (line 226)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverGLTF::AddCloth` (line 274)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverGLTF::SetGltfLoader` (line 378)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/pipeline/impl/gltf/Scene.cpp`
 
-| Line | Function |
-|--:|---|
-| 8 | `SceneGLTF::SceneGLTF` |
-| 15 | `SceneGLTF::PopulateActors` |
-| 36 | `SceneGLTF::SpawnObjectsFromSimulationConfig` |
-| 73 | `SceneGLTF::SpawnCloth` |
-| 113 | `SceneGLTF::SpawnObstacle` |
+- `SceneGLTF::SceneGLTF` (line 8)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneGLTF::PopulateActors` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneGLTF::SpawnObjectsFromSimulationConfig` (line 36)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneGLTF::SpawnCloth` (line 73)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneGLTF::SpawnObstacle` (line 113)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/pipeline/impl/universal/ActorConfig.cpp`
 
-| Line | Function |
-|--:|---|
-| 7 | `UniversalActorConfig::UniversalActorConfig` |
+- `UniversalActorConfig::UniversalActorConfig` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/pipeline/impl/universal/ClothSolver.cpp`
 
-| Line | Function |
-|--:|---|
-| 42 | `ClothSolverUniversal::ClothSolverUniversal` |
-| 46 | `ClothSolverUniversal::Start` |
-| 95 | `ClothSolverUniversal::Update` |
-| 99 | `ClothSolverUniversal::FixedUpdate` |
-| 103 | `ClothSolverUniversal::OnDestroy` |
-| 107 | `ClothSolverUniversal::SaveCache` |
-| 146 | `ClothSolverUniversal::UpdateObstacleAnimationFrame` |
-| 189 | `ClothSolverUniversal::AddObstacle` |
-| 247 | `ClothSolverUniversal::AddCloth` |
+- `ClothSolverUniversal::ClothSolverUniversal` (line 42)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverUniversal::Start` (line 46)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverUniversal::Update` (line 95)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverUniversal::FixedUpdate` (line 99)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverUniversal::OnDestroy` (line 103)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverUniversal::SaveCache` (line 107)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverUniversal::UpdateObstacleAnimationFrame` (line 146)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverUniversal::AddObstacle` (line 189)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ClothSolverUniversal::AddCloth` (line 247)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/pipeline/impl/universal/Scene.cpp`
 
-| Line | Function |
-|--:|---|
-| 6 | `SceneUniversal::SceneUniversal` |
-| 13 | `SceneUniversal::PopulateActors` |
-| 34 | `SceneUniversal::SpawnObjectsFromSimulationConfig` |
-| 46 | `SceneUniversal::SpawnCloth` |
-| 93 | `SceneUniversal::SpawnObstacle` |
-| 122 | `SceneUniversal::SpawnObjects` |
-| 139 | `SceneUniversal::AddActor` |
-| 143 | `SceneUniversal::AddActors` |
+- `SceneUniversal::SceneUniversal` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneUniversal::PopulateActors` (line 13)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneUniversal::SpawnObjectsFromSimulationConfig` (line 34)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneUniversal::SpawnCloth` (line 46)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneUniversal::SpawnObstacle` (line 93)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneUniversal::SpawnObjects` (line 122)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneUniversal::AddActor` (line 139)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SceneUniversal::AddActors` (line 143)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/engine/Engine.cpp`
 
-| Line | Function |
-|--:|---|
-| 13 | `PrintGlfwError` |
-| 17 | `Engine::Engine` |
-| 73 | `Engine::~Engine` |
-| 78 | `Engine::SetScenes` |
-| 82 | `Engine::Run` |
-| 104 | `Engine::Reset` |
-| 108 | `Engine::SwitchScene` |
-| 113 | `Engine::WindowSize` |
+- `PrintGlfwError` (line 13)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Engine::Engine` (line 17)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Engine::~Engine` (line 73)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Engine::SetScenes` (line 78)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Engine::Run` (line 82)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Engine::Reset` (line 104)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Engine::SwitchScene` (line 108)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Engine::WindowSize` (line 113)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/engine/GameInstance.cpp`
 
-| Line | Function |
-|--:|---|
-| 20 | `GameInstance::GameInstance` |
-| 32 | `GameInstance::AddActor` |
-| 37 | `GameInstance::CreateActor` |
-| 42 | `GameInstance::FindActor` |
-| 51 | `GameInstance::GetActors` |
-| 55 | `GameInstance::Run` |
-| 72 | `GameInstance::DepthFrameBuffer` |
-| 76 | `XRTailor::GameInstance::WindowSize` |
-| 82 | `XRTailor::GameInstance::WindowMinimized` |
-| 87 | `GameInstance::ProcessMouse` |
-| 91 | `GameInstance::ProcessScroll` |
-| 95 | `GameInstance::ProcessKeyboard` |
-| 111 | `GameInstance::Initialize` |
-| 117 | `GameInstance::MainLoop` |
-| 183 | `GameInstance::Finalize` |
+- `GameInstance::GameInstance` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::AddActor` (line 32)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::CreateActor` (line 37)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::FindActor` (line 42)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::GetActors` (line 51)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::Run` (line 55)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::DepthFrameBuffer` (line 72)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `XRTailor::GameInstance::WindowSize` (line 76)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `XRTailor::GameInstance::WindowMinimized` (line 82)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::ProcessMouse` (line 87)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::ProcessScroll` (line 91)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::ProcessKeyboard` (line 95)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::Initialize` (line 111)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::MainLoop` (line 117)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GameInstance::Finalize` (line 183)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/export/AlembicExporter.cpp`
 
-| Line | Function |
-|--:|---|
-| 12 | `AlembicExporter::ExportAlembic` |
-| 91 | `ApplyAlembicConvention` |
-| 102 | `AlembicExporter::ExportAlembic` |
+- `AlembicExporter::ExportAlembic` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ApplyAlembicConvention` (line 91)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AlembicExporter::ExportAlembic` (line 102)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/export/ObjSequenceExporter.cpp`
 
-| Line | Function |
-|--:|---|
-| 21 | `SaveObj` |
-| 53 | `SaveObj` |
-| 74 | `FormatInt` |
-| 80 | `ObjSequenceExporter::ExportFrame` |
-| 121 | `ObjSequenceExporter::ExportObjSequence` |
-| 169 | `ObjSequenceExporter::ExportObjSequence` |
+- `SaveObj` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SaveObj` (line 53)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FormatInt` (line 74)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObjSequenceExporter::ExportFrame` (line 80)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObjSequenceExporter::ExportObjSequence` (line 121)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ObjSequenceExporter::ExportObjSequence` (line 169)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/gui/GUI.cpp`
 
-| Line | Function |
-|--:|---|
-| 20 | `ToStringWithPrecision` |
-| 26 | `HelpMarker` |
-| 53 | `SolverTiming::DisplayKernelTiming` |
-| 86 | `SolverTiming::Update` |
-| 111 | `SolverTiming::OnGUI` |
-| 155 | `PerformanceStat::Update` |
-| 186 | `PerformanceStat::OnGUI` |
-| 228 | `GUI::RegisterDebug` |
-| 232 | `GUI::RegisterDebugOnce` |
-| 236 | `GUI::RegisterDebugOnce` |
-| 240 | `GUI::GUI` |
-| 272 | `GUI::OnUpdate` |
-| 288 | `GUI::Render` |
-| 293 | `GUI::ClearCallback` |
-| 298 | `GUI::ShutDown` |
-| 304 | `GUI::CustomizeStyle` |
-| 328 | `GUI::ShowSceneWindow` |
-| 346 | `GUI::ShowOptionWindow` |
-| 387 | `GUI::ShowSequenceWindow` |
-| 418 | `GUI::ShowAnimationWindow` |
-| 429 | `GUI::ShowStatWindow` |
+- `ToStringWithPrecision` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `HelpMarker` (line 26)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolverTiming::DisplayKernelTiming` (line 53)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolverTiming::Update` (line 86)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SolverTiming::OnGUI` (line 111)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PerformanceStat::Update` (line 155)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PerformanceStat::OnGUI` (line 186)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::RegisterDebug` (line 228)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::RegisterDebugOnce` (line 232)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::RegisterDebugOnce` (line 236)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::GUI` (line 240)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::OnUpdate` (line 272)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::Render` (line 288)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::ClearCallback` (line 293)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::ShutDown` (line 298)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::CustomizeStyle` (line 304)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::ShowSceneWindow` (line 328)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::ShowOptionWindow` (line 346)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::ShowSequenceWindow` (line 387)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::ShowAnimationWindow` (line 418)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GUI::ShowStatWindow` (line 429)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/input/Input.cpp`
 
-| Line | Function |
-|--:|---|
-| 5 | `Input::Input` |
-| 12 | `Input::OnUpdate` |
-| 17 | `Input::GetKey` |
-| 22 | `Input::GetKeyDown` |
-| 27 | `Input::ToggleOnKeyDown` |
-| 34 | `Input::GetKeyUp` |
-| 39 | `Input::GetMouse` |
-| 44 | `Input::GetMouseDown` |
-| 49 | `Input::GetMouseUp` |
+- `Input::Input` (line 5)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Input::OnUpdate` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Input::GetKey` (line 17)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Input::GetKeyDown` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Input::ToggleOnKeyDown` (line 27)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Input::GetKeyUp` (line 34)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Input::GetMouse` (line 39)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Input::GetMouseDown` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Input::GetMouseUp` (line 49)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/mesh/Mesh.cpp`
 
-| Line | Function |
-|--:|---|
-| 8 | `Mesh::ParseBoundaries` |
-| 40 | `Mesh::GetIndex` |
-| 44 | `Mesh::GetIndex` |
-| 48 | `Mesh::GetIndex` |
-| 52 | `Mesh::GetEdgeIndex` |
-| 63 | `Mesh::GetNeighbors` |
-| 67 | `IsManifold` |
-| 71 | `FindNonManifoldEdgeVerticesByVertex` |
-| 138 | `Mesh::AddVertices` |
-| 192 | `Mesh::AddBindedVertices` |
-| 254 | `Mesh::ApplyBindings` |
-| 262 | `Mesh::AddFixedVertices` |
-| 266 | `Mesh::AddAttachedVertices` |
-| 272 | `Mesh::BuildGeodesic` |
-| 289 | `Mesh::FaceEdgeIndices` |
+- `Mesh::ParseBoundaries` (line 8)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::GetIndex` (line 40)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::GetIndex` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::GetIndex` (line 48)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::GetEdgeIndex` (line 52)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::GetNeighbors` (line 63)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `IsManifold` (line 67)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `FindNonManifoldEdgeVerticesByVertex` (line 71)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::AddVertices` (line 138)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::AddBindedVertices` (line 192)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::ApplyBindings` (line 254)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::AddFixedVertices` (line 262)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::AddAttachedVertices` (line 266)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::BuildGeodesic` (line 272)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Mesh::FaceEdgeIndices` (line 289)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/mesh/MeshIO.cpp`
 
-| Line | Function |
-|--:|---|
-| 9 | `ParseFaceIndex` |
-| 26 | `MeshIO::Read` |
+- `ParseFaceIndex` (line 9)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshIO::Read` (line 26)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rendering/AABB.cpp`
 
-| Line | Function |
-|--:|---|
-| 6 | `AABB::AABB` |
+- `AABB::AABB` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rendering/AABBRenderer.cpp`
 
-| Line | Function |
-|--:|---|
-| 4 | `AABBRenderer::AABBRenderer` |
-| 8 | `AABBRenderer::SetDefaultAABBConfig` |
-| 16 | `AABBRenderer::SetCustomedAABBConfig` |
-| 25 | `AABBRenderer::ShowDebugInfo` |
-| 33 | `AABBRenderer::AddAABB` |
-| 85 | `AABBRenderer::SetAABBs` |
+- `AABBRenderer::AABBRenderer` (line 4)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AABBRenderer::SetDefaultAABBConfig` (line 8)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AABBRenderer::SetCustomedAABBConfig` (line 16)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AABBRenderer::ShowDebugInfo` (line 25)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AABBRenderer::AddAABB` (line 33)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `AABBRenderer::SetAABBs` (line 85)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rendering/Arrow.cpp`
 
-| Line | Function |
-|--:|---|
-| 6 | `Arrow::Arrow` |
+- `Arrow::Arrow` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rendering/ArrowRenderer.cpp`
 
-| Line | Function |
-|--:|---|
-| 4 | `ArrowRenderer::ArrowRenderer` |
-| 8 | `ArrowRenderer::SetDefaultArrowConfig` |
-| 16 | `ArrowRenderer::SetCustomedArrowConfig` |
-| 25 | `ArrowRenderer::ShowDebugInfo` |
-| 33 | `ArrowRenderer::AddArrow` |
-| 50 | `ArrowRenderer::AddArrow` |
-| 61 | `ArrowRenderer::SetArrows` |
+- `ArrowRenderer::ArrowRenderer` (line 4)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ArrowRenderer::SetDefaultArrowConfig` (line 8)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ArrowRenderer::SetCustomedArrowConfig` (line 16)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ArrowRenderer::ShowDebugInfo` (line 25)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ArrowRenderer::AddArrow` (line 33)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ArrowRenderer::AddArrow` (line 50)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ArrowRenderer::SetArrows` (line 61)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rendering/LineRenderer.cpp`
 
-| Line | Function |
-|--:|---|
-| 11 | `LineRenderer::LineRenderer` |
-| 80 | `LineRenderer::RebindBuffer` |
-| 95 | `LineRenderer::AddVertex` |
-| 101 | `LineRenderer::AddVertices` |
-| 107 | `LineRenderer::SetVertices` |
-| 115 | `LineRenderer::SetColor` |
-| 120 | `LineRenderer::SetLineWidth` |
-| 125 | `LineRenderer::Render` |
-| 133 | `LineRenderer::DrawCall` |
-| 147 | `LineRenderer::Reset` |
-| 152 | `LineRenderer::~LineRenderer` |
+- `LineRenderer::LineRenderer` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineRenderer::RebindBuffer` (line 80)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineRenderer::AddVertex` (line 95)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineRenderer::AddVertices` (line 101)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineRenderer::SetVertices` (line 107)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineRenderer::SetColor` (line 115)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineRenderer::SetLineWidth` (line 120)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineRenderer::Render` (line 125)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineRenderer::DrawCall` (line 133)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineRenderer::Reset` (line 147)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `LineRenderer::~LineRenderer` (line 152)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rendering/MeshRenderer.cpp`
 
-| Line | Function |
-|--:|---|
-| 12 | `MeshRenderer::MeshRenderer` |
-| 22 | `MeshRenderer::SetMaterialProperty` |
-| 27 | `MeshRenderer::SetupLighting` |
-| 49 | `MeshRenderer::Render` |
-| 98 | `MeshRenderer::RenderShadow` |
-| 110 | `MeshRenderer::DrawCall` |
-| 136 | `MeshRenderer::material` |
-| 140 | `MeshRenderer::mesh` |
-| 144 | `MeshRenderer::Start` |
+- `MeshRenderer::MeshRenderer` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshRenderer::SetMaterialProperty` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshRenderer::SetupLighting` (line 27)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshRenderer::Render` (line 49)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshRenderer::RenderShadow` (line 98)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshRenderer::DrawCall` (line 110)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshRenderer::material` (line 136)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshRenderer::mesh` (line 140)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MeshRenderer::Start` (line 144)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/rendering/PointRenderer.cpp`
 
-| Line | Function |
-|--:|---|
-| 11 | `PointRenderer::PointRenderer` |
-| 80 | `PointRenderer::RebindBuffer` |
-| 96 | `PointRenderer::AddVertex` |
-| 102 | `PointRenderer::AddVertices` |
-| 108 | `PointRenderer::SetVertices` |
-| 116 | `PointRenderer::SetDefaultConfig` |
-| 123 | `PointRenderer::SetColor` |
-| 128 | `PointRenderer::SetPointSize` |
-| 133 | `PointRenderer::Render` |
-| 141 | `PointRenderer::DrawCall` |
-| 154 | `PointRenderer::Reset` |
-| 159 | `PointRenderer::~PointRenderer` |
+- `PointRenderer::PointRenderer` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::RebindBuffer` (line 80)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::AddVertex` (line 96)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::AddVertices` (line 102)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::SetVertices` (line 108)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::SetDefaultConfig` (line 116)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::SetColor` (line 123)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::SetPointSize` (line 128)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::Render` (line 133)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::DrawCall` (line 141)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::Reset` (line 154)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `PointRenderer::~PointRenderer` (line 159)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/scene/Actor.cpp`
 
-| Line | Function |
-|--:|---|
-| 6 | `Actor::Actor` |
-| 8 | `Actor::Initialize` |
-| 14 | `Actor::Translate` |
-| 18 | `Actor::Rotate` |
-| 22 | `Actor::Scale` |
-| 26 | `Actor::Start` |
-| 32 | `Actor::AddComponent` |
-| 37 | `Actor::AddComponents` |
-| 43 | `Actor::OnDestroy` |
-| 49 | `Actor::Update` |
-| 55 | `Actor::FixedUpdate` |
-| 63 | `Actor::GetName` |
+- `Actor::Actor` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::Initialize` (line 8)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::Translate` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::Rotate` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::Scale` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::Start` (line 26)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::AddComponent` (line 32)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::AddComponents` (line 37)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::OnDestroy` (line 43)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::Update` (line 49)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::FixedUpdate` (line 55)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Actor::GetName` (line 63)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/scene/Camera.cpp`
 
-| Line | Function |
-|--:|---|
-| 10 | `Camera::Camera` |
-| 15 | `Camera::Start` |
-| 19 | `Camera::Position` |
-| 23 | `Camera::Front` |
-| 28 | `Camera::Up` |
-| 33 | `Camera::View` |
-| 40 | `Camera::Projection` |
+- `Camera::Camera` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Camera::Start` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Camera::Position` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Camera::Front` (line 23)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Camera::Up` (line 28)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Camera::View` (line 33)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Camera::Projection` (line 40)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/scene/Component.cpp`
 
-| Line | Function |
-|--:|---|
-| 6 | `Component::transform` |
+- `Component::transform` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/scene/Scene.cpp`
 
-| Line | Function |
-|--:|---|
-| 7 | `Scene::ClearCallbacks` |
-| 12 | `Scene::SpawnCameraAndLight` |
-| 24 | `Scene::SpawnDebugger` |
-| 30 | `Scene::SpawnWatchDogActor` |
-| 39 | `Scene::SpawnLight` |
-| 46 | `Scene::SpawnCamera` |
-| 54 | `Scene::SpawnInfinitePlane` |
+- `Scene::ClearCallbacks` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Scene::SpawnCameraAndLight` (line 12)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Scene::SpawnDebugger` (line 24)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Scene::SpawnWatchDogActor` (line 30)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Scene::SpawnLight` (line 39)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Scene::SpawnCamera` (line 46)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Scene::SpawnInfinitePlane` (line 54)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/runtime/scene/Transform.cpp`
 
-| Line | Function |
-|--:|---|
-| 7 | `Transform::Transform` |
-| 11 | `Transform::matrix` |
-| 19 | `Transform::GetActor` |
-| 23 | `Transform::Reset` |
+- `Transform::Transform` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform::matrix` (line 11)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform::GetActor` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Transform::Reset` (line 23)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/utils/FileSystemUtils.cpp`
 
-| Line | Function |
-|--:|---|
-| 15 | `GetClothTemplateDirectoryGLTF` |
-| 24 | `GetClothConfigDirectoryGLTF` |
-| 33 | `GetShaderDirectory` |
-| 37 | `GetFileNameFromPath` |
-| 44 | `MakeRandomStr` |
-| 60 | `GetFormattedTime` |
-| 68 | `DeleteFolderContents` |
-| 83 | `DeleteFilesOnly` |
+- `GetClothTemplateDirectoryGLTF` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetClothConfigDirectoryGLTF` (line 24)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetShaderDirectory` (line 33)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetFileNameFromPath` (line 37)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MakeRandomStr` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetFormattedTime` (line 60)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `DeleteFolderContents` (line 68)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `DeleteFilesOnly` (line 83)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/utils/Geodesic.cpp`
 
-| Line | Function |
-|--:|---|
-| 6 | `Geodesic::ComputeGeodesicDistance` |
+- `Geodesic::ComputeGeodesicDistance` (line 6)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/utils/Helper.cpp`
 
-| Line | Function |
-|--:|---|
-| 7 | `RotateWithDegree` |
-| 15 | `RotateWithDegree` |
-| 22 | `Random` |
-| 27 | `RandomUnitVector` |
+- `RotateWithDegree` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RotateWithDegree` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Random` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `RandomUnitVector` (line 27)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/utils/ObjUtils.cpp`
 
-| Line | Function |
-|--:|---|
-| 5 | `SaveGarmentAsObj` |
-| 30 | `SaveGarmentAsObj` |
-| 50 | `SaveMeshAsObj` |
-| 73 | `SaveGarmentAsObj` |
-| 96 | `SaveMeshDataAsObj` |
-| 118 | `MapValue` |
-| 132 | `Hsv2rgb` |
-| 191 | `GetBasename` |
-| 204 | `NumToStr` |
+- `SaveGarmentAsObj` (line 5)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SaveGarmentAsObj` (line 30)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SaveMeshAsObj` (line 50)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SaveGarmentAsObj` (line 73)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SaveMeshDataAsObj` (line 96)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `MapValue` (line 118)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Hsv2rgb` (line 132)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GetBasename` (line 191)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `NumToStr` (line 204)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `src/utils/SeedGenerator.cpp`
 
-| Line | Function |
-|--:|---|
-| 5 | `SeedGenerator::SeedGenerator` |
-| 10 | `SeedGenerator::Get` |
+- `SeedGenerator::SeedGenerator` (line 5)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SeedGenerator::Get` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 ### Functions in Python
 
 #### `tools/garment/body.py`
 
-| Line | Function |
-|--:|---|
-| 14 | `load` |
-| 22 | `load.read` |
-| 33 | `load.matrix` |
-| 74 | `closest_distance` |
-| 96 | `Body.__init__` |
-| 103 | `Body._slice` |
-| 116 | `Body.center` |
-| 120 | `Body.aspect` |
-| 125 | `Body.leg_center` |
-| 136 | `Body._build_field` |
-| 171 | `Body._build_field.spread` |
-| 191 | `Body.distance` |
+- `load` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `load.read` (line 22)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `load.matrix` (line 33)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `closest_distance` (line 74)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Body.__init__` (line 96)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Body._slice` (line 103)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Body.center` (line 116)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Body.aspect` (line 120)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Body.leg_center` (line 125)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Body._build_field` (line 136)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Body._build_field.spread` (line 171)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Body.distance` (line 191)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `tools/garment/drape.py`
 
-| Line | Function |
-|--:|---|
-| 15 | `colored` |
-| 29 | `rest_lengths` |
-| 54 | `close_pairs` |
-| 76 | `drape` |
-| 88 | `drape.collide` |
+- `colored` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `rest_lengths` (line 29)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `close_pairs` (line 54)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `drape` (line 76)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `drape.collide` (line 88)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `tools/garment/pattern.py`
 
-| Line | Function |
-|--:|---|
-| 19 | `Edge.__init__` |
-| 24 | `Edge.length` |
-| 27 | `Edge.sample` |
-| 35 | `Piece.__init__` |
-| 38 | `Piece.mirrored` |
-| 45 | `bezier` |
-| 51 | `smooth` |
-| 68 | `sector` |
-| 80 | `sector.flat` |
-| 87 | `sector.unflat` |
-| 103 | `draft_skirt` |
-| 122 | `draft_skirt.place` |
-| 142 | `draft_trousers` |
-| 161 | `draft_trousers.leg_piece` |
-| 186 | `draft_trousers.leg_piece.inner` |
-| 194 | `draft_trousers.length` |
-| 211 | `draft_trousers.make` |
-| 221 | `draft_trousers.make.place` |
-| 262 | `write_svg` |
+- `Edge.__init__` (line 19)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Edge.length` (line 24)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Edge.sample` (line 27)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Piece.__init__` (line 35)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Piece.mirrored` (line 38)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `bezier` (line 45)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `smooth` (line 51)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `sector` (line 68)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `sector.flat` (line 80)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `sector.unflat` (line 87)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `draft_skirt` (line 103)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `draft_skirt.place` (line 122)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `draft_trousers` (line 142)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `draft_trousers.leg_piece` (line 161)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `draft_trousers.leg_piece.inner` (line 186)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `draft_trousers.length` (line 194)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `draft_trousers.make` (line 211)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `draft_trousers.make.place` (line 221)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `write_svg` (line 262)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `tools/garment/sewing.py`
 
-| Line | Function |
-|--:|---|
-| 10 | `inside` |
-| 20 | `delaunay` |
-| 30 | `delaunay.add` |
-| 65 | `cut` |
-| 101 | `SewnMesh.__init__` |
-| 128 | `SewnMesh.__init__.root` |
+- `inside` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `delaunay` (line 20)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `delaunay.add` (line 30)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `cut` (line 65)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SewnMesh.__init__` (line 101)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `SewnMesh.__init__.root` (line 128)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `tools/garment_generator.py`
 
-| Line | Function |
-|--:|---|
-| 67 | `Character.__init__` |
-| 78 | `Character.body` |
-| 84 | `complete` |
-| 105 | `write_obj` |
-| 117 | `make` |
-| 165 | `main` |
+- `Character.__init__` (line 67)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `Character.body` (line 78)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `complete` (line 84)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `write_obj` (line 105)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `make` (line 117)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `main` (line 165)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `tools/pack_dependency.py`
 
-| Line | Function |
-|--:|---|
-| 5 | `setup_parser` |
+- `setup_parser` (line 5)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `tools/rest_pose.py`
 
-| Line | Function |
-|--:|---|
-| 25 | `weld` |
-| 35 | `main` |
+- `weld` (line 25)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `main` (line 35)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 ### Functions in GLSL
 
 #### `xrtailor/shaders/InfinitePlane.frag`
 
-| Line | Function |
-|--:|---|
-| 39 | `ShadowCalculation` |
-| 74 | `CalcSpotLight` |
-| 99 | `ComputeFragDepth` |
-| 104 | `filterwidth` |
-| 110 | `bump` |
-| 115 | `checker` |
-| 125 | `ComputeDiffuseColor` |
-| 131 | `ApplyFog` |
-| 137 | `GammaCorrection` |
-| 142 | `main` |
+- `ShadowCalculation` (line 39)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CalcSpotLight` (line 74)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeFragDepth` (line 99)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `filterwidth` (line 104)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `bump` (line 110)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `checker` (line 115)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeDiffuseColor` (line 125)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ApplyFog` (line 131)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GammaCorrection` (line 137)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `main` (line 142)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `xrtailor/shaders/InfinitePlane.vert`
 
-| Line | Function |
-|--:|---|
-| 14 | `UnprojectPoint` |
-| 21 | `main` |
+- `UnprojectPoint` (line 14)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `main` (line 21)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `xrtailor/shaders/_Default.frag`
 
-| Line | Function |
-|--:|---|
-| 38 | `ShadowCalculation` |
-| 73 | `CalcSpotLight` |
-| 98 | `GammaCorrection` |
-| 103 | `main` |
+- `ShadowCalculation` (line 38)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CalcSpotLight` (line 73)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GammaCorrection` (line 98)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `main` (line 103)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `xrtailor/shaders/_Default.vert`
 
-| Line | Function |
-|--:|---|
-| 18 | `main` |
+- `main` (line 18)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `xrtailor/shaders/_InstancedParticle.frag`
 
-| Line | Function |
-|--:|---|
-| 44 | `ShadowCalculation` |
-| 79 | `CalcSpotLight` |
-| 104 | `GammaCorrection` |
-| 109 | `ComputeDepth` |
-| 116 | `ComputeLighting` |
-| 125 | `main` |
+- `ShadowCalculation` (line 44)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `CalcSpotLight` (line 79)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `GammaCorrection` (line 104)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeDepth` (line 109)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `ComputeLighting` (line 116)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `main` (line 125)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `xrtailor/shaders/_InstancedParticle.geom`
 
-| Line | Function |
-|--:|---|
-| 15 | `build_quad` |
-| 38 | `main` |
+- `build_quad` (line 15)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `main` (line 38)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `xrtailor/shaders/_InstancedParticle.vert`
 
-| Line | Function |
-|--:|---|
-| 10 | `main` |
+- `main` (line 10)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `xrtailor/shaders/_ShadowDepth.frag`
 
-| Line | Function |
-|--:|---|
-| 3 | `main` |
+- `main` (line 3)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `xrtailor/shaders/_ShadowDepth.vert`
 
-| Line | Function |
-|--:|---|
-| 7 | `main` |
+- `main` (line 7)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 ### Functions in CMake
 
 #### `CMakeLists.txt`
 
-| Line | Function |
-|--:|---|
-| 220 | `GroupSources` |
+- `GroupSources` (line 220)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 ### Functions in Shell
 
 #### `scripts/build_dependencies.sh`
 
-| Line | Function |
-|--:|---|
-| 24 | `build_dependency` |
-| 73 | `clean_builds` |
+- `build_dependency` (line 24)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `clean_builds` (line 73)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
 
 #### `scripts/docker_run.sh`
 
-| Line | Function |
-|--:|---|
-| 17 | `die` |
-| 58 | `localize` |
+- `die` (line 17)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
+- `localize` (line 58)
+  - comment:
+  - probable_bug:
+  - role_in_stated_objective:
