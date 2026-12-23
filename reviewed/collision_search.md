@@ -1,0 +1,414 @@
+# Collision search: boxes and tree
+
+Finds the triangles of a mesh that are near something, without looking at all of them. The triangles are put
+in boxes, themselves in larger boxes, in a tree (BVH) that is built on the GPU. The exact tests on the
+triangles found are in [Triangle tests](triangle_tests.md).
+
+- **Fixed:** the nearest triangle was wrong beyond about 1 m (`QueryDevice`), and a body of a single
+  triangle crashed the program.
+- **The tolerance is also a depth.** In the Swift solver, the surface of the body is moved outward by
+  `BVH_TOLERANCE`, 8 mm in the examples, and the cloth rests 1 mm above it. On a flat part of the body, a
+  vertex that sinks below the real surface is not found any more, and only comes back by crossing it.
+  Confirmed by a test, left as it is.
+- **Left:** a search stops at 256 triangles without saying so. The tests found 25 at most.
+- **Unused:** the versions with a stack, the pairs within one mesh, two ways of moving the tree.
+- **Web version:** compiled into the CUDA backend, but not called yet: it will be with the
+  [collision with the body](body_collision_swift.md). WebAssembly has its own tree, in
+  `collider_mesh_bvh.c`, which finds vertices up to 5 cm deep.
+
+How to read the entries: see [README.md](README.md).
+
+## Functions
+
+### `src/physics/broad_phase/lbvh/BVH.cu`
+
+- `expand_bits` (line 22)
+  - comment: Spreads 10 bits, leaving two free bits after each.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `morton_code` (line 33)
+  - comment: Position of a point along a curve that keeps neighbors close, from its coordinates between 0 and 1.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `common_upper_bits` (line 48)
+  - comment: Number of leading bits that two 32-bit codes share.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `common_upper_bits` (line 52)
+  - comment: Same, for 64-bit codes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `determine_range` (line 57)
+  - comment: Leaves that an internal node covers, from the sorted 32-bit codes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `determine_range` (line 107)
+  - comment: Same, for 64-bit codes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `find_split` (line 158)
+  - comment: Where an internal node divides its leaves between its two children, for 32-bit codes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `find_split` (line 185)
+  - comment: Same, for 64-bit codes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `BuildInternalEscapeIndexTable_Kernel` (line 212, kernel)
+  - comment: Kernel: for each internal node, the node to visit next when it is not entered. Allows a search without a stack.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `BuildExternalEscapeIndexTable_Kernel` (line 251, kernel)
+  - comment: Kernel: same, for the leaves.
+  - probable_bug: Fixed: a body of a single triangle crashed the program.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `BuildEscapeIndexTable` (line 266)
+  - comment: Runs the two kernels above.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `ConstructInternalNodes32Bits_Kernel` (line 275, kernel)
+  - comment: Kernel: links each internal node to its children, when all the codes differ.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `ConstructInternalNodes64Bits_Kernel` (line 297, kernel)
+  - comment: Kernel: same, when some codes are equal. The number of the triangle then completes them.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `ConstructInternalNodesCUDA` (line 319)
+  - comment: Runs the 32-bit kernel.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `ConstructInternalNodesCUDA` (line 325)
+  - comment: Runs the 64-bit kernel.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `MapHierarchy_Kernel` (line 331, kernel)
+  - comment: Kernel: copies the links of the tree to arrays.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `DefaultMortonCodeCalculator::DefaultMortonCodeCalculator` (line 342)
+  - comment: Keeps the box of the whole mesh.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused, `ComputeMortons_Kernel` does the same.
+- `DefaultMortonCodeCalculator::operator()` (line 344)
+  - comment: Code of a triangle, from the center of its box.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused, `ComputeMortons_Kernel` does the same.
+- `BVH::BVH` (line 359)
+  - comment: Constructor of an empty tree.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `BVH::~BVH` (line 361)
+  - comment: Empty destructor.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `BVH::GetDeviceRepr` (line 363)
+  - comment: Pointers to the tree, to pass to kernels.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `BVH::GetDeviceRepr` (line 372)
+  - comment: Same, read-only.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `UpdateObjects_Kernel` (line 382, kernel)
+  - comment: Kernel: copies the triangles of a mesh, moved outward by a tolerance.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `InitAABBs_Kernel` (line 423, kernel)
+  - comment: Kernel: box around each triangle, and around its movement.
+  - probable_bug: A triangle reduced to a point gives NaN. Seen by reading, not tested.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `ComputeMortons_Kernel` (line 464, kernel)
+  - comment: Kernel: code of each triangle, from the center of its box.
+  - probable_bug: Divides by zero along an axis where the mesh has no thickness. Harmless: the tests on a flat mesh find everything.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `InitObjectIndices_Kernel` (line 483, kernel)
+  - comment: Kernel: numbers the triangles.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `ConstructLeafNodes_Kernel` (line 489, kernel)
+  - comment: Kernel: creates a leaf for each triangle, in the sorted order.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `Merge` (line 504)
+  - comment: Box around two boxes.
+  - probable_bug: Rounds to single precision, even when the program is compiled in double precision.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `AssignAABBCAS_Kernel` (line 515, kernel)
+  - comment: Kernel: computes the boxes from the leaves up. The second child to arrive does its parent.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `AssignAABBAtomic_Kernel` (line 540, kernel)
+  - comment: Kernel: same, but each node enlarges all of its ancestors. Slower.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `CopyAABB_Kernel` (line 559, kernel)
+  - comment: Kernel: copies the boxes of the leaves.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `BVH::UpdateData` (line 565)
+  - comment: Takes the triangles of a mesh. `Construct` must follow.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `BVH::GetRootAABB` (line 575)
+  - comment: Box of the whole mesh.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `BVH::ObjectsHost` (line 579)
+  - comment: Copies the triangles to the CPU.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `BVH::NodesHost` (line 583)
+  - comment: Copies the nodes to the CPU.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `BVH::AABBsHost` (line 587)
+  - comment: Copies the boxes to the CPU, to draw them.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed: debug drawing of the desktop program.
+- `BVH::DefaultAABBsHost` (line 591)
+  - comment: Copies boxes that are never filled.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `BVH::InternalEscapeIndexTableHost` (line 595)
+  - comment: Copies the table of the internal nodes to the CPU.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `BVH::ExternalEscapeIndexTableHost` (line 599)
+  - comment: Copies the table of the leaves to the CPU.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `BVH::NumInternalNodes` (line 604)
+  - comment: Number of internal nodes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: debug drawing, and predictive contact.
+- `BVH::NumNodes` (line 607)
+  - comment: Number of nodes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed: debug drawing of the desktop program.
+- `BVH::NumObjects` (line 610)
+  - comment: Number of triangles.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): finds the pairs of triangles that are close, for repulsion, impact zones and untangling.
+- `BVH::IsActive` (line 614)
+  - comment: Whether the tree was built. Without obstacles, it never is.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `BVH::Construct` (line 618)
+  - comment: Builds the tree: codes, sort, links, boxes, then the tables for the search.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `RefitExternalNode_Kernel` (line 724, kernel)
+  - comment: Kernel: moves the triangles to given positions along given normals.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `RefitExternalNode_Kernel` (line 747, kernel)
+  - comment: Kernel: same, without normals.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `RefitExternalNodeMidstep_Kernel` (line 770, kernel)
+  - comment: Kernel: moves the triangles to the middle position of the body, plus the tolerance, and enlarges their boxes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: places the surface that the cloth rests on in the Swift solver.
+- `BVH::RefitMidstep` (line 795)
+  - comment: Runs the kernel above, then updates all the boxes. The boxes only grow until the next `Construct`.
+  - probable_bug: Fixed: its timer stopped at once, so it measured nothing.
+  - role_in_stated_objective: Essential: places the surface that the cloth rests on in the Swift solver. Once is enough for a static body, see `rearchitecture.md`.
+- `Update_Kernel` (line 820, kernel)
+  - comment: Kernel: moves the triangles to the predicted positions of the mesh.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): finds the pairs of triangles that are close, for repulsion, impact zones and untangling.
+- `BVH::Update` (line 836)
+  - comment: Runs the kernel above, then updates all the boxes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): finds the pairs of triangles that are close, for repulsion, impact zones and untangling.
+- `PredictiveRefitExternalNode_Kernel` (line 854, kernel)
+  - comment: Kernel: moves the triangles according to velocities.
+  - probable_bug: Fixed: did not enlarge the boxes.
+  - role_in_stated_objective: None: unused.
+- `QueryDevice` (line 881)
+  - comment: Triangle nearest to a point, with a stack.
+  - probable_bug: Fixed: compared a distance with a squared distance, so the result was wrong beyond about 1 m from the mesh, by up to 1 m, and the search was slower than needed closer. Also crashed for a single triangle.
+  - role_in_stated_objective: Not needed for a static mesh: only prepares the bindings to the character.
+- `QueryDeviceStackless` (line 957)
+  - comment: Triangles whose box contains a point.
+  - probable_bug: Stops at 256 triangles without saying so. The tests found 25 at most.
+  - role_in_stated_objective: Essential: nearest triangle of each vertex in the Swift solver.
+- `QueryDeviceStackless` (line 989)
+  - comment: Triangles whose box is crossed by a segment.
+  - probable_bug: Same limit.
+  - role_in_stated_objective: Essential: edges, and fast vertices, in the Swift solver.
+- `QueryDeviceStackless` (line 1023)
+  - comment: Triangles whose box meets another box.
+  - probable_bug: Same limit.
+  - role_in_stated_objective: None: unused.
+- `CountPairsStack_Kernel` (line 1057, kernel)
+  - comment: Kernel: counts the triangles of a mesh near each triangle of another, with a stack.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `FindPairsStack_Kernel` (line 1096, kernel)
+  - comment: Kernel: lists them.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `CountPairs_Kernel` (line 1149, kernel)
+  - comment: Kernel: same as `CountPairsStack_Kernel`, without a stack.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): finds the pairs of triangles that are close, for repulsion, impact zones and untangling.
+- `FindPairs_Kernel` (line 1191, kernel)
+  - comment: Kernel: lists them.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): finds the pairs of triangles that are close, for repulsion, impact zones and untangling.
+- `CountPairsSelf_Kernel` (line 1237, kernel)
+  - comment: Kernel: counts the triangles near each triangle of the same mesh.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `FindPairsSelf_Kernel` (line 1271, kernel)
+  - comment: Kernel: lists them.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `Traverse` (line 1315)
+  - comment: Pairs of nearby triangles of two meshes: counts them, then lists them.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): finds the pairs of triangles that are close, for repulsion, impact zones and untangling.
+- `Traverse` (line 1342)
+  - comment: Same, for ordinary pointers.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): finds the pairs of triangles that are close, for repulsion, impact zones and untangling.
+- `TraverseStack` (line 1367)
+  - comment: Same, with a stack.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `TraverseStack` (line 1394)
+  - comment: Same, with a stack and ordinary pointers.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `Traverse` (line 1426)
+  - comment: Pairs of nearby triangles of one mesh.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+
+### `src/physics/broad_phase/lbvh/BVHHelper.cu`
+
+- `distance_calculator::operator()` (line 9)
+  - comment: Distance from a point to a triangle, with the nearest point. Same as `NearestPoint`, but at the start of the step.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed for a static mesh: only for `QueryDevice`.
+- `Infinity` (line 106)
+  - comment: Infinity on the GPU.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed for a static mesh: only for `QueryDevice`.
+- `MinDist` (line 114)
+  - comment: Squared distance from a point to a box.
+  - probable_bug: See `QueryDevice`, which took it for a distance.
+  - role_in_stated_objective: Not needed for a static mesh: only for `QueryDevice`.
+- `MinMaxDist` (line 128)
+  - comment: Squared distance within which a box is sure to contain something.
+  - probable_bug: None found.
+  - role_in_stated_objective: Not needed for a static mesh: only for `QueryDevice`.
+- `AtomicMinFloat` (line 153)
+  - comment: Minimum of a value in memory and another, safe between threads.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `AtomicMinDouble` (line 165)
+  - comment: Same, in double precision.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `AtomicMaxFloat` (line 178)
+  - comment: Same, for the maximum.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `AtomicMaxDouble` (line 189)
+  - comment: Same, for the maximum in double precision.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `AtomicMin` (line 203)
+  - comment: Chooses the version for the precision of the program.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `AtomicMax` (line 211)
+  - comment: Same, for the maximum.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+
+### `src/physics/broad_phase/Bounds.cu`
+
+- `Bounds::Bounds` (line 5)
+  - comment: Empty box.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `Bounds::Bounds` (line 15)
+  - comment: Box from its two corners.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `Bounds::Bounds` (line 18)
+  - comment: Box around a triangle and its movement. `InitAABBs_Kernel` has its own copy.
+  - probable_bug: Same as `InitAABBs_Kernel`.
+  - role_in_stated_objective: None: unused.
+- `Bounds::MinVector` (line 53)
+  - comment: Smallest of each coordinate.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `Bounds::MaxVector` (line 61)
+  - comment: Largest of each coordinate.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `Bounds::operator+` (line 69)
+  - comment: Box around two boxes.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: boxes of moving elements.
+- `Bounds::operator+=` (line 73)
+  - comment: Enlarges the box to contain a point.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `Bounds::operator+=` (line 78)
+  - comment: Enlarges the box to contain another.
+  - probable_bug: None found.
+  - role_in_stated_objective: Useful: boxes of moving elements.
+- `Bounds::Center` (line 83)
+  - comment: Center of the box.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
+- `Bounds::MajorAxis` (line 87)
+  - comment: Longest axis.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `Bounds::Dilate` (line 97)
+  - comment: Enlarges the box on all sides.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): finds the pairs of triangles that are close, for repulsion, impact zones and untangling.
+- `Bounds::Distance` (line 107)
+  - comment: Distance from a point to the box.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused.
+- `Bounds::Overlap` (line 115)
+  - comment: Whether two boxes meet.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): finds the pairs of triangles that are close, for repulsion, impact zones and untangling.
+- `Bounds::Overlap` (line 126)
+  - comment: Same, within a distance.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): finds the pairs of triangles that are close, for repulsion, impact zones and untangling.
+- `Bounds::Overlap` (line 130)
+  - comment: Whether the box contains a point.
+  - probable_bug: Not a bug, but a flat box contains nothing. The boxes of the body are never flat, thanks to the tolerance.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `GetIntersection` (line 138)
+  - comment: Where a segment crosses a side of the box.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `InBox` (line 148)
+  - comment: Whether this crossing is within the side.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `Bounds::Overlap` (line 158)
+  - comment: Whether a segment crosses the box.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `Bounds::Merge` (line 193)
+  - comment: Box around two boxes. Same as `operator+`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
+- `Bounds::Merge` (line 204)
+  - comment: Box around a box and a point.
+  - probable_bug: None found.
+  - role_in_stated_objective: None: unused, with the kernels that call it.

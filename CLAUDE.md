@@ -41,29 +41,35 @@ browsers. The plan is in `rearchitecture.md`.
 - After changing `web/packages/backend-cuda/native` or the CUDA code that it uses in `xrtailor/`, run
   `scripts/web_cuda_build.sh`. Such changes also affect the desktop program: build and run both.
 
-## Function audit (in progress)
+## Function review (in progress)
 
-We are reviewing every function of the project in `languages.md`, against the stated objective at
-the top of that file, to decide what is useful and what can be deleted. The criteria for deletion
-are not decided yet: do not delete functions as part of the audit.
+We are reviewing every function of the project, against the stated objective at the top of
+`languages.md`, to decide what is useful and what can be deleted. The criteria for deletion are not
+decided yet: do not delete functions as part of the review.
 
-- Work in batches, one folder or a few related files at a time, starting with `physics/`. Read the
-  code and check who calls each function before writing about it.
-- Fill in the three fields of each function: `comment`, `probable_bug` and
-  `role_in_stated_objective`. The words to start the role with are defined under "Functions by
-  file". Write "None found." when there is no bug: an empty field means not reviewed yet.
-- Label what only serves the Quality solver: "Alternative (Quality solver only):" in the role, and
-  "**Quality solver only.**" under the name of a file when it applies to all of it. That
-  solver is kept.
-- Handle bugs as described above, and start the field with "Fixed:" once the fix is confirmed.
-  Say so when a suspicion was not tested. Kernels can be tested alone, with a small program
-  outside the repository linked to the objects in `build/`.
-- The line numbers refer to the reference commit at the top of the file, do not update them.
-- The file is edited by hand, also by the user: check for unsaved or new changes before writing,
-  and never regenerate it. It is large, read it in parts.
+- `languages.md` lists what is left to review. `reviewed/*.md` has what is done, by topic.
+- Work in batches: one folder or a few related files at a time, starting with `physics/`. Read the code
+  and check who calls each function before writing about it.
+- Fill in the three fields of each function: `comment`, `probable_bug` and `role_in_stated_objective`. The
+  words to start the role with are defined in `reviewed/README.md`. Write "None found." when there is no
+  bug: an empty field means not reviewed yet.
+- Label what only serves the Quality solver: "Alternative (Quality solver only):" in the role. That solver
+  is kept.
+- Once all the functions of a source file are reviewed, move its section, unchanged, from `languages.md` to
+  a document of `reviewed/`, named after the topic. Start that document with a summary: what the code does,
+  bugs fixed and left, what is unused, what the web version has of it. Add it to `reviewed/README.md`.
+- Handle bugs as described above, and start the field with "Fixed:" once the fix is confirmed. Say so when
+  a suspicion was not tested. Kernels can be tested alone, with a small program outside the repository
+  linked to the objects in `build/`.
+- A batch also covers the web version: check whether the WebAssembly solver has the same bug or lacks
+  something, connect what the CUDA backend can use, and run the web tests. Propose what the browser UI could
+  offer, and only add it once the user agrees.
 - With each batch, also update `rearchitecture.md`: how the functions will be modified, duplicated or
-  ported to the target architecture, and what they imply for the services and their boundaries.
-  Mark what is not decided by the user as proposed, and add questions to its list.
+  ported to the target architecture, and what they imply for the services and their boundaries. Mark what is
+  not decided by the user as proposed, and add questions to its list.
+- The line numbers refer to the reference commit at the top of `languages.md`, do not update them.
+- These documents are edited by hand, also by the user: check for unsaved or new changes before writing, and
+  never regenerate them. `languages.md` is large, read it in parts.
 - What is left: `grep -c '^  - comment:$' languages.md`.
 
 ## Appearance

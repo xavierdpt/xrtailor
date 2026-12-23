@@ -1,10 +1,10 @@
 # Rearchitecture
 
 How the code will be changed, duplicated or ported to reach the [target](#target). This document
-grows with the function audit of [`languages.md`](languages.md): each time functions are audited
-there, what becomes of them is decided here.
+grows with the review of the functions: [`languages.md`](languages.md) lists those that are left, and
+[`reviewed/`](reviewed/README.md) those that are done. Each time, what becomes of them is decided here.
 
-Status (2026-12-23): draft. It covers the 111 functions audited so far, cloth dynamics and Swift
+Status (2026-12-23): draft. It covers the 220 functions reviewed so far, cloth dynamics, Swift
 collision, out of 1,339. A first web version exists in [`web/`](web/README.md): hands that pull a
 square cloth, in WebAssembly in the page, or with CUDA on a server. Everything marked *proposed* can still change,
 see [Open questions](#open-questions).
@@ -299,7 +299,9 @@ measurements show that it is worth it.
 | `SetupGraphColoring` (stretch and bend), `BuildVFAdjacency`, `BuildDeviceVFAdjacency`, `BuildDeviceEFAdjacency` | Prepare | The CUDA versions mostly exist. Only depends on the topology | C++ |
 | New: pull with a limited force | Swift | Also for Quality. See [Manipulations](#manipulations) | C++ |
 | `BindingConstraint` | Later | Only for the character. Has no notion of force, so not suited to grabbing | C++ |
-| `QueryNearestBarycentricClothToObstacle` | Later | Prepares the bindings to the character. Only for the character | C++ |
+| `BVH`, `Bounds` | Swift | Exist in both, with different trees. Not called yet by the CUDA backend. A static body only needs `Construct` and one `RefitMidstep` | C++ |
+| Triangle tests | Swift | Exist in both. Fixed thresholds removed from the CUDA ones | C++ |
+| `QueryDevice`, `QueryNearestBarycentricClothToObstacle` | Later | Prepares the bindings to the character. Only for the character | C++ |
 | `Collider` (`Start`, `FixedUpdate`) | Later | Shapes do not move for now | None |
 | `SolveStrain`, `ComputeStrainCorrection`, `StrainSolver::Solve` | Quality | Per triangle, with 2D matrices. Sort by color | Handwritten |
 | `SolveIsometricBending`, `IsometricBendingSolver::Solve` | Quality | Uses a 4 by 4 matrix per constraint and no `acos`, so suits SIMD better than `SolveBend`. Sort by color | Handwritten |
@@ -365,8 +367,8 @@ will need a note about the move.
 Done: a hanging square pulled by several hands, with the states played while they arrive, in the page
 or with CUDA on the server.
 
-1. Continue the audit with what both solvers need: `BVH`, `SpatialHashGPU`,
-   `BasicPrimitiveTests`, graph coloring, `RTriangle`, then `PhysicsMesh` and `MemoryPool`.
+1. Continue the review with what both solvers need: `SpatialHashGPU`, graph coloring, `RTriangle`, then
+   `PhysicsMesh` and `MemoryPool`.
 2. Load garments and the body in the web UI. The solver already collides with meshes.
 3. Publish the static edition on GitHub Pages.
 4. Separate the simulation from the desktop UI, and move the latter to its folder.
