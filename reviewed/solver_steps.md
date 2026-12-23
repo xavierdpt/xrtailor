@@ -7,7 +7,8 @@ faces around vertices and edges.
 - **Fixed:** several obstacles were misplaced (`UpdateX`); rounding errors grew with the number of
   substeps, and a high damping reversed the motion (`Finalize_Kernel`); simple shapes threw out cloth that
   started inside them (`CollideSDF_Kernel`).
-- **Left:** `MAX_SPEED` is never applied. Simple shapes ignore the path of fast vertices.
+- **Left:** two defects in `CollideParticles_Kernel`: friction with light vertices, and pushes that are not
+  equal. `MAX_SPEED` is never applied. Simple shapes ignore the path of fast vertices.
 - **Unused:** `UpdatePredicted`, `SetupNodes`, `FinalizeNodes`, the first `BuildVFAdjacency`.
 - **Web version:** the CUDA backend calls these functions. WebAssembly has its own versions, which don't
   have the limits above.
@@ -68,7 +69,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Essential: friction with simple shapes and between layers of cloth. Collision with the mesh does not use it, so it has no friction.
 - `CollideParticles_Kernel` (line 140, kernel)
   - comment: Kernel: self-collision. Pushes apart the cloth vertices that are closer than the particle diameter, with friction.
-  - probable_bug: None found.
+  - probable_bug: The friction limit is computed before multiplying by the inverse mass, and the result is multiplied after. With light vertices, a small sliding is reversed instead of stopped, up to the limit. Also, two vertices do not move by equal amounts, as each averages its corrections by its own number of contacts. Both seen by reading. Correcting them did not bring restless cloth to rest, see the top of `languages.md`. Not fixed.
   - role_in_stated_objective: Essential: self-collision in Swift mode, matters when the cloth is folded by hands.
 - `CollideParticles` (line 182)
   - comment: Runs `CollideParticles_Kernel`, then `ApplyDeltas_Kernel`.

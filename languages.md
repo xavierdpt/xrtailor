@@ -19,7 +19,36 @@ movement, so any correction that should not be there becomes speed. Look for:
 - rounding errors, which grow when the steps are short.
 
 To find the cause, simulate until the cloth should be at rest, measure the speed that is left, and remove one
-constraint at a time.
+constraint at a time. Compare many cloths: with CUDA, the same scene gave 41 and then 7 mm/s in two runs, so
+a single case proves nothing.
+
+**Seen, cause unknown:** with CUDA and the Swift solver, a skirt on a body with its hem lifted was still moving
+after 20 s of simulation. To take up again with `SpatialHashGPU.cu`. What was measured:
+
+| Case | What was changed | Speed left |
+|---|---|---|
+| Hem lifted, 5 to 7 s, average of all vertices, one run each | Nothing | 1.0 mm/s |
+| | Without self-collision | 0.2 mm/s |
+| | Without friction on the body | 0.5 mm/s |
+| | Without the body | 7.0 mm/s |
+| | Without bending | 10.3 mm/s |
+| | 20 iterations instead of 10 | 6.1 mm/s |
+| 8 crumpled squares on the floor, 7 to 9 s, median of the 8 (and worst) | Nothing | 0.9 mm/s (74) |
+| | Without friction between layers | 0.7 mm/s (4) |
+| | Friction between layers corrected, and equal pushes (below) | 3.2 mm/s (6) |
+| | Equal pushes, without that friction | 1.0 mm/s (15) |
+| | WebAssembly instead of CUDA | 2.4 mm/s (18) |
+
+Two real defects of self-collision were found on the way, but correcting them did not bring the cloth to rest, so
+neither is the main cause, and the code was left as it is:
+
+- the friction between layers is only right for vertices of 1 kg, see `CollideParticles_Kernel` in
+  [`reviewed/solver_steps.md`](reviewed/solver_steps.md);
+- each vertex averages its corrections by its own number of contacts, so two vertices that push each other do
+  not move by equal and opposite amounts, and the cloth can push itself.
+
+Not tested yet: the contacts with the body, which are searched every 5 iterations, those between edges, whose
+direction comes from a single triangle, and neighbors that are ignored because they start close.
 
 **Other patterns that were real bugs here:**
 
