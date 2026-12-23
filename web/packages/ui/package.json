@@ -1,0 +1,25 @@
+{
+  "name": "@xrtailor/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@xrtailor/backend-remote": "*",
+    "@xrtailor/backend-wasm": "*",
+    "@xrtailor/protocol": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.5"
+  }
+}

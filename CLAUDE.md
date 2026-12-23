@@ -32,11 +32,12 @@ browsers. The plan is in `rearchitecture.md`.
   folder that can simply be deleted, so do not add dependencies on it.
 - The project is to be split into microservices, with optimized serialization at the boundaries:
   frontend to WebAssembly, frontend to backend, backend to CUDA.
-- Run Node.js and npm in a Docker container, never with the host's version, for example:
-
-  ```shell
-  docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:$PWD" -w "$PWD" node:24-slim node --version
-  ```
+- WebAssembly and CUDA are behind one common interface, `web/docs/interface.md`, and the server is
+  optional. Every backend must pass the tests of `web/packages/conformance`.
+- The web UI reuses general widgets, but what goes in it is decided with the user, tool by tool and
+  option by option. Do not copy options of the desktop UI on your own.
+- Run Node.js and npm in a Docker container, never with the host's version: `scripts/web.sh npm ...`
+  runs in `web/`. Without arguments, it builds, checks types and runs every web test (about a minute).
 
 ## Function audit (in progress)
 
@@ -128,7 +129,9 @@ docker ps -aq --filter ancestor=xrtailor-build | xargs -r docker rm -f
 docker rmi xrtailor-build
 ```
 
-Containers use `--rm`, so normally only the image remains. Do not use
+The same goes for the `xrtailor-web` image (about 1 GB), which `scripts/web.sh` recreates.
+
+Containers use `--rm`, so normally only the images remain. Do not use
 `docker system prune` or similar for this: it also affects other projects.
 
 Exports in `output/` can be large (about 390 MB for one glTF example run). They are

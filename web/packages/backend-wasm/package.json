@@ -1,0 +1,16 @@
+{
+  "name": "@xrtailor/backend-wasm",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts",
+    "./solver.wasm": "./dist/solver.wasm",
+    "./view": "./src/view.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "dependencies": {
+    "@xrtailor/protocol": "*"
+  }
+}

@@ -5,7 +5,9 @@ grows with the function audit of [`languages.md`](languages.md): each time funct
 there, what becomes of them is decided here.
 
 Status (2026-12-23): draft. It covers the 111 functions audited so far, cloth dynamics and Swift
-collision, out of 1,339. Nothing is implemented yet. Everything marked *proposed* can still change,
+collision, out of 1,339. A first web version exists in [`web/`](web/README.md): hands that pull a
+square cloth, in WebAssembly, in the page or through a server. There is no CUDA backend yet. Everything
+marked *proposed* can still change,
 see [Open questions](#open-questions).
 
 ## Target
@@ -36,6 +38,11 @@ Decided:
 - The garment generator counts as a 3D algorithm, and is to be ported and improved too. Cloth
   simulation comes first: the current garments are placeholders.
 - Desktop browsers only.
+- WebAssembly and CUDA are behind one common interface, and the server is optional: see
+  [`web/docs/interface.md`](web/docs/interface.md).
+- The UI reuses general widgets (menus, dialogs, toolbars, panels). What goes in it is decided tool by
+  tool and option by option, while XRTailor's own UI is reviewed: nothing is copied by default.
+- The WebAssembly solver starts from the cloth-wasm project, an earlier experiment.
 - Node.js always runs in a Docker container, never with the version installed on the host.
 
 ## Services (proposed)
@@ -52,7 +59,7 @@ Browser                                       Server
 | Service | Language | Does | Does not |
 |---|---|---|---|
 | `web` | React, three.js | UI, drawing, preparing manipulations, playing states | Compute geometry |
-| `solver-wasm` | C++ and handwritten WAT | Simulates in a Web Worker | Touch the page |
+| `solver-wasm` | C, and handwritten WAT if measurements justify it | Simulates in a Web Worker | Touch the page |
 | `gateway` | Node.js | Serves `web`, opens sessions, stores files, passes messages on | Decode geometry |
 | `sim-cuda` | C++ and CUDA | Simulates on the GPU, without a window or OpenGL | Know about HTTP or browsers |
 
@@ -179,24 +186,24 @@ and never a conversion.
 | | Boundary | Transport | Copies per state |
 |---|---|---|---|
 | B1 | UI thread to WebAssembly | Positions copied to a buffer that is transferred to the UI thread | One |
-| B2 | Browser to gateway | WebSocket, binary messages | Network |
-| B3 | Gateway to `sim-cuda` | Unix socket, same bytes as B2, not decoded by the gateway | One |
+| B2 | Browser to gateway | One HTTP request per run, answered by a stream of binary messages | Network |
+| B3 | Gateway to `sim-cuda` | Same messages as B2, through a pipe or a Unix socket | One |
 | B4 | `sim-cuda` to the GPU | One transfer of positions to pinned memory, only for the states sent | One |
 
-- **Vertex layout:** 4 little-endian 32-bit floats, `x, y, z, inverse mass`. This is one SIMD
-  register in WebAssembly, a `float4` in CUDA, and three.js can read it directly as an interleaved
-  buffer with a stride of 4.
+- **Vertex layout:** 3 little-endian 32-bit floats, `x, y, z`. An earlier version of this document
+  added the inverse mass, to fill a SIMD register. It never changes during a run, so there is no reason
+  to send it. Each solver is free to use another layout inside.
 - **Topology is sent once,** when a cloth is loaded: triangles, constraints, colors. States only
   contain positions.
 - **Normals are not sent,** they are computed on the client in WebAssembly, for both editions. So is
   finding the point of the cloth under the mouse.
 - **Requests** (manipulations, settings, cancel) are rare and small, so JSON is enough.
-- **No state is dropped,** as they are all played. The gateway keeps those of the current
-  manipulation, so that a page that reconnects can ask for the ones it missed.
+- **No state is dropped,** as they are all played. If the connection is lost, the run is lost too:
+  keeping it on the server can be added if that happens in practice.
 - **The Worker pauses between steps** to receive a cancellation.
 
-For the skirt of the glTF example (4,628 vertices), a state is 74 kB. A manipulation of 5 simulated
-seconds is 150 states, so 11 MB, which the browser can keep in memory.
+For the skirt of the glTF example (4,628 vertices), a state is 56 kB. A manipulation of 5 simulated
+seconds is 150 states, so 8 MB, which the browser can keep in memory.
 
 ## What the audited code tells us
 
@@ -231,10 +238,13 @@ Skirt example on the RTX A1000 laptop GPU, Swift solver, 8 substeps of 10 iterat
   skip those of the other colors. Sorting the constraints by color once would avoid it, and
   WebAssembly needs that order anyway.
 
-WebAssembly would have to solve the same 2.2 million constraints per frame, plus the collisions. Its
-speed is unknown. As real time is not required, it does not decide whether the static edition is
-possible, but how long the user waits. The Quality solver is heavier (200 iterations in the universal
-example, plus the impact zones), and has not been measured.
+WebAssembly, measured with the first web version, on one thread: a square of 1,681 vertices with
+bending, stretch, self-collision and contact takes about 60 to 85 ms for 1/30 s of simulated time, with
+20 substeps of 5 iterations. A manipulation of 3 to 4 simulated seconds takes 5 to 10 s.
+
+Stretch alone takes about 13 ms of that. It was to be the first part written by hand, but even an
+instant version would save less than a quarter of the time. Self-collision, contact and bending are to
+be profiled first.
 
 ### What a static body simplifies
 
@@ -344,26 +354,32 @@ will need a note about the move.
 
 - **Node.js:** the official image `node:24-slim`. Its Node.js 24 accepts WebAssembly SIMD and shared
   memory, so the solver can be tested there without a browser.
-- **WebAssembly:** *proposed:* a separate Docker image with Emscripten, for C++, and WABT, for WAT.
+- **WebAssembly:** the `xrtailor-web` image, with Node.js, Clang and WABT. Emscripten is not needed.
+  `scripts/web.sh` runs everything in it.
 - **CUDA:** the existing `xrtailor-build` image.
 
 ## Order of work (proposed)
 
+Done: a hanging square pulled by several hands, with the states played while they arrive, in the page
+or through a server.
+
 1. Continue the audit with what both solvers need: `BVH`, `SpatialHashGPU`,
    `BasicPrimitiveTests`, graph coloring, `RTriangle`, then `PhysicsMesh` and `MemoryPool`.
-2. Record reference results of the current program, to compare the ports with.
-3. First measurement: stretch, predict and finalize in WebAssembly on the skirt, compiled from C++
-   and handwritten, against the 34 to 49 ms of CUDA. This tells how long the user would wait.
-4. First complete path in the browser: a hanging square, pulled by several hands, with the
-   states played while they arrive. Published on GitHub Pages.
-5. Separate the simulation from the desktop UI, and move the latter to its folder.
-6. Replace `Node**` by separate arrays in CUDA, and sort the constraints by color.
-7. Add `sim-cuda` and the gateway, with the same scene on the server.
-8. Collision with the static mesh, self-collision, then friction, in both.
-9. The Quality solver in WebAssembly, once the rest of its code is audited.
+2. Load garments and the body in the web UI. The solver already collides with meshes.
+3. Publish the static edition on GitHub Pages.
+4. Separate the simulation from the desktop UI, and move the latter to its folder.
+5. Replace `Node**` by separate arrays in CUDA, and sort the constraints by color.
+6. Add `sim-cuda` behind the common interface, with hands. It must pass the same tests.
+7. Friction with the mesh in CUDA. WebAssembly has it.
+8. Compare the Quality techniques, which exist in WebAssembly (FEM strain, isometric bending, impact
+   zones, untangling), with the CUDA ones once those are audited.
+9. The firm grip, which can turn.
 10. The garment generator.
 
 The desktop program keeps working throughout.
+
+Known gaps of the web version: merging the vertices of a mesh and checking a scene are small geometry
+computations still written in TypeScript (`protocol/src/mesh.ts`), and there are no threads.
 
 ## Open questions
 

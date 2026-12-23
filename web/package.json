@@ -1,0 +1,18 @@
+{
+  "name": "xrtailor-web",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "make -s -C packages/backend-wasm && npm run -s build -w @xrtailor/ui",
+    "typecheck": "tsc && npm run -s typecheck -w @xrtailor/ui",
+    "test": "node scripts/test.ts",
+    "serve": "node packages/gateway/src/main.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

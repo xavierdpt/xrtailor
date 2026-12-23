@@ -1,0 +1,6 @@
+node_modules/
+dist/
+
+# The .gitignore of the repository excludes these names, for other tools.
+!packages/*
+!Makefile
