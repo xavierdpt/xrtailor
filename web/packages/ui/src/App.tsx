@@ -1,6 +1,6 @@
 import { meshViews } from "@xrtailor/backend-wasm/view";
 import solver from "@xrtailor/backend-wasm/solver.wasm?url";
-import type { End, HandReport, Scene, State } from "@xrtailor/protocol";
+import type { End, Hand, HandReport, Scene, State } from "@xrtailor/protocol";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { browserPlace, serverPlace } from "./backends.ts";
 import type { Place } from "./backends.ts";
@@ -23,7 +23,7 @@ export function App() {
   const nextId = useRef(1), slider = useRef<HTMLInputElement>(null), clock = useRef<HTMLOutputElement>(null);
 
   const [sample, setSample] = useState<Sample>(samples[0]!);
-  const [start, setStart] = useState<Start>({ positions: sample.rest, hands: [] });
+  const [start, setStart] = useState<Start>({ positions: sample.start, hands: [] });
   const [history, setHistory] = useState<Start[]>([]);
   const [hands, setHands] = useState<ShownHand[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
@@ -36,6 +36,10 @@ export function App() {
   const [places, setPlaces] = useState<Place[]>([]);
   const [placeId, setPlaceId] = useState("browser");
 
+  const newHand = useCallback((hand: Hand & { radius: number }): ShownHand => {
+    const id = nextId.current++;
+    return { ...hand, id, color: COLORS[(id - 1) % COLORS.length]! };
+  }, []);
   const show = useCallback((positions: Float32Array) => {
     Object.assign(stage.current!, { states: [positions], complete: true, time: 0 });
     setStateCount(1);
@@ -46,24 +50,24 @@ export function App() {
     running.current?.abort();
     stage.current!.setHands([], null);
     stage.current!.setCloth(views.current!(next.rest, next.triangles), next.rest, next.triangles, next.ball);
-    show(next.rest);
+    show(next.start);
     setSample(next);
-    setStart({ positions: next.rest, hands: [] });
+    const holding = next.hands.map(newHand);
+    setStart({ positions: next.start, hands: holding });
     setHistory([]);
-    setHands([]);
+    setHands(holding);
     setSelected(null);
     setChoosing(false);
     setStatus({ kind: "idle", text: "Click the cloth to grab it" });
-  }, [show]);
+  }, [show, newHand]);
 
   useEffect(() => {
     let gone = false;
     const created = stage.current = new Stage(parent.current!, {
       onGrab({ triangle, u, v }, target) {
-        const id = nextId.current++;
-        const color = COLORS[(id - 1) % COLORS.length]!;
-        setHands((all) => [...all, { id, color, triangle, u, v, radius: 0.05, force: 2, target }]);
-        setSelected(id);
+        const hand = newHand({ triangle, u, v, radius: 0.05, force: 2, target });
+        setHands((all) => [...all, hand]);
+        setSelected(hand.id);
       },
       onSelect: setSelected,
       onTarget: (id, target) => setHands((all) => all.map((h) => h.id === id ? { ...h, target } : h)),
@@ -92,7 +96,7 @@ export function App() {
       running.current?.abort();
       created.dispose();
     };
-  }, [open]);
+  }, [open, newHand]);
 
   useEffect(() => stage.current!.setHands(hands, selected), [hands, selected]);
   useEffect(() => { stage.current!.grabbing = grabbing; }, [grabbing]);
@@ -104,12 +108,12 @@ export function App() {
   async function run() {
     if (!place || busy) return;
     const cancel = running.current = new AbortController(), states: Float32Array[] = [];
-    const { ball, rest, triangles, pinned } = sample;
+    const { ball, rest, triangles } = sample;
     const scene: Scene = {
       version: 1, fps: FPS, frameCount: MAX_SECONDS * FPS + 1, stillSpeed: STILL_SPEED,
-      cloth: { positions: rest, triangles, pinned, density: DENSITY, start: start.positions },
+      cloth: { positions: rest, triangles, density: DENSITY, start: start.positions },
       hands: hands.map(({ triangle, u, v, radius, target, force }) => ({ triangle, u, v, radius, target, force })),
-      solver: SOLVER, constraints: FABRIC, colliders: ball ? [{ type: "sphere", ...ball }] : [],
+      solver: SOLVER, constraints: FABRIC, colliders: [{ type: "floor" }, ...(ball ? [{ type: "sphere", ...ball }] : [])],
     };
     const ids = hands.map((h) => h.id), began = performance.now();
     Object.assign(stage.current!, { states, complete: false, time: 0 });

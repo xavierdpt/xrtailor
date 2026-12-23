@@ -138,6 +138,25 @@ test("the simulation stops when the cloth is still, with every state numbered", 
   assert.equal((await run(makeScene([], { frameCount: 3 }))).end.reason, "frames");
 });
 
+test("cloth that nothing holds lands on the floor, and one that hands hold stays up", async () => {
+  // Exactly flat, it would land on its edge and stay balanced.
+  const start = positions.map((x, i) => i % 3 === 2 ? 0.001 * Math.sin(i / 7) : x);
+  const fall = (hands: Hand[]) => run(makeScene(hands, {
+    cloth: { positions, triangles, density: DENSITY, start }, frameCount: 301, stillSpeed: 0.02,
+    solver: { type: "xpbd", substeps: 20, iterations: 5, damping: 3 },
+    colliders: [{ type: "floor", height: -1 }],
+    constraints: [{ type: "bend-xpbd", compliance: 20000 }, ...FABRIC, { type: "self-collision" }, { type: "body-contact" }],
+  }));
+  const heights = (p: Float32Array) => Array.from(p).filter((_, i) => i % 3 === 1);
+  const corners = [0, N - 1].map((i): Hand => ({ triangle: i ? 2 * (N - 2) : 0, u: 0, v: i ? 1 : 0, radius: 0.05,
+    force: 5, target: [i ? WIDTH : 0, 0, 0] }));
+  const [free, held] = await Promise.all([fall([]), fall(corners)]);
+  assert(free.states.every((s) => Math.min(...heights(s.positions)) > -1.001), "through the floor");
+  assert(Math.max(...heights(free.last.positions)) < -0.6, `highest ${Math.max(...heights(free.last.positions))}`);
+  assert(held.last.hands.every((h) => h.reached) && held.end.reason === "still");
+  assert(Math.min(...heights(held.last.positions)) > -0.7);
+});
+
 test("a cloth that just hangs comes to rest", async () => {
   const { end, last } = await run(makeScene([], { frameCount: 301, stillSpeed: 0.01,
     solver: { type: "xpbd", substeps: 20, iterations: 5, damping: 3 } }));

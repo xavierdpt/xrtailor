@@ -239,10 +239,10 @@ Skirt example on the RTX A1000 laptop GPU, Swift solver, 8 substeps of 10 iterat
   WebAssembly needs that order anyway.
 
 WebAssembly, measured with the first web version, on one thread: a square of 1,681 vertices with
-bending, stretch, self-collision and contact takes about 60 to 85 ms for 1/30 s of simulated time, with
-20 substeps of 5 iterations. A manipulation of 3 to 4 simulated seconds takes 5 to 10 s.
+bending, stretch, self-collision and contact takes about 85 ms for 1/30 s of simulated time, with
+20 substeps of 10 iterations. A manipulation of 3 to 4 simulated seconds takes 5 to 10 s.
 
-Stretch alone takes about 13 ms of that. It was to be the first part written by hand, but even an
+With 5 iterations, stretch alone took about 13 ms out of 60 to 85. It was to be the first part written by hand, but even an
 instant version would save less than a quarter of the time. Self-collision, contact and bending are to
 be profiled first.
 

@@ -208,7 +208,7 @@ for (const [name, mesh] of Object.entries({
 /* ---- In simulations ---- */
 
 const backend = await wasmBackend(bytes);
-assert.deepEqual(backend.capabilities.colliders.map((c) => [c.type, c.mesh]), [["sphere", false], ["mesh-bvh", true]]);
+assert.deepEqual(backend.capabilities.colliders.map((c) => [c.type, c.mesh]), [["sphere", false], ["mesh-bvh", true], ["floor", false]]);
 const run = async (body, cloth, more = {}) => (await simulate(backend, {
   version: 1, fps: 30, frameCount: 61, cloth, solver: { type: "xpbd" },
   colliders: [body], constraints: [{ type: "body-contact" }], ...more,

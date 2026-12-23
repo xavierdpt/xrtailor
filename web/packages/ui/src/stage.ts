@@ -68,8 +68,8 @@ export class Stage {
     floor.receiveShadow = true;
     this.#scene.add(floor);
 
-    this.#camera.position.set(1.1, 1.5, 2.2);
-    this.#orbit.target.set(0, 1, 0);
+    this.#camera.position.set(1.4, 1.5, 2.9);
+    this.#orbit.target.set(0, 0.75, 0);
     this.#gizmo.setSize(0.7);
     this.#scene.add(this.#gizmo.getHelper());
     this.#gizmo.addEventListener("dragging-changed", (e) => { this.#orbit.enabled = !e.value; });

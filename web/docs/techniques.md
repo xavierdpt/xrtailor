@@ -31,6 +31,7 @@ With their defaults:
 | `self-collision` | `thickness` 0 (distance to keep between vertices; 0 means the average edge length), `friction` 0.1, `untangle` 1 (0 turns untangling off; see below) |
 | `body-contact` | `gap` 0.004, `friction` 0.3, `depth` 0.05 (how deep a vertex can be and still get out), `edges` 1 (also keeps sharp edges and corners of mesh bodies out of the cloth; 0 turns that off, see `mesh_obstacles.md`) |
 | `sphere` | `x`, `y`, `z` 0, `radius` 0.5 |
+| `floor` | `height` 0 |
 | `mesh-bvh` | no settings; takes `vertexCount`, `triangles` and `frames` |
 
 Hands are part of the scene, so they are not in this list, but they are a constraint like the others:
@@ -39,7 +40,7 @@ Hands are part of the scene, so they are not in this list, but they are a constr
 **Settings to be careful with:**
 
 - `iterations`: with `stretch-xpbd`, the default of 2 is not enough for a hanging cloth to come to rest.
-  The UI uses more.
+  The UI uses 20 substeps of 10 iterations: with 5, cloth held by two corners still flutters.
 - `compliance` of bending: the defaults suit vertices of 1 kg. With a real `density`, it must be thousands
   of times higher.
 

@@ -2,6 +2,7 @@
 #include "sim.h"
 
 extern const SolverType xpbd_solver;
+extern const ColliderType floor_collider;
 extern const ColliderType mesh_bvh_collider;
 extern const ColliderType sphere_collider;
 extern const ConstraintType bend_isometric_constraint;
@@ -16,7 +17,7 @@ extern const ConstraintType stretch_xpbd_constraint;
 
 const SolverType *const solver_types[] = {&xpbd_solver, NULL};
 const ColliderType *const collider_types[] = {
-    &sphere_collider, &mesh_bvh_collider, NULL};
+    &sphere_collider, &mesh_bvh_collider, &floor_collider, NULL};
 const ConstraintType *const constraint_types[] = {
     &stretch_xpbd_constraint, &bend_xpbd_constraint, &self_collision_constraint,
     &body_contact_constraint, &long_range_constraint, &stretch_fem_constraint,
