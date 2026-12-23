@@ -5,7 +5,7 @@ triangles.
 
 - **Fixed:** meshes with small triangles did not resist stretching (`ComputeStrainMeta`,
   `ComputeStrainCorrection`); a bending stiffness of 0 gave NaN.
-- **Left:** cloth whose shape at rest is folded is bent back towards flat.
+- **Only for flat cloth:** cloth whose shape at rest is folded is bent back towards flat.
 - **Unused:** `ComputeHessian`.
 - **Web version:** in WebAssembly only, as `stretch-fem` and `bend-isometric`. Not used by the UI.
 
@@ -108,5 +108,5 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.
 - `IsometricBendingSolver::AddCloth` (line 88)
   - comment: Adds the pairs of adjacent triangles of a cloth. The angles are ignored.
-  - probable_bug: Not a bug, but adds the indices to GPU memory one by one, which is slow for large meshes.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Alternative (Quality solver only): bending in Quality mode.

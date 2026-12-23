@@ -4,7 +4,7 @@ Shapes that the cloth can rest on without a mesh. `SDFCollider` is the part on t
 component of the desktop scene.
 
 - **Fixed:** a vertex exactly at the center of a sphere became NaN (`ComputeSDF`).
-- **Left:** friction ignores the movement of the shape, as `VelocityAt` is never called.
+- **Only for still shapes:** friction ignores the movement of the shape, as `VelocityAt` is never called.
 - **Unused:** the CPU versions in `Collider`.
 - **Web version:** `floor` and `sphere` in both backends. The CUDA one uses `SDFCollider`. No cube.
 
@@ -28,7 +28,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Essential: collision with the floor and simple static shapes, and with hands if they are made of simple shapes.
 - `SDFCollider::VelocityAt` (line 91)
   - comment: Velocity of the collider at a point, from its transforms at the last two steps.
-  - probable_bug: Never called, so the friction in `CollideSDF_Kernel` ignores the movement of the collider.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Unused now, but useful for hands: needed for a moving shape to drag the cloth by friction.
 
 ### `src/physics/Collider.cpp`
@@ -43,7 +43,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Essential: the floor uses it.
 - `Collider::FixedUpdate` (line 40)
   - comment: Updates the current and last transforms, and the velocity.
-  - probable_bug: `velocity` is computed but never read.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Useful: needed for moving shapes, such as hands.
 - `Collider::ComputeSDF` (line 49)
   - comment: CPU version of the collision with a shape.

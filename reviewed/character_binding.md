@@ -34,7 +34,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Not needed for a static mesh: only the glTF pipeline creates bindings.
 - `SolveBinding_Kernel` (line 56, kernel)
   - comment: Kernel: pulls each bound vertex back when it is further from its point of the body than its binding allows.
-  - probable_bug: Fixed: gave NaN for a vertex exactly on the body. The face normal `fn` is computed but not used.
+  - probable_bug: Fixed: gave NaN for a vertex exactly on the body.
   - role_in_stated_objective: Not needed for a static mesh: only the glTF pipeline creates bindings. Good model for grabbing: bind vertices to points of a moving hand.
 - `BindingConstraint::Solve` (line 94)
   - comment: Runs `SolveBinding_Kernel`, if there are bindings.

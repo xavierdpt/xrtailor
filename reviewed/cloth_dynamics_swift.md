@@ -5,8 +5,6 @@ angle, and vertices stay within reach of attached ones.
 
 - **Fixed:** bending measured angles wrongly and stretched flat cloth (`SolveBend_Kernel`); only the last
   cloth had bending (`BendSolver::AddCloth`); a scaled cloth shrank back (`PrepareBasicStretchData`).
-- **Left:** two attached vertices can move the same vertex at once (`SolveGeodesicLRA_Kernel`). `sor` has
-  no effect.
 - **Unused:** the Euclidean attachments.
 - **Web version:** the CUDA backend calls `StretchSolver` and `BendSolver`. WebAssembly has
   `stretch-xpbd`, `bend-xpbd` and `long-range`.
@@ -39,7 +37,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Useful: gives the solver the number of colors.
 - `StretchSolver::StretchSolver` (line 77)
   - comment: Constructor, with an over-relaxation factor that is no longer applied.
-  - probable_bug: `sor` has no effect.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Essential: stretch in Swift mode.
 - `StretchSolver::SetupGraphColoring` (line 79)
   - comment: Groups the stretch constraints by color, so that those of a color share no vertex and can be solved in parallel.
@@ -70,7 +68,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Useful: bending in Swift mode.
 - `SolveStretch_Kernel` (line 80, kernel)
   - comment: Kernel: moves the 2 vertices of an edge towards its length at rest (XPBD).
-  - probable_bug: `prev` and `sor` are not used, the code that needed them is commented out.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Essential: main constraint of the cloth in Swift mode.
 - `SolveStretch` (line 135)
   - comment: Runs `SolveStretch_Kernel`.
@@ -81,7 +79,7 @@ How to read the entries: see [README.md](README.md).
 
 - `SolveGeodesicLRA_Kernel` (line 5, kernel)
   - comment: Kernel: keeps each vertex within its distance along the cloth to each attached vertex.
-  - probable_bug: With several attached vertices, two threads can move the same vertex at once and one correction is lost until the next iteration. Seen by reading, no visible effect in the examples.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Useful: keeps a hanging cloth from stretching. Only acts when some vertices are attached. A grabbed vertex could play the same role.
 - `SolveGeodesicLRA` (line 28)
   - comment: Runs `SolveGeodesicLRA_Kernel`.
@@ -93,14 +91,14 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: None: unused, the call is commented out.
 - `SolveEuclideanLRA` (line 62)
   - comment: Runs `SolveEuclideanLRA_Kernel`.
-  - probable_bug: The call is commented out in `ClothSolverBase::SolveLongRangeAttachments`, so `GEODESIC_LRA: false` disables the attachments instead of using straight distances.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: None: unused.
 
 ### `src/physics/ClothSolverHelper.cpp`
 
 - `GenerateBendingElements` (line 4)
   - comment: Finds each pair of adjacent triangles and its fold angle at rest.
-  - probable_bug: The test of the vertex order compares text, so vertex 5,1 also matches 5,12. Seen by reading: it can only swap the two vertices of the shared edge, which does not change the results.
+  - probable_bug: Not a bug: the test of the vertex order compares text, so vertex 5,1 also matches 5,12, but it can only swap the two vertices of the shared edge, which does not change the results.
   - role_in_stated_objective: Useful: bending, in both modes.
 - `PrepareBasicStretchData` (line 90)
   - comment: Computes the length at rest of each edge.

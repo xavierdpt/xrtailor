@@ -11,8 +11,8 @@ edge, and first triangle crossed by a fast vertex. Uses the [search tree](collis
   before.
 - **Each edge and vertex of a mesh belongs to one triangle** (`RTriangle`), so that contacts are not counted
   several times. Tested on an open mesh, a closed one, and an edge shared by three triangles.
-- **Left:** the distance of 1 mm is a constant. Contacts between edges have no friction, so they must be
-  solved after those of the vertices, or the cloth slides off. Friction ignores the movement of the body.
+- **Order matters:** contacts between edges have no friction, so they must be solved after those of the
+  vertices, or the cloth slides off the body.
 - **Web version:** the CUDA backend uses it as `mesh-bvh`, for a still body, whose tree is built once.
   WebAssembly has its own `mesh-bvh` and `body-contact`, which also keep sharp edges out of coarse cloth.
   Both pass the tests of `web/packages/conformance/body.test.mjs`. The UI offers a skirt on a body.
@@ -41,7 +41,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, vertex against face.
 - `SolveVFDCD_Kernel` (line 57, kernel)
   - comment: Kernel: pushes each vertex to at least 1 mm in front of the triangle found.
-  - probable_bug: The 1 mm distance is a constant, not a setting. Had no friction with the mesh: it is now optional.
+  - probable_bug: Fixed: had no friction with the body, it is now optional. See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, vertex against face.
 - `VFConstraint::Solve` (line 86)
   - comment: Runs `SolveVFDCD_Kernel`.
@@ -65,7 +65,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, edge against edge.
 - `SolveEEDCD_Kernel` (line 167, kernel)
   - comment: Kernel: accumulates corrections that push each cloth edge to at least 1 mm in front of the face of the edge found.
-  - probable_bug: The 1 mm distance is a constant, not a setting. Only part of the correction is applied at each iteration, which slows convergence. `bvh_dev`, `object_rTris` and `dn` are not used.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, edge against edge.
 - `EEConstraint::Solve` (line 218)
   - comment: Runs `SolveEEDCD_Kernel`. The caller then runs `ApplyDeltas`.
@@ -124,7 +124,7 @@ How to read the entries: see [README.md](README.md).
 - `RTriVertex` (line 12)
   - comment: Whether a vertex belongs to a triangle.
   - probable_bug: None found.
-  - role_in_stated_objective: Alternative (Quality solver only): avoids handling a vertex once per triangle around it. Also called by predictive contact, not reviewed yet.
+  - role_in_stated_objective: Alternative (Quality solver only): avoids handling a vertex once per triangle around it. Also called by predictive contact.
 - `RTriEdge` (line 15)
   - comment: Whether an edge belongs to a triangle.
   - probable_bug: None found.

@@ -11,7 +11,7 @@ triangles found are in [Triangle tests](triangle_tests.md).
   vertex that sinks below the real surface is not found any more, and only comes back by crossing it.
   Confirmed by a test. `RefitMidstep` now accepts a depth, which the web version uses, and not the desktop
   program.
-- **Left:** a search stops at 256 triangles without saying so. The tests found 25 at most.
+- **At most 25 triangles** were found by a search in the tests, for a limit of 256.
 - **Unused:** the versions with a stack, the pairs within one mesh, two ways of moving the tree.
 - **Web version:** used by the CUDA backend for the [collision with the body](body_collision_swift.md), with a
   depth of 3 cm. WebAssembly has its own tree, in
@@ -117,11 +117,11 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
 - `InitAABBs_Kernel` (line 423, kernel)
   - comment: Kernel: box around each triangle, and around its movement.
-  - probable_bug: A triangle reduced to a point gives NaN. Seen by reading, not tested.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
 - `ComputeMortons_Kernel` (line 464, kernel)
   - comment: Kernel: code of each triangle, from the center of its box.
-  - probable_bug: Divides by zero along an axis where the mesh has no thickness. Harmless: the tests on a flat mesh find everything.
+  - probable_bug: Not a bug: divides by zero along an axis where the mesh has no thickness, but the tests on a flat mesh find everything.
   - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
 - `InitObjectIndices_Kernel` (line 483, kernel)
   - comment: Kernel: numbers the triangles.
@@ -133,7 +133,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
 - `Merge` (line 504)
   - comment: Box around two boxes.
-  - probable_bug: Rounds to single precision, even when the program is compiled in double precision.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Essential: finds the body triangles near the cloth, in both solvers.
 - `AssignAABBCAS_Kernel` (line 515, kernel)
   - comment: Kernel: computes the boxes from the leaves up. The second child to arrive does its parent.
@@ -233,15 +233,15 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Not needed for a static mesh: only prepares the bindings to the character.
 - `QueryDeviceStackless` (line 957)
   - comment: Triangles whose box contains a point.
-  - probable_bug: Stops at 256 triangles without saying so. The tests found 25 at most.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Essential: nearest triangle of each vertex in the Swift solver.
 - `QueryDeviceStackless` (line 989)
   - comment: Triangles whose box is crossed by a segment.
-  - probable_bug: Same limit.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: Essential: edges, and fast vertices, in the Swift solver.
 - `QueryDeviceStackless` (line 1023)
   - comment: Triangles whose box meets another box.
-  - probable_bug: Same limit.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: None: unused.
 - `CountPairsStack_Kernel` (line 1057, kernel)
   - comment: Kernel: counts the triangles of a mesh near each triangle of another, with a stack.
@@ -300,7 +300,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Not needed for a static mesh: only for `QueryDevice`.
 - `MinDist` (line 114)
   - comment: Squared distance from a point to a box.
-  - probable_bug: See `QueryDevice`, which took it for a distance.
+  - probable_bug: None found. `QueryDevice` took it for a distance, which is fixed.
   - role_in_stated_objective: Not needed for a static mesh: only for `QueryDevice`.
 - `MinMaxDist` (line 128)
   - comment: Squared distance within which a box is sure to contain something.
@@ -343,7 +343,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Essential: builds the tree of the body, and that of the cloth in the Quality solver.
 - `Bounds::Bounds` (line 18)
   - comment: Box around a triangle and its movement. `InitAABBs_Kernel` has its own copy.
-  - probable_bug: Same as `InitAABBs_Kernel`.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: None: unused.
 - `Bounds::MinVector` (line 53)
   - comment: Smallest of each coordinate.

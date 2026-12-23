@@ -47,7 +47,9 @@ We are reviewing every function of the project, against the stated objective at 
 `languages.md`, to decide what is useful and what can be deleted. The criteria for deletion are not
 decided yet: do not delete functions as part of the review.
 
-- `languages.md` lists what is left to review. `reviewed/*.md` has what is done, by topic.
+- `languages.md` has everything that remains to be done: the functions to review, and a to-do list. `reviewed/*.md`
+  only has what is done, by topic: what the functions do, bugs fixed, and conclusions. Never leave a to-do, a
+  suspicion or an open question in `reviewed/`: put it in the to-do list, and only point to it.
 - Work in batches: one folder or a few related files at a time, starting with `physics/`. Read the code
   and check who calls each function before writing about it.
 - Fill in the three fields of each function: `comment`, `probable_bug` and `role_in_stated_objective`. The
@@ -55,11 +57,11 @@ decided yet: do not delete functions as part of the review.
   bug: an empty field means not reviewed yet.
 - Label what only serves the Quality solver: "Alternative (Quality solver only):" in the role. That solver
   is kept.
-- Once all the functions of a source file are reviewed, move its section, unchanged, from `languages.md` to
+- Once all the functions of a source file are reviewed, move its section from `languages.md` to
   a document of `reviewed/`, named after the topic. Start that document with a summary: what the code does,
-  bugs fixed and left, what is unused, what the web version has of it. Add it to `reviewed/README.md`.
-- Handle bugs as described above, and start the field with "Fixed:" once the fix is confirmed. Say so when
-  a suspicion was not tested. Kernels can be tested alone, with a small program outside the repository
+  bugs fixed, conclusions, what is unused, what the web version has of it. Add it to `reviewed/README.md`.
+- Handle bugs as described above, and start the field with "Fixed:" once the fix is confirmed. Suspicions that
+  were not tested, and bugs that need a long investigation, go in the to-do list with the data collected. Kernels can be tested alone, with a small program outside the repository
   linked to the objects in `build/`.
 - A batch also covers the web version: check whether the WebAssembly solver has the same bug or lacks
   something, connect what the CUDA backend can use, and run the web tests. Propose what the browser UI could

@@ -27,7 +27,7 @@ How to read the entries: see [README.md](README.md).
 - `NearestPoint` (line 102)
   - comment: Same, from three points.
   - probable_bug: None found.
-  - role_in_stated_objective: Useful: called by `RepulsionSolver` and predictive contact, not reviewed yet.
+  - role_in_stated_objective: Useful: called by `RepulsionSolver` and predictive contact.
 - `RayIntersect` (line 195)
   - comment: Whether a segment crosses a triangle, from its two ends.
   - probable_bug: Fixed: found triangles beyond the end of segments longer than 1 m, answered yes when there was nothing, and missed small triangles.
@@ -47,7 +47,7 @@ How to read the entries: see [README.md](README.md).
 - `MinDist` (line 363)
   - comment: Smallest distance between the ends of two segments.
   - probable_bug: None found.
-  - role_in_stated_objective: Useful: called by predictive contact, not reviewed yet.
+  - role_in_stated_objective: Useful: called by predictive contact.
 - `SignedVertexFaceDistance` (line 369)
   - comment: Distance from a point to the plane of a triangle, with a sign, the normal and the weights.
   - probable_bug: None found.
@@ -58,7 +58,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: None: unused.
 - `GetEdgeEdgeBarycentricCoordinates` (line 404)
   - comment: Weights of the nearest points of two lines.
-  - probable_bug: Fixed: same. Seen by reading, only the other one was tested.
+  - probable_bug: Fixed: same. See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: None: unused.
 - `SignedEdgeEdgeDistance` (line 420)
   - comment: Distance between two lines, with a sign, the normal and the weights.
@@ -70,5 +70,5 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: None: unused, only called by the next one.
 - `UnsignedVertexFaceDistance` (line 451)
   - comment: Distance from a point to a triangle, without a sign.
-  - probable_bug: Probably returns weights with the wrong sign near the edges of the triangle. Seen by reading, not tested as it is unused.
+  - probable_bug: See the [to-do list](../languages.md#to-do).
   - role_in_stated_objective: None: unused.

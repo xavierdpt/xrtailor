@@ -3,6 +3,13 @@
 > **The information below is as of commit `30769556613629c016ab16b743212b75018a9d40`**
 > (measured on 2026-12-22). Later changes to the code are not reflected.
 
+## What goes here, and what goes in `reviewed/`
+
+- **Here: everything that remains to be done.** The functions to review, and the [to-do list](#to-do): bugs that are not
+  fixed, suspicions, and decisions to take, including for functions already reviewed.
+- **In [`reviewed/`](reviewed/README.md): only what is done.** What the functions do, the bugs fixed, and the
+  conclusions. Nothing there should wait for someone to act.
+
 ## What to watch for when looking for bugs
 
 **Cloth must come to rest.** Real cloth loses energy, through damping and friction, so with nothing moving
@@ -22,8 +29,25 @@ To find the cause, simulate until the cloth should be at rest, measure the speed
 constraint at a time. Compare many cloths: with CUDA, the same scene gave 41 and then 7 mm/s in two runs, so
 a single case proves nothing.
 
-**Seen, cause unknown:** with CUDA and the Swift solver, a skirt on a body with its hem lifted was still moving
-after 20 s of simulation. To take up again with `SpatialHashGPU.cu`. What was measured:
+**Other patterns that were real bugs here:**
+
+- fixed thresholds compared with areas or squared lengths, which are only right for objects of about 1 m;
+- a distance compared with a squared distance;
+- divisions by zero in exact cases: a vertex on the surface, at the center, or a flat cloth;
+- code that only handles the last cloth, a single obstacle, or a scale of 1;
+- settings that are read but never used;
+- memory that is not freed when the size of the cloth changes.
+
+## To do
+
+What was found in the code already reviewed, and is not done. Remove a point once it is done, and write the
+conclusion in the document of `reviewed/`.
+
+### Cloth that never comes to rest
+
+With CUDA and the Swift solver, a skirt on a body with its hem lifted was still moving
+after 20 s of simulation. The cause is unknown. To take up again with
+`SpatialHashGPU.cu`. What was measured:
 
 | Case | What was changed | Speed left |
 |---|---|---|
@@ -42,22 +66,47 @@ after 20 s of simulation. To take up again with `SpatialHashGPU.cu`. What was me
 Two real defects of self-collision were found on the way, but correcting them did not bring the cloth to rest, so
 neither is the main cause, and the code was left as it is:
 
-- the friction between layers is only right for vertices of 1 kg, see `CollideParticles_Kernel` in
-  [`reviewed/solver_steps.md`](reviewed/solver_steps.md);
+- the friction between layers is only right for vertices of 1 kg (`CollideParticles_Kernel`). Its limit is computed
+  before multiplying by the inverse mass, and the result is multiplied after: with light vertices, a small sliding is
+  reversed instead of stopped;
 - each vertex averages its corrections by its own number of contacts, so two vertices that push each other do
   not move by equal and opposite amounts, and the cloth can push itself.
 
 Not tested yet: the contacts with the body, which are searched every 5 iterations, those between edges, whose
 direction comes from a single triangle, and neighbors that are ignored because they start close.
 
-**Other patterns that were real bugs here:**
+### Bugs to fix
 
-- fixed thresholds compared with areas or squared lengths, which are only right for objects of about 1 m;
-- a distance compared with a squared distance;
-- divisions by zero in exact cases: a vertex on the surface, at the center, or a flat cloth;
-- code that only handles the last cloth, a single obstacle, or a scale of 1;
-- settings that are read but never used;
-- memory that is not freed when the size of the cloth changes.
+- **`CollideSDF_Kernel`**: a very fast vertex jumps over a small sphere, as only its final position is checked.
+  Confirmed by a test. The floor is not concerned.
+- **`SolveGeodesicLRA_Kernel`**: with several attached vertices, two threads can move the same vertex at once, and one
+  correction is lost until the next iteration. No visible effect in the examples.
+- **`SolveEuclideanLRA`**: its call is commented out, so `GEODESIC_LRA: false` disables the attachments.
+- **`QueryDeviceStackless`**: a search stops at 256 triangles without saying so.
+- **`Merge`** (`BVH.cu`): rounds to single precision, even when the program is compiled in double precision.
+- **`IsometricBendingSolver::AddCloth`**: copies the indices to the GPU one by one, which is slow for large meshes.
+
+### Suspicions to test
+
+- **`QueryNearestBarycentricClothToObstacle_Kernel`**: may read out of range when no triangle is found.
+- **`InitAABBs_Kernel`** and `Bounds::Bounds`: a triangle reduced to a point may give NaN.
+- **`SolveEEDCD_Kernel`**: only part of the correction is applied at each iteration, which may slow convergence.
+- **`GetEdgeEdgeBarycentricCoordinates`**: fixed like its neighbor, but not tested. Unused.
+- **`UnsignedVertexFaceDistance`**: its weights may have the wrong sign near the edges of the triangle. Unused.
+- **`BuildDeviceEFAdjacency`**: confirm that it is needed, with `impact_zone` and `icm`.
+
+### To decide
+
+- **`MAX_SPEED`** is read but never applied: apply it, or remove it?
+- **The distance of 1 mm** kept from the body (`SolveVFDCD_Kernel`, `SolveEEDCD_Kernel`) is a constant: make it a
+  setting?
+- **Moving shapes and bodies:** friction ignores their movement. `SDFCollider::VelocityAt` was meant for it, and is
+  never called. Needed only if they move one day.
+- **Unused functions** are marked "None: unused" in `reviewed/`: delete them, once the criteria are decided. Several
+  have bugs, such as the CPU versions in `Collider`.
+- **Unused variables and parameters** to clean up: `prev` and `sor` (`SolveStretch_Kernel`, `StretchSolver`), `buffer` and
+  `hit` (`QueryNearestBarycentricClothToObstacle_Kernel`), `bvh_dev`, `object_rTris` and `dn` (`SolveEEDCD_Kernel`), `fn`
+  (`SolveBinding_Kernel`), `velocity` (`Collider::FixedUpdate`).
 
 ## Stated objective
 
@@ -71,13 +120,14 @@ direction comes from a single triangle, and neighbors that are ignored because t
 Every function is reviewed against this objective, to decide what is useful and what can be deleted.
 The criteria for deletion are not decided yet.
 
-**This document only lists what is left to review, and gets smaller as we go.** Once all the functions of a
+**The list of functions below gets smaller as we go.** Once all the functions of a
 source file are reviewed, its section moves from [Functions by file](#functions-by-file) to a document of
 [`reviewed/`](reviewed/README.md), organized by topic, with a summary at the top.
 
 Reviewing is not only reading. For each topic, we also:
 
-- test what looks like a bug, and fix it in XRTailor when it is one;
+- test what looks like a bug, and fix it in XRTailor when it is one. What needs a longer investigation goes in the
+  [to-do list](#to-do), with the data collected;
 - check if the WebAssembly solver has the same problem, or lacks something that the CUDA code does well;
 - connect what the CUDA backend of the web version can use;
 - decide together what the browser UI should offer of it, option by option;
