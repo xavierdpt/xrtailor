@@ -254,6 +254,12 @@ __global__ void BuildExternalEscapeIndexTable_Kernel(BasicDeviceBVH bvh_dev,
   auto node = bvh_dev.nodes[idx + num_internal_nodes];
   unsigned int parent = node.parent_idx;
 
+  // the only triangle of the tree is also its root
+  if (parent == 0xFFFFFFFF) {
+    bvh_dev.e_escape_index_table[idx] = -1;
+    return;
+  }
+
   if ((idx + num_internal_nodes) == bvh_dev.nodes[parent].left_idx) {
     // left child
     bvh_dev.e_escape_index_table[idx] = bvh_dev.nodes[parent].right_idx;
@@ -798,7 +804,7 @@ void BVH::RefitMidstep(const Face* const* faces, Scalar torlence) {
         *   1. update predicted positions & AABBs of the external nodes
         *   2. update internal nodes
         */
-  ScopedTimerGPU("Solver_BVHRefit");
+  ScopedTimerGPU timer("Solver_BVHRefit");
   // ----------- Step1: update external nodes -----------
   const auto self = this->GetDeviceRepr();
   if (!this->IsActive())
@@ -873,9 +879,9 @@ __global__ void PredictiveRefitExternalNode_Kernel(BasicDeviceBVH self, const Ve
   self.objects[object_idx].pred3 = positions[idx3] + velocities[idx3] * time_step;
 
   Bounds& b = self.aabbs[node_idx];
-  b.Merge(self.objects[object_idx].pred1);
-  b.Merge(self.objects[object_idx].pred2);
-  b.Merge(self.objects[object_idx].pred3);
+  b += self.objects[object_idx].pred1;
+  b += self.objects[object_idx].pred2;
+  b += self.objects[object_idx].pred3;
 }
 
 __device__ thrust::pair<unsigned int, Scalar> QueryDevice(const BasicDeviceBVH& bvh,
@@ -894,9 +900,15 @@ __device__ thrust::pair<unsigned int, Scalar> QueryDevice(const BasicDeviceBVH& 
   Vector3 qs(0);
   Scalar u = 0, v = 0, w = 0;
 
+  if (bvh.num_objects == 1) {  // the root is a triangle
+    dist_to_nearest_object = calc_dist(target, bvh.objects[0], qs, nearestU, nearestV, nearestW);
+    return thrust::make_pair(0u, dist_to_nearest_object);
+  }
+
   do {
     const auto node = *--stack_ptr;
-    if (node.second > dist_to_nearest_object) {
+    // MinDist is a squared distance
+    if (node.second > dist_to_nearest_object * dist_to_nearest_object) {
       // if aabb mindist > already_found_mindist, it cannot have a nearest
       continue;
     }

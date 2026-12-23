@@ -202,8 +202,8 @@ __device__ bool RayIntersect(const Vector3& ev0, const Vector3& ev1, const Vecto
   Vector3 n = glm::cross(d, e2);
   Scalar det = glm::dot(e1, n);
 
-  // ray does not lie in the plane
-  if (MathFunctions::abs(det) < EPSILON) {
+  // ray does not lie in the plane. Relative to the lengths, or small triangles would never be hit
+  if (MathFunctions::abs(det) <= EPSILON * glm::length(d) * glm::length(e1) * glm::length(e2)) {
     dist = INFINITY;
     return false;
   }
@@ -229,14 +229,14 @@ __device__ bool RayIntersect(const Vector3& ev0, const Vector3& ev1, const Vecto
 
   // check for intersection
   Scalar s = glm::dot(e2, q) * invDet;
-  if (s > 0 && s < glm::length(d)) {
+  if (s > 0 && s < 1) {  // as a fraction of the segment
     dist = s;
     return true;
   }
 
   // no hit
   dist = INFINITY;
-  return true;
+  return false;
 }
 
 __device__ Scalar RayIntersect(const Vector3& o, const Vector3& d, Scalar ray_length,
@@ -251,8 +251,8 @@ __device__ Scalar RayIntersect(const Vector3& o, const Vector3& d, Scalar ray_le
   Vector3 n = glm::cross(d, e2);
   Scalar det = glm::dot(e1, n);
 
-  // ray does not lie in the plane
-  if (MathFunctions::abs(det) < EPSILON) {
+  // ray does not lie in the plane. Relative to the lengths, or small triangles would never be hit
+  if (MathFunctions::abs(det) <= EPSILON * glm::length(d) * glm::length(e1) * glm::length(e2)) {
     return SCALAR_MAX;
   }
 
@@ -309,22 +309,24 @@ __device__ Scalar ClosestPtSegmentSegment(const Vector3& p1, const Vector3& q1, 
   Scalar a = glm::dot(d1, d1);  // Squared length of segment S1, always nonnegative
   Scalar e = glm::dot(d2, d2);  // Squared length of segment S2, always nonnegative
   Scalar f = glm::dot(d2, r);
+  // Shorter than a micrometer. These are squared lengths, so EPSILON would already be a millimeter
+  const Scalar point = static_cast<Scalar>(1e-12);
   // Check if either or both segments degenerate into points
-  if (a <= EPSILON && e <= EPSILON) {
+  if (a <= point && e <= point) {
     // Both segments degenerate into points
     s = t = 0;
     c1 = p1;
     c2 = p2;
     return glm::length(c1 - c2);
   }
-  if (a <= EPSILON) {
+  if (a <= point) {
     // First segment degenerates into a point
     s = 0;
     t = f / e;  // s = 0 => t = (b*s + f) / e = f / e
     t = MathFunctions::Clamp(t, static_cast<Scalar>(0), static_cast<Scalar>(1));
   } else {
     Scalar c = glm::dot(d1, r);
-    if (e <= EPSILON) {
+    if (e <= point) {
       // Second segment degenerates into a point
       t = 0;
       s = MathFunctions::Clamp(-c / a, static_cast<Scalar>(0),
@@ -335,7 +337,8 @@ __device__ Scalar ClosestPtSegmentSegment(const Vector3& p1, const Vector3& q1, 
       Scalar denom = a * e - b * b;  // Always nonnegative
       // If segments not parallel, compute closest point on L1 to L2 and
       // clamp to segment S1. Else pick arbitrary s (here 0)
-      if (denom > EPSILON) {
+      // Relative to the lengths, or short segments would always count as parallel
+      if (denom > EPSILON * a * e) {
         s = MathFunctions::Clamp((b * f - c * e) / denom, static_cast<Scalar>(0),
                                  static_cast<Scalar>(1));
       } else
@@ -396,8 +399,8 @@ void GetVertexFaceBarycentricCoordinates(const Vector3& v1, const Vector3& v2, c
   Scalar b0 = glm::dot(x13, x43);
   Scalar b1 = glm::dot(x23, x43);
   Scalar detA = A00 * A11 - A01 * A01;
-  bary[0] = (A11 * b0 - A01 * b1) / (detA + static_cast<Scalar>(1e-6));
-  bary[1] = (-A01 * b0 + A00 * b1) / (detA + static_cast<Scalar>(1e-6));
+  bary[0] = (A11 * b0 - A01 * b1) / (detA + EPSILON * A00 * A11);
+  bary[1] = (-A01 * b0 + A00 * b1) / (detA + EPSILON * A00 * A11);
   bary[2] = 1 - bary[0] - bary[1];
 }
 
@@ -413,8 +416,8 @@ void GetEdgeEdgeBarycentricCoordinates(const Vector3& v1, const Vector3& v2, con
   Scalar b1 = -glm::dot(x43, x31);
   Scalar detA = A00 * A11 - A01 * A01;
 
-  bary[0] = (A11 * b0 - A01 * b1) / (detA + static_cast<Scalar>(1e-6));
-  bary[1] = (-A01 * b0 + A00 * b1) / (detA + static_cast<Scalar>(1e-6));
+  bary[0] = (A11 * b0 - A01 * b1) / (detA + EPSILON * A00 * A11);
+  bary[1] = (-A01 * b0 + A00 * b1) / (detA + EPSILON * A00 * A11);
 }
 
 Scalar SignedEdgeEdgeDistance(const Vector3& x0, const Vector3& x1, const Vector3& y0,
@@ -422,7 +425,7 @@ Scalar SignedEdgeEdgeDistance(const Vector3& x0, const Vector3& x1, const Vector
   n = glm::cross(glm::normalize(x1 - x0), glm::normalize(y1 - y0));
   if (glm::dot(n, n) < static_cast<Scalar>(1e-6))
     return INFINITY;
-  glm::normalize(n);
+  n = glm::normalize(n);
   Scalar h = glm::dot(x0 - y0, n);
   Scalar a0 = MathFunctions::Mixed(y1 - x1, y0 - x1, n);
   Scalar a1 = MathFunctions::Mixed(y0 - x0, y1 - x0, n);
