@@ -109,6 +109,8 @@ class PhysicsMesh {
 
   void SetInvMass(Scalar inv_mass, int node_index);
 
+  void SetInvMasses(Scalar inv_mass, int start, int count);
+
   void SetFree(bool is_free, int node_index);
 
   Vector3 GetVelocity(int node_index);

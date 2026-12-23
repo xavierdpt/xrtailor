@@ -28,7 +28,11 @@ bool ClothConfigParser::LoadFromJson(const std::string& path) {
 
   if (reader.parse(file, root, false)) {
     this->style = root["STYLE"].asString();
-    this->mass = root["MASS"].asFloat();
+    this->mass = root.get("MASS", 1.0f).asFloat();
+    if (!(this->mass > 0.0f)) {
+      LOG_WARN("{}: MASS must be greater than 0, using 1", path);
+      this->mass = 1.0f;
+    }
     auto attached_indices = root["ATTACHED_INDICES"];
     for (int i = 0; i < attached_indices.size(); i++) {
       this->attached_indices.push_back(attached_indices[i].asInt());

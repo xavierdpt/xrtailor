@@ -134,6 +134,10 @@ class Mesh {
 
   const std::vector<uint>& FixedIndices() const { return fixed_indices_; }
 
+  Scalar VertexMass() const { return vertex_mass_; }
+
+  void SetVertexMass(Scalar mass) { vertex_mass_ = mass; }
+
   const std::vector<std::vector<Scalar>>& GeodesicDistances() const { return geodesic_distances_; }
 
   TailorMesh& TMesh() { return tmesh_; }
@@ -203,6 +207,7 @@ class Mesh {
   // attachments
   std::vector<uint> attached_indices_;
   std::vector<uint> fixed_indices_;
+  Scalar vertex_mass_ = static_cast<Scalar>(1.0);
   std::set<BindingParam, BindingComp> extended_bindings_;
   std::vector<uint> binded_indices_;
   std::vector<Scalar> bind_stiffnesses_;

@@ -483,6 +483,18 @@ void PhysicsMesh::SetInvMass(Scalar inv_mass, int node_index) {
   CUDA_CHECK_LAST();
 }
 
+__global__ void SetInvMasses_Kernel(Node** nodes, Scalar inv_mass, int start, int count) {
+  GET_CUDA_ID(i, count);
+
+  nodes[start + i]->inv_mass = inv_mass;
+}
+
+void PhysicsMesh::SetInvMasses(Scalar inv_mass, int start, int count) {
+  CUDA_CALL(SetInvMasses_Kernel, count)
+  (pointer(nodes), inv_mass, start, count);
+  CUDA_CHECK_LAST();
+}
+
 __global__ void setFree_Kernel(Node** nodes, bool is_free, int node_index) {
   GET_CUDA_ID(i, 1);
 

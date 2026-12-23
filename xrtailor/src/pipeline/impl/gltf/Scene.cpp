@@ -55,6 +55,7 @@ void SceneGLTF::SpawnObjectsFromSimulationConfig(GameInstance* game) {
     auto mesh_renderer = cloth->GetComponent<MeshRenderer>();
     auto cloth_mesh = mesh_renderer->mesh();
 
+    cloth_mesh->SetVertexMass(parser->mass);
     cloth_mesh->AddAttachedVertices(parser->attached_indices);
     cloth_mesh->AddBindedVertices(EXTEND_MODE::BOUNDARY, parser->binding_boundary);
     cloth_mesh->AddBindedVertices(EXTEND_MODE::NEIGHBOR, parser->binding_neighbor);

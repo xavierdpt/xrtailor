@@ -14,7 +14,7 @@ class ClothConfigParser {
   bool LoadFromJson(const std::string& path);
 
   std::string style;
-  float mass;
+  float mass = 1.0f;  // of each vertex
   std::vector<uint> attached_indices;
 
   std::vector<BindingParam> binding_boundary;

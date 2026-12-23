@@ -327,6 +327,9 @@ int ClothSolverGLTF::AddCloth(std::shared_ptr<Mesh> mesh, Mat4 model_matrix,
   LOG_DEBUG("Initialize positions");
   InitializePositions(cloth_, prev_num_particles, new_num_particles, model_matrix);
 
+  cloth_->SetInvMasses(static_cast<Scalar>(1.0) / mesh->VertexMass(), prev_num_particles,
+                       new_num_particles);
+
   LOG_TRACE("Setup fixed nodes");
   for (int i = 0; i < mesh->FixedIndices().size(); i++) {
     cloth_->SetInvMass(0.0f, mesh->FixedIndices()[i] + prev_num_particles);
