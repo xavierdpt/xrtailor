@@ -20,6 +20,9 @@ ARGS=()
 [ ! -t 0 ] || ARGS+=(-it)
 [ -z "${PORT:-}" ] || ARGS+=(-e PORT -e HOST=0.0.0.0 -p "127.0.0.1:${PORT}:${PORT}")
 
+# Read by "npm run models".
+[ ! -d "${ROOT}/Assets" ] || ARGS+=(-v "${ROOT}/Assets:${ROOT}/Assets:ro")
+
 # With an NVIDIA graphics card, the CUDA backend can run. Everything else works without.
 if [ -e /dev/nvidia-uvm ] && [ -e /sys/module/nvidia/version ]; then
     . "${ROOT}/scripts/nvidia_docker_args.sh"

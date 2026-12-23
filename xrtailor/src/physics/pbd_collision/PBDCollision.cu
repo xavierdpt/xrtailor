@@ -6,6 +6,29 @@
 
 namespace XRTailor {
 namespace PBDCollision {
+
+// Moves a vertex to a given height above a point of the body, with friction
+__device__ void PushOut(Node* node, const Vector3& point, const Vector3& normal, Scalar height,
+                        const ContactResponse& response) {
+  const Scalar start = glm::dot(normal, node->x0 - point);
+  // Written so that nothing is added to a recovery without limit
+  const Scalar target = height - start > response.recovery ? start + response.recovery : height;
+  const Scalar push = target - glm::dot(normal, node->x - point);
+  if (push <= 0)
+    return;
+
+  Vector3 corr = push * normal;
+  if (response.friction > 0) {
+    // Cancels sliding, up to a limit proportional to the push
+    const Vector3 moved = node->x + corr - node->x0;
+    const Vector3 sliding = moved - normal * glm::dot(moved, normal);
+    const Scalar length = glm::length(sliding), limit = response.friction * push;
+    if (length > 0) corr -= sliding * (limit < length ? limit / length : static_cast<Scalar>(1));
+  }
+  for (int j = 0; j < 3; j++)
+    atomicAdd(&(node->x[j]), corr[j]);
+}
+
 namespace DCD {
 VFConstraint::VFConstraint(uint n_verts) {
   this->contacts.resize(n_verts, VFContact());
@@ -55,7 +78,7 @@ void VFConstraint::Generate(Node** nodes, std::shared_ptr<BVH> bvh) {
 }
 
 __global__ void SolveVFDCD_Kernel(BasicDeviceBVH bvh_dev, Node** nodes, VFContact* contacts,
-                                  uint num_verts) {
+                                  ContactResponse response, uint num_verts) {
   GET_CUDA_ID(idx, num_verts);
 
   // Fixed vertices
@@ -63,8 +86,6 @@ __global__ void SolveVFDCD_Kernel(BasicDeviceBVH bvh_dev, Node** nodes, VFContac
     return;
 
   auto contact = contacts[idx];
-
-  auto pred = nodes[idx]->x;
 
   int hit_idx = contact.index;
 
@@ -75,22 +96,17 @@ __global__ void SolveVFDCD_Kernel(BasicDeviceBVH bvh_dev, Node** nodes, VFContac
   auto primitive = bvh_dev.objects[hit_idx];
   Vector3 ns = MathFunctions::FaceNormal(primitive.pred1, primitive.pred2, primitive.pred3);
 
-  Scalar lambda = glm::dot(ns, pred - hit_qs) - static_cast<Scalar>(1e-3);
-  if (lambda < 0) {
-    Vector3 corr = -lambda * ns;
-    for (int j = 0; j < 3; j++)
-      atomicAdd(&(nodes[idx]->x[j]), corr[j]);
-  }
+  PushOut(nodes[idx], hit_qs, ns, static_cast<Scalar>(1e-3), response);
 }
 
-void VFConstraint::Solve(Node** nodes, std::shared_ptr<BVH> bvh) {
+void VFConstraint::Solve(Node** nodes, std::shared_ptr<BVH> bvh, ContactResponse response) {
   XRTailor::ScopedTimerGPU timer("Solver_SolveVFDCD");
   auto bvh_dev = bvh->GetDeviceRepr();
   if (!bvh->IsActive())
     return;
 
   CUDA_CALL(SolveVFDCD_Kernel, this->n_verts)
-  (bvh_dev, nodes, pointer(this->contacts), this->n_verts);
+  (bvh_dev, nodes, pointer(this->contacts), response, this->n_verts);
 }
 
 EEConstraint::EEConstraint(uint n_edges, std::shared_ptr<XRTailor::RTriangle> obstacle_r_tri) {
@@ -281,7 +297,7 @@ void RTConstraint::Generate(Node** nodes, std::shared_ptr<BVH> bvh) {
 }
 
 __global__ void SolveVFCCD_Kernel(BasicDeviceBVH bvh_dev, Node** nodes, RTContact* contacts,
-                                  uint num_verts) {
+                                  ContactResponse response, uint num_verts) {
   GET_CUDA_ID(idx, num_verts);
 
   const RTContact& contact = contacts[idx];
@@ -292,23 +308,17 @@ __global__ void SolveVFCCD_Kernel(BasicDeviceBVH bvh_dev, Node** nodes, RTContac
   const Primitive& primitive = bvh_dev.objects[contact.index];
   Vector3 nc = MathFunctions::FaceNormal(primitive.pred1, primitive.pred2, primitive.pred3);
 
-  Scalar lambda = glm::dot(nc, nodes[idx]->x - contact.qc);
-
-  if (lambda < 0) {
-    Vector3 corr = -lambda * nc;
-    for (int j = 0; j < 3; j++)
-      atomicAdd(&nodes[idx]->x[j], corr[j]);
-  }
+  PushOut(nodes[idx], contact.qc, nc, 0, response);
 }
 
-void RTConstraint::Solve(Node** nodes, std::shared_ptr<BVH> bvh) {
+void RTConstraint::Solve(Node** nodes, std::shared_ptr<BVH> bvh, ContactResponse response) {
   XRTailor::ScopedTimerGPU timer("Solver_SolveVFCCD");
   auto bvh_dev = bvh->GetDeviceRepr();
   if (!bvh->IsActive())
     return;
 
   CUDA_CALL(SolveVFCCD_Kernel, this->n_verts)
-  (bvh_dev, nodes, pointer(this->contacts), this->n_verts);
+  (bvh_dev, nodes, pointer(this->contacts), response, this->n_verts);
   CUDA_CHECK_LAST();
 }
 

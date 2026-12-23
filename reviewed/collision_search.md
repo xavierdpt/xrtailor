@@ -9,11 +9,12 @@ triangles found are in [Triangle tests](triangle_tests.md).
 - **The tolerance is also a depth.** In the Swift solver, the surface of the body is moved outward by
   `BVH_TOLERANCE`, 8 mm in the examples, and the cloth rests 1 mm above it. On a flat part of the body, a
   vertex that sinks below the real surface is not found any more, and only comes back by crossing it.
-  Confirmed by a test, left as it is.
+  Confirmed by a test. `RefitMidstep` now accepts a depth, which the web version uses, and not the desktop
+  program.
 - **Left:** a search stops at 256 triangles without saying so. The tests found 25 at most.
 - **Unused:** the versions with a stack, the pairs within one mesh, two ways of moving the tree.
-- **Web version:** compiled into the CUDA backend, but not called yet: it will be with the
-  [collision with the body](body_collision_swift.md). WebAssembly has its own tree, in
+- **Web version:** used by the CUDA backend for the [collision with the body](body_collision_swift.md), with a
+  depth of 3 cm. WebAssembly has its own tree, in
   `collider_mesh_bvh.c`, which finds vertices up to 5 cm deep.
 
 How to read the entries: see [README.md](README.md).

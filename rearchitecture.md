@@ -4,7 +4,7 @@ How the code will be changed, duplicated or ported to reach the [target](#target
 grows with the review of the functions: [`languages.md`](languages.md) lists those that are left, and
 [`reviewed/`](reviewed/README.md) those that are done. Each time, what becomes of them is decided here.
 
-Status (2026-12-23): draft. It covers the 220 functions reviewed so far, cloth dynamics, Swift
+Status (2026-12-23): draft. It covers the 229 functions reviewed so far, cloth dynamics, Swift
 collision, out of 1,339. A first web version exists in [`web/`](web/README.md): hands that pull a
 square cloth, in WebAssembly in the page, or with CUDA on a server. Everything marked *proposed* can still change,
 see [Open questions](#open-questions).
@@ -253,8 +253,8 @@ be profiled first.
 - The BVH of the body can be built once. `SimulateSwift` currently interpolates the body and refits
   its BVH 20 times per frame, because the body may move.
 - The bindings to the character are not needed.
-- Friction matters more: collision with the mesh has none in the Swift solver, so cloth that is put
-  down on the body slides. It is to be added.
+- Friction matters more: collision with the mesh had none in the Swift solver, so cloth that was put
+  down on the body slid off. It is added, for a body that does not move.
 
 ### What differs in WebAssembly
 
@@ -289,7 +289,7 @@ measurements show that it is worth it.
 | `PredictPositions`, `Finalize`, `ApplyDeltas` | Swift | The first two also used by Quality. Independent vertices, the easiest to start with. `MAX_SPEED` is to be applied or removed | Handwritten |
 | `CollideParticles`, `ComputeFriction` | Swift | Needs the spatial hash, not audited | Handwritten |
 | `CollideSDF`, `SDFCollider` (`ComputeSDF`, `sgn`, `VelocityAt`) | Swift | Also used by Quality. Already compiles for CPU and GPU. `VelocityAt` can wait, as nothing moves | C++ |
-| `VFConstraint` (`GenerateVF_DCD`, `SolveVFDCD`) | Swift | Needs the BVH. The 1 mm distance should be a setting | C++, then measure |
+| `VFConstraint` (`GenerateVF_DCD`, `SolveVFDCD`) | Swift | Used by the CUDA backend, with friction. The 1 mm distance should be a setting | C++, then measure |
 | `EEConstraint` (`GenerateEE_DCD`, `SolveEEDCD`) | Swift | Same. Probably the most expensive search | C++, then measure |
 | `RTConstraint` (`GenerateVFCCD`, `SolveVFCCD`) | Swift | Same | C++, then measure |
 | `SolveGeodesicLRA` | Swift | Also used by Quality. Group by attached vertex, which also removes its race | C++ |
@@ -299,7 +299,7 @@ measurements show that it is worth it.
 | `SetupGraphColoring` (stretch and bend), `BuildVFAdjacency`, `BuildDeviceVFAdjacency`, `BuildDeviceEFAdjacency` | Prepare | The CUDA versions mostly exist. Only depends on the topology | C++ |
 | New: pull with a limited force | Swift | Also for Quality. See [Manipulations](#manipulations) | C++ |
 | `BindingConstraint` | Later | Only for the character. Has no notion of force, so not suited to grabbing | C++ |
-| `BVH`, `Bounds` | Swift | Exist in both, with different trees. Not called yet by the CUDA backend. A static body only needs `Construct` and one `RefitMidstep` | C++ |
+| `BVH`, `Bounds` | Swift | Exist in both, with different trees. A static body only needs `Construct` and one `RefitMidstep` | C++ |
 | Triangle tests | Swift | Exist in both. Fixed thresholds removed from the CUDA ones | C++ |
 | `QueryDevice`, `QueryNearestBarycentricClothToObstacle` | Later | Prepares the bindings to the character. Only for the character | C++ |
 | `Collider` (`Start`, `FixedUpdate`) | Later | Shapes do not move for now | None |
@@ -367,14 +367,14 @@ will need a note about the move.
 Done: a hanging square pulled by several hands, with the states played while they arrive, in the page
 or with CUDA on the server.
 
-1. Continue the review with what both solvers need: `SpatialHashGPU`, graph coloring, `RTriangle`, then
+1. Continue the review with what both solvers need: `SpatialHashGPU`, graph coloring, then
    `PhysicsMesh` and `MemoryPool`.
-2. Load garments and the body in the web UI. The solver already collides with meshes.
+2. Load other garments and bodies in the web UI, which only offers one skirt on one body.
 3. Publish the static edition on GitHub Pages.
 4. Separate the simulation from the desktop UI, and move the latter to its folder.
 5. Replace `Node**` by separate arrays in CUDA, and sort the constraints by color.
-6. Collision with a body made of triangles in the CUDA backend: the code exists, but isn't connected.
-7. Friction with that body in CUDA. WebAssembly has it.
+6. Find why some cloth never comes to rest on the body with CUDA, such as a skirt with its hem lifted.
+7. Make WebAssembly faster on the body: a state of the skirt takes about 0.65 s, against 0.06 s with CUDA.
 8. Compare the Quality techniques, which exist in WebAssembly (FEM strain, isometric bending, impact
    zones, untangling), with the CUDA ones once those are audited.
 9. The firm grip, which can turn.

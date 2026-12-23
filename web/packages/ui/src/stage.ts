@@ -1,11 +1,11 @@
 // The 3D view: draws the cloth and the hands, and reports what the user does with them.
 // It knows nothing about simulations, only about shapes to show one after another.
-import type { MeshView, Pick } from "@xrtailor/backend-wasm/view";
+import type { meshViews, MeshView, Pick } from "@xrtailor/backend-wasm/view";
 import type { Hand, Vector } from "@xrtailor/protocol";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
-import type { Ball } from "./samples.ts";
+import type { Shape } from "./samples.ts";
 
 export interface ShownHand extends Hand { id: number; color: string; radius: number }
 export interface StageEvents {
@@ -37,7 +37,7 @@ export class Stage {
   #orbit = new OrbitControls(this.#camera, this.#renderer.domElement);
   #gizmo = new TransformControls(this.#camera, this.#renderer.domElement);
   #cloth: THREE.Mesh<THREE.BufferGeometry, THREE.Material> | null = null;
-  #ball: THREE.Mesh | null = null;
+  #obstacle: THREE.Mesh | null = null;
   #view: MeshView | null = null;
   #triangles: Uint32Array = new Uint32Array();
   #hands: ShownHand[] = [];
@@ -99,15 +99,15 @@ export class Stage {
     this.#renderer.setAnimationLoop((now) => this.#draw(now));
   }
 
-  setCloth(view: MeshView, rest: Float32Array, triangles: Uint32Array, ball?: Ball) {
+  setCloth(makeView: Awaited<ReturnType<typeof meshViews>>, { rest, triangles, ball, body }: Shape) {
     this.#view?.dispose();
-    for (const old of [this.#cloth, this.#ball]) {
+    for (const old of [this.#cloth, this.#obstacle]) {
       if (!old) continue;
       this.#scene.remove(old);
       old.geometry.dispose();
       (old.material as THREE.Material).dispose();
     }
-    this.#view = view;
+    this.#view = makeView(rest, triangles);
     this.#triangles = triangles;
     const geometry = new THREE.BufferGeometry();
     geometry.setIndex(new THREE.BufferAttribute(triangles, 1));
@@ -119,12 +119,23 @@ export class Stage {
     this.#cloth.castShadow = this.#cloth.receiveShadow = true;
     this.#cloth.frustumCulled = false; // its shape changes all the time
     this.#scene.add(this.#cloth);
-    this.#ball = ball ? new THREE.Mesh(new THREE.SphereGeometry(ball.radius, 48, 32),
-      new THREE.MeshStandardMaterial({ color: "#b9bec8", roughness: 0.6 })) : null;
-    if (ball && this.#ball) {
-      this.#ball.position.set(ball.x, ball.y, ball.z);
-      this.#ball.castShadow = this.#ball.receiveShadow = true;
-      this.#scene.add(this.#ball);
+    let geometryOfObstacle: THREE.BufferGeometry | null = null;
+    if (ball) geometryOfObstacle = new THREE.SphereGeometry(ball.radius, 48, 32).translate(ball.x, ball.y, ball.z);
+    if (body) {
+      const positions = body.positions.slice(), normals = new Float32Array(positions.length);
+      const view = makeView(body.positions, body.triangles);
+      view.blend(body.positions, body.positions, 0, positions, normals);
+      view.dispose();
+      geometryOfObstacle = new THREE.BufferGeometry();
+      geometryOfObstacle.setIndex(new THREE.BufferAttribute(body.triangles, 1));
+      geometryOfObstacle.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      geometryOfObstacle.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
+    }
+    this.#obstacle = geometryOfObstacle && new THREE.Mesh(geometryOfObstacle,
+      new THREE.MeshStandardMaterial({ color: "#b9bec8", roughness: 0.6 }));
+    if (this.#obstacle) {
+      this.#obstacle.castShadow = this.#obstacle.receiveShadow = true;
+      this.#scene.add(this.#obstacle);
     }
     this.#paint();
   }

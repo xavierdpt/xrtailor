@@ -10,8 +10,11 @@
 #include <xrtailor/memory/MemoryPool.cuh>
 #include <xrtailor/physics/ClothSolverHelper.cuh>
 #include <xrtailor/physics/PhysicsMesh.cuh>
+#include <xrtailor/physics/broad_phase/lbvh/BVH.cuh>
 #include <xrtailor/physics/broad_phase/spatial_hash/SpatialHashGPU.cuh>
 #include <xrtailor/physics/dynamics/BasicSolver.cuh>
+#include <xrtailor/physics/pbd_collision/Constraint.cuh>
+#include <xrtailor/physics/representative_triangle/RTriangle.cuh>
 #include <xrtailor/utils/Timer.hpp>
 
 using namespace XRTailor;
@@ -28,6 +31,11 @@ const int MAX_NEIGHBORS = 64;
 const int HASH_INTERVAL = 3;           // substeps between two searches of neighbours, as in the examples
 const Scalar HASH_CELL_SIZE = 1.5f;    // as a multiple of the thickness, same
 const Scalar RELAXATION = 0.9f;        // same
+
+const int CONTACT_INTERVAL = 5;        // iterations between two searches of contacts with the body
+const Scalar BODY_DISTANCE = 1e-3f;    // that XRTailor keeps from the surface it is given
+const Scalar BODY_DEPTH = 0.03f;       // how deep in the body a vertex is still found, in metres
+const Scalar RECOVERY_SPEED = 1.0f;    // at which it then comes out, in metres per second
 
 // A hand: see constraint_grab.c in backend-wasm, which does the same.
 struct Grab {
@@ -144,6 +152,13 @@ struct Session::Impl {
   thrust::device_vector<Scalar> reports;
   std::vector<float> previous;
 
+  // The body, if any. It doesn't move, so its tree is built once.
+  std::shared_ptr<PhysicsMesh> body;
+  std::shared_ptr<BVH> tree;
+  std::shared_ptr<PBDCollision::DCD::VFConstraint> nearest;
+  std::shared_ptr<PBDCollision::DCD::EEConstraint> edges;
+  std::shared_ptr<PBDCollision::CCD::RTConstraint> crossed;
+
   explicit Impl(const SceneSpec& spec) : scene(spec) {
     // Must outlive every session: XRTailor's timers are found through a global pointer
     static Timer timer;
@@ -167,15 +182,7 @@ struct Session::Impl {
 
     pool = std::make_shared<MemoryPool>();
     cloth = std::make_shared<PhysicsMesh>(pool);
-    std::vector<Vector3> rest(n_vertices);
-    for (int i = 0; i < n_vertices; i++)
-      rest[i] = Vector3(scene.rest[3 * i], scene.rest[3 * i + 1], scene.rest[3 * i + 2]);
-    thrust::host_vector<uint> edges, triangle_edges(mesh.triangle_edges.begin(), mesh.triangle_edges.end());
-    for (int i = 0; i < n_edges; i++) {
-      edges.push_back(mesh.edge_a[i]);
-      edges.push_back(mesh.edge_b[i]);
-    }
-    cloth->RegisterNewMesh(rest, scene.triangles, edges, triangle_edges, 0);
+    Register(*cloth, scene.rest, scene.triangles, mesh.edges, true);
     pool->SetupTmpPositions(n_vertices);
     pool->SetupDeltas(n_vertices);
 
@@ -250,8 +257,74 @@ struct Session::Impl {
       CUDA_CALL(SetupGrabs_Kernel, n_grabs)
       (pointer(grabs), pointer(patch_vertices), pointer(patch_weights), pointer(cloth->nodes), n_grabs);
     }
+    if (!scene.bodies.empty()) AddBody(n_vertices, n_edges, n_triangles);
     previous = scene.start;
     Check(cudaDeviceSynchronize(), "CUDA could not prepare the cloth");
+  }
+
+  static void Register(PhysicsMesh& mesh, const std::vector<float>& positions,
+                       const std::vector<uint32_t>& triangles, const MeshEdges& edges, bool is_cloth) {
+    std::vector<Vector3> x;
+    for (size_t i = 0; i < positions.size(); i += 3)
+      x.push_back(Vector3(positions[i], positions[i + 1], positions[i + 2]));
+    mesh.RegisterNewMesh(x, triangles,
+                         thrust::host_vector<uint>(edges.ends.begin(), edges.ends.end()),
+                         thrust::host_vector<uint>(edges.triangle_edges.begin(), edges.triangle_edges.end()), 0,
+                         is_cloth);
+  }
+
+  // As ClothSolverUniversal::Start, for a body that stays still.
+  void AddBody(int cloth_vertices, int cloth_edges, int cloth_triangles) {
+    BodySpec all;  // XRTailor collides with one mesh, which may have several parts
+    for (const BodySpec& part : scene.bodies) {
+      const uint32_t first = all.positions.size() / 3;
+      all.positions.insert(all.positions.end(), part.positions.begin(), part.positions.end());
+      for (uint32_t v : part.triangles) all.triangles.push_back(first + v);
+    }
+    const MeshEdges body_edges = FindEdges(all.positions, all.triangles);
+    if (cloth_vertices + all.positions.size() / 3 > NODE_POOL_SIZE ||
+        cloth_triangles + all.triangles.size() / 3 > FACE_POOL_SIZE ||
+        cloth_edges + body_edges.ends.size() / 2 > EDGE_POOL_SIZE)
+      throw std::length_error("the body has too many triangles for the CUDA solver");
+
+    body = std::make_shared<PhysicsMesh>(pool);
+    body->SetPtrOffset(cloth_vertices, cloth_edges, cloth_triangles);
+    Register(*body, all.positions, all.triangles, body_edges, false);
+    body->UpdateNormals();
+    body->Interpolate(0, 1);  // the position and normals used by the tree
+    body->UpdateMidstepNormals();
+    tree = std::make_shared<BVH>();
+    tree->UpdateData(pointer(body->faces), 0, false, body->NumFaces());
+    tree->Construct();
+    const Scalar surface = std::max(params.collision_margin - BODY_DISTANCE, static_cast<Scalar>(0));
+    tree->RefitMidstep(pointer(body->faces), surface, BODY_DEPTH);
+
+    thrust::device_vector<uint> around, starts;
+    BuildVFAdjacency(body, around, starts);
+    auto owners = std::make_shared<RTriangle>();
+    owners->Init(body->DeviceIndices(), around, starts);
+    nearest = std::make_shared<PBDCollision::DCD::VFConstraint>(cloth_vertices);
+    crossed = std::make_shared<PBDCollision::CCD::RTConstraint>(cloth_vertices);
+    if (cloth_edges) edges = std::make_shared<PBDCollision::DCD::EEConstraint>(cloth_edges, owners);
+  }
+
+  void CollideBody(Scalar dt, int iteration) {
+    Node** nodes = pointer(cloth->nodes);
+    if (iteration % CONTACT_INTERVAL == 0) {
+      nearest->Generate(nodes, tree);
+      crossed->Generate(nodes, tree);
+      if (edges) edges->Generate(nodes, pointer(cloth->edges), tree);
+    }
+    ContactResponse response;
+    response.friction = params.sdf_friction;
+    response.recovery = RECOVERY_SPEED * dt;
+    // Vertices first: contacts between edges have no friction, and would leave it nothing to act on
+    crossed->Solve(nodes, tree, response);
+    nearest->Solve(nodes, tree, response);
+    if (edges) {
+      edges->Solve(pointer(cloth->edges), pointer(pool->deltas), pointer(pool->delta_counts), tree);
+      ApplyDeltas(nodes, pointer(pool->deltas), pointer(pool->delta_counts));
+    }
   }
 
   void Solve(const ConstraintSpec& constraint, Scalar dt, int iteration) {
@@ -270,6 +343,7 @@ struct Session::Impl {
         CollideParticles(pointer(pool->deltas), pointer(pool->delta_counts), nodes, pointer(hash->neighbors));
         break;
       case Technique::BODY_CONTACT:
+        if (body) CollideBody(dt, iteration);
         CollideSDF(nodes, pointer(colliders), colliders.size());
         break;
     }

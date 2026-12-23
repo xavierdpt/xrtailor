@@ -117,6 +117,13 @@ SceneSpec ReadScene(napi_env env, napi_value value) {
   ForEach(env, value, "colliders", [&](napi_value item) {
     const std::vector<float> s = Floats(env, item, "settings");
     const int type = Number(env, item, "type");
+    if (type == 2) {
+      BodySpec body{Floats(env, item, "positions"), Integers(env, item, "triangles")};
+      valid = valid && !body.triangles.empty() && body.triangles.size() % 3 == 0 && body.positions.size() % 3 == 0;
+      for (uint32_t i : body.triangles) valid = valid && i < body.positions.size() / 3;
+      scene.bodies.push_back(std::move(body));
+      return;
+    }
     valid = valid && (type == 0 ? s.size() == 4 : type == 1 && s.size() == 1);
     if (!valid) return;
     scene.colliders.push_back(type == 0 ? ColliderSpec{0, s[0], s[1], s[2], s[3]} : ColliderSpec{1, 0, s[0], 0, 1});

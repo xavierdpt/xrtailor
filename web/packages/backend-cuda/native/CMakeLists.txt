@@ -28,6 +28,8 @@ list(APPEND XRTAILOR_SOURCES
     "${XRTAILOR}/src/physics/PhysicsMeshHelper.cu"
     "${XRTAILOR}/src/physics/dynamics/BasicSolver.cu"
     "${XRTAILOR}/src/physics/dynamics/BasicSolverHelper.cu"
+    "${XRTAILOR}/src/physics/pbd_collision/PBDCollision.cu"
+    "${XRTAILOR}/src/physics/representative_triangle/RTriangle.cu"
     "${XRTAILOR}/src/utils/Timer.cpp"
 )
 

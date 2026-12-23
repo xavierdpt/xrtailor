@@ -11,7 +11,7 @@ Exact geometry between points, segments and triangles, used by every collision.
   or after. In the Quality solver, the closest 1% of the edges are now 2.0 mm from the body instead of 1.1.
 - **Unused:** the first `RayIntersect`, the two functions for barycentric coordinates, and the two unsigned
   distances.
-- **Web version:** compiled into the CUDA backend, not called yet. WebAssembly has its own versions, without
+- **Web version:** used by the CUDA backend for the collision with the body. WebAssembly has its own versions, without
   such thresholds.
 
 How to read the entries: see [README.md](README.md).

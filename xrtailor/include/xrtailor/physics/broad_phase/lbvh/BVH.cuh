@@ -91,7 +91,8 @@ class BVH {
 
   void Construct(Scalar scr = 0);
 
-  void RefitMidstep(const Face* const* faces, Scalar torlence);
+  // depth: how far under the surface vertices are still found
+  void RefitMidstep(const Face* const* faces, Scalar torlence, Scalar depth = 0);
 
   void Update(Face** faces, bool ccd);
 

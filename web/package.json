@@ -9,7 +9,8 @@
     "build": "make -s -C packages/backend-wasm && npm run -s build -w @xrtailor/ui",
     "typecheck": "tsc && npm run -s typecheck -w @xrtailor/ui",
     "test": "node scripts/test.ts",
-    "serve": "node packages/gateway/src/main.ts"
+    "serve": "node packages/gateway/src/main.ts",
+    "models": "node scripts/models.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

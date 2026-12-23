@@ -5,9 +5,9 @@ vertices, simple shapes, and computing velocities. Also places the meshes in the
 faces around vertices and edges.
 
 - **Fixed:** several obstacles were misplaced (`UpdateX`); rounding errors grew with the number of
-  substeps, and a high damping reversed the motion (`Finalize_Kernel`).
-- **Left:** `MAX_SPEED` is never applied. Simple shapes ignore the path of fast vertices and throw out
-  cloth that starts inside them. Collision with a body made of triangles has no friction.
+  substeps, and a high damping reversed the motion (`Finalize_Kernel`); simple shapes threw out cloth that
+  started inside them (`CollideSDF_Kernel`).
+- **Left:** `MAX_SPEED` is never applied. Simple shapes ignore the path of fast vertices.
 - **Unused:** `UpdatePredicted`, `SetupNodes`, `FinalizeNodes`, the first `BuildVFAdjacency`.
 - **Web version:** the CUDA backend calls these functions. WebAssembly has its own versions, which don't
   have the limits above.
@@ -76,7 +76,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Essential: self-collision in Swift mode.
 - `CollideSDF_Kernel` (line 191, kernel)
   - comment: Kernel: pushes the cloth out of each simple shape and applies friction.
-  - probable_bug: Friction ignores the movement of the shape, see `SDFCollider::VelocityAt`. Only looks at where a vertex ends up, so a very fast one jumps over a small sphere. A vertex that starts inside a shape is thrown out at high speed. Both confirmed by tests, not fixed.
+  - probable_bug: Friction ignores the movement of the shape, see `SDFCollider::VelocityAt`. Only looks at where a vertex ends up, so a very fast one jumps over a small sphere. Confirmed by a test, not fixed. Fixed: a vertex that started inside a shape was thrown out at high speed, it now comes out at 1 m/s.
   - role_in_stated_objective: Essential: collision with the floor and simple shapes, in both modes.
 - `CollideSDF` (line 208)
   - comment: Runs `CollideSDF_Kernel`, if there is at least one shape.

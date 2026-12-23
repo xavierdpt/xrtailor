@@ -7,7 +7,7 @@ The functions of XRTailor that have been reviewed, by topic. Those that are left
 |---|---|--:|
 | [Steps of the solver](solver_steps.md) | `ClothSolverHelper.cu` | 30 |
 | [Stretch, bending and attachments (Swift)](cloth_dynamics_swift.md) | `BasicSolver.cu`, `BasicSolverHelper.cu`, `LongRangeAttachments.cu`, `ClothSolverHelper.cpp` | 21 |
-| [Collision with a body made of triangles (Swift)](body_collision_swift.md) | `PBDCollision.cu`, `Constraint.cuh` | 21 |
+| [Collision with a body made of triangles (Swift)](body_collision_swift.md) | `PBDCollision.cu`, `Constraint.cuh`, `RTriangle.cu` | 30 |
 | [Simple shapes: floor, sphere, cube](simple_shapes.md) | `SDFCollider.cuh`, `Collider.cpp` | 10 |
 | [Stretch and bending (Quality)](quality_dynamics.md) | `FEMHelper.cu`, `FEMSolver.cu` | 22 |
 | [Binding to the character](character_binding.md) | `BindingConstraint.cu` | 7 |

@@ -199,6 +199,12 @@ __global__ void CollideSDF_Kernel(Node** nodes, CONST(SDFCollider*) colliders,
     Vector3 correction =
         colliders[i].ComputeSDF(nodes[id]->x, static_cast<Scalar>(d_params.collision_margin));
     if (glm::dot(correction, correction) > static_cast<Scalar>(0)) {
+      // A vertex that starts the substep inside comes out at 1 m/s at most, or it would be thrown away
+      const Scalar push = glm::length(correction);
+      const Scalar start = glm::length(
+          colliders[i].ComputeSDF(nodes[id]->x0, static_cast<Scalar>(d_params.collision_margin)));
+      const Scalar remaining = start - static_cast<Scalar>(d_params.delta_time) / d_params.num_substeps;
+      if (remaining > 0) correction *= MathFunctions::max(push - remaining, static_cast<Scalar>(0)) / push;
       nodes[id]->x += correction;
       nodes[id]->x += ComputeFriction(correction, nodes[id]->x - nodes[id]->x0);
     }

@@ -4,7 +4,7 @@ import type { Backend, End, Hand, HandReport, Scene, State } from "@xrtailor/pro
 import { useCallback, useEffect, useRef, useState } from "react";
 import { browserBackend, serverBackend } from "./backends.ts";
 import { DENSITY, FABRIC, SOLVER, samples } from "./samples.ts";
-import type { Sample } from "./samples.ts";
+import type { Sample, Shape } from "./samples.ts";
 import { Stage } from "./stage.ts";
 import type { ShownHand } from "./stage.ts";
 import { Checkbox, Dialog, MenuBar, Panel, Slider, Toolbar, ToolButton } from "./widgets/index.tsx";
@@ -19,10 +19,11 @@ type Status = { kind: "idle" | "running" | "done" | "error"; text: string };
 export function App() {
   const parent = useRef<HTMLDivElement>(null), stage = useRef<Stage>(null);
   const views = useRef<Awaited<ReturnType<typeof meshViews>>>(null), running = useRef<AbortController>(null);
-  const nextId = useRef(1), slider = useRef<HTMLInputElement>(null), clock = useRef<HTMLOutputElement>(null);
+  const lastOpened = useRef<object>(null), nextId = useRef(1), slider = useRef<HTMLInputElement>(null), clock = useRef<HTMLOutputElement>(null);
 
   const [sample, setSample] = useState<Sample>(samples[0]!);
-  const [start, setStart] = useState<Start>({ positions: sample.start, hands: [] });
+  const [shape, setShape] = useState<Shape | null>(null);
+  const [start, setStart] = useState<Start>({ positions: new Float32Array(), hands: [] });
   const [history, setHistory] = useState<Start[]>([]);
   const [hands, setHands] = useState<ShownHand[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
@@ -47,18 +48,30 @@ export function App() {
     setReports(new Map());
   }, []);
 
-  const open = useCallback((next: Sample) => {
-    running.current?.abort();
+  const open = useCallback(async (sample: Sample) => {
+    const cancel = running.current;
+    cancel?.abort();
+    setChoosing(false);
+    setStatus({ kind: "idle", text: "Loading…" });
+    const opening = lastOpened.current = {};
+    let next: Shape;
+    try {
+      next = await sample.load();
+    } catch (error) {
+      return setStatus({ kind: "error", text: (error as Error).message });
+    }
+    if (lastOpened.current !== opening) return; // the user chose another one meanwhile
+    running.current = null; // whatever still ends must not touch the new cloth
     stage.current!.setHands([], null);
-    stage.current!.setCloth(views.current!(next.rest, next.triangles), next.rest, next.triangles, next.ball);
+    stage.current!.setCloth(views.current!, next);
     show(next.start);
-    setSample(next);
+    setSample(sample);
+    setShape(next);
     const holding = next.hands.map(newHand);
     setStart({ positions: next.start, hands: holding });
     setHistory([]);
     setHands(holding);
     setSelected(null);
-    setChoosing(false);
     setStatus({ kind: "idle", text: "Click the cloth to grab it" });
   }, [show, newHand]);
 
@@ -85,7 +98,7 @@ export function App() {
         if (gone) return;
         views.current = makeView;
         setBrowser(backend);
-        open(samples[0]!);
+        await open(samples[0]!);
       } catch (error) {
         setStatus({ kind: "error", text: `The solver could not start: ${(error as Error).message}` });
       }
@@ -113,14 +126,18 @@ export function App() {
   const busy = status.kind === "running";
 
   async function run() {
-    if (!backend || busy) return;
+    if (!backend || !shape || busy) return;
     const cancel = running.current = new AbortController(), states: Float32Array[] = [];
-    const { ball, rest, triangles } = sample;
+    const { ball, body, rest, triangles } = shape;
     const scene: Scene = {
       version: 1, fps: FPS, frameCount: MAX_SECONDS * FPS + 1, stillSpeed: STILL_SPEED,
       cloth: { positions: rest, triangles, density: DENSITY, start: start.positions },
       hands: hands.map(({ triangle, u, v, radius, target, force }) => ({ triangle, u, v, radius, target, force })),
-      solver: SOLVER, constraints: FABRIC, colliders: [{ type: "floor" }, ...(ball ? [{ type: "sphere", ...ball }] : [])],
+      solver: SOLVER, constraints: FABRIC, colliders: [
+        { type: "floor" },
+        ...(ball ? [{ type: "sphere", ...ball }] : []),
+        ...(body ? [{ type: "mesh-bvh", vertexCount: body.positions.length / 3, triangles: body.triangles, frames: body.positions }] : []),
+      ],
     };
     const ids = hands.map((h) => h.id), began = performance.now();
     Object.assign(stage.current!, { states, complete: false, time: 0 });
@@ -232,7 +249,7 @@ export function App() {
       {choosing && (
         <Dialog title="Choose a cloth" onClose={() => setChoosing(false)}>
           <div className="choices">
-            {samples.map((s) => <button key={s.id} onClick={() => open(s)}>{s.name}<small>{s.description}</small></button>)}
+            {samples.map((s) => <button key={s.name} onClick={() => open(s)}>{s.name}<small>{s.description}</small></button>)}
           </div>
         </Dialog>
       )}

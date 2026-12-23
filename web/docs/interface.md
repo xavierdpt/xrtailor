@@ -79,10 +79,10 @@ It needs an NVIDIA driver, but neither CUDA nor a display. If it can't start, th
 What differs from the WebAssembly solver:
 
 - It only has the techniques `bend-xpbd`, `stretch-xpbd`, `self-collision` and `body-contact`, and the
-  colliders `floor` and `sphere`. **Bodies made of triangles are not connected yet.**
+  colliders `floor`, `sphere` and `mesh-bvh`, for bodies made of triangles.
+- With `mesh-bvh`, sharp edges and corners can poke through a coarse cloth. WebAssembly prevents it.
 - One friction applies to bodies and between layers of cloth.
 - It only looks at where vertices end up: a very fast one can jump over a small ball. The floor is safe.
-- Cloth that starts inside a ball is thrown out.
 - Two runs of the same scene are nearly the same, not exactly.
 
 ## Adding a backend

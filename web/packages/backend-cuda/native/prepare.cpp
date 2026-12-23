@@ -18,7 +18,35 @@ Vec3 Subtract(Vec3 a, Vec3 b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
 Vec3 Cross(Vec3 a, Vec3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }
 float Dot(Vec3 a, Vec3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
+uint64_t Key(uint32_t a, uint32_t b) { return uint64_t(std::min(a, b)) << 32 | std::max(a, b); }
+
+MeshEdges Number(const Edge* edges, uint32_t count, const std::vector<uint32_t>& triangles) {
+  MeshEdges result;
+  std::unordered_map<uint64_t, uint32_t> index;
+  for (uint32_t i = 0; i < count; i++) {
+    index[Key(edges[i].a, edges[i].b)] = i;
+    result.ends.push_back(edges[i].a);
+    result.ends.push_back(edges[i].b);
+  }
+  for (uint32_t i = 0; i < triangles.size(); i++) {
+    const auto found = index.find(Key(triangles[i], triangles[i % 3 == 2 ? i - 2 : i + 1]));
+    result.triangle_edges.push_back(found == index.end() ? 0 : found->second);  // missing if a vertex is repeated
+  }
+  return result;
+}
+
 }  // namespace
+
+MeshEdges FindEdges(const std::vector<float>& positions, const std::vector<uint32_t>& triangles) {
+  const Mesh mesh = {uint32_t(positions.size() / 3), uint32_t(triangles.size() / 3),
+                     reinterpret_cast<const Vec3*>(positions.data()), triangles.data()};
+  uint32_t count;
+  Edge* edges = mesh_edges(&mesh, &count);
+  if (!edges) throw std::bad_alloc();
+  const MeshEdges result = Number(edges, count, triangles);
+  wasm_free(edges);
+  return result;
+}
 
 Prepared Prepare(const SceneSpec& scene) {
   const Vec3* x = reinterpret_cast<const Vec3*>(scene.rest.data());
@@ -29,14 +57,11 @@ Prepared Prepare(const SceneSpec& scene) {
   uint32_t edge_count;
   Edge* edges = mesh_edges(&mesh, &edge_count);
   if (!edges) throw std::bad_alloc();
-  std::unordered_map<uint64_t, uint32_t> index;
-  auto key = [](uint32_t a, uint32_t b) { return uint64_t(std::min(a, b)) << 32 | std::max(a, b); };
   float total = 0;
   for (uint32_t i = 0; i < edge_count; i++) {
     const Edge e = edges[i];
     const Vec3 side = Subtract(x[e.b], x[e.a]);
     const float length = std::sqrt(Dot(side, side));
-    index[key(e.a, e.b)] = i;
     result.edge_a.push_back(e.a);
     result.edge_b.push_back(e.b);
     result.edge_length.push_back(length);
@@ -49,14 +74,9 @@ Prepared Prepare(const SceneSpec& scene) {
     result.hinges.insert(result.hinges.end(), {e.a, e.b, e.c, e.d});
     result.hinge_angles.push_back(std::acos(std::max(-1.f, std::min(1.f, Dot(n1, n2) / size))));
   }
+  result.edges = Number(edges, edge_count, scene.triangles);
   wasm_free(edges);
   result.average_edge = edge_count ? total / edge_count : 0;
-
-  for (uint32_t i = 0; i < scene.triangles.size(); i++) {
-    const uint32_t a = scene.triangles[i], b = scene.triangles[i % 3 == 2 ? i - 2 : i + 1];
-    const auto found = index.find(key(a, b));  // missing if a triangle repeats a vertex
-    result.triangle_edges.push_back(found == index.end() ? 0 : found->second);
-  }
 
   result.inverse_mass = scene.inverse_mass;
   if (scene.density > 0) mesh_weigh(&mesh, scene.density, result.inverse_mass.data());

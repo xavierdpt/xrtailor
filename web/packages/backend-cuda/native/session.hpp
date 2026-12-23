@@ -26,6 +26,12 @@ struct ColliderSpec {
   float x, y, z, radius;
 };
 
+// A still body made of triangles. Vertices at the same place must be merged.
+struct BodySpec {
+  std::vector<float> positions;
+  std::vector<uint32_t> triangles;
+};
+
 struct SceneSpec {
   std::vector<float> rest, start;  // x, y, z of each vertex
   std::vector<uint32_t> triangles;
@@ -38,6 +44,7 @@ struct SceneSpec {
   std::vector<HandSpec> hands;
   std::vector<ConstraintSpec> constraints;
   std::vector<ColliderSpec> colliders;
+  std::vector<BodySpec> bodies;
 };
 
 struct FrameResult {

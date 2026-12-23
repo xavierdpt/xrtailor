@@ -24,6 +24,7 @@ const capabilities: Capabilities = {
   colliders: [
     { type: "sphere", mesh: false, settings: { x: anywhere, y: anywhere, z: anywhere, radius: setting(0.5) } },
     { type: "floor", mesh: false, settings: { height: anywhere } },
+    { type: "mesh-bvh", mesh: true, settings: {} },
   ],
   constraints: [
     { type: "bend-xpbd", settings: { compliance: setting(0.3) } },
@@ -57,7 +58,10 @@ export async function cudaBackend(): Promise<Backend> {
       rest: cloth.positions, start: cloth.start, triangles: cloth.triangles, inverseMass, density: cloth.density,
       gravity: Float32Array.from(gravity), frameTime: 1 / fps, substeps, iterations, damping, hands,
       constraints: constraints.map((c) => locate(c, capabilities.constraints)),
-      colliders: colliders.map((c) => locate(c, capabilities.colliders)),
+      colliders: colliders.map((c) => ({
+        ...locate(c, capabilities.colliders),
+        ...(c.mesh && { positions: c.mesh.frames, triangles: c.mesh.triangles }),
+      })),
     });
     return {
       step: () => native.step(session),

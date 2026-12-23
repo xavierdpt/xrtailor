@@ -90,8 +90,8 @@ if (name !== "cuda") {
   assert(Math.abs(frames.at(-2) - 1.054) < 1e-4, `ended at ${frames.at(-2)}`);
 }
 
-// A vertex that starts inside comes out gently instead of being thrown away, as CUDA does.
-if (name !== "cuda") {
+// A vertex that starts inside comes out gently instead of being thrown away.
+{
   const { meshes: [{ frames }] } = await backend.simulate(makeScene({
     gravity: [0, 0, 0], cloth: { positions: [0, 0.97, 0], triangles: [] },
     colliders: [{ type: "sphere", radius: 1 }], constraints: [{ type: "body-contact" }],

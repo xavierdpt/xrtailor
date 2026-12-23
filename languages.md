@@ -3,6 +3,33 @@
 > **The information below is as of commit `30769556613629c016ab16b743212b75018a9d40`**
 > (measured on 2026-12-22). Later changes to the code are not reflected.
 
+## What to watch for when looking for bugs
+
+**Cloth must come to rest.** Real cloth loses energy, through damping and friction, so with nothing moving
+around it, it must reach a final position. If it keeps moving, the solver adds energy, and that is a bug to
+find, not something to hide with more damping. The solver moves vertices, then takes their speed from that
+movement, so any correction that should not be there becomes speed. Look for:
+
+- two constraints that disagree, and undo each other's work at each step;
+- contacts that appear and disappear from one step to the next, or change direction;
+- results that are kept too long, such as neighbors or contacts searched only every few steps;
+- corrections that are too large, or counted several times for the same vertex;
+- vertices pushed out of something in one step, and so thrown away;
+- too few iterations: the error that is left moves the cloth;
+- rounding errors, which grow when the steps are short.
+
+To find the cause, simulate until the cloth should be at rest, measure the speed that is left, and remove one
+constraint at a time.
+
+**Other patterns that were real bugs here:**
+
+- fixed thresholds compared with areas or squared lengths, which are only right for objects of about 1 m;
+- a distance compared with a squared distance;
+- divisions by zero in exact cases: a vertex on the surface, at the center, or a flat cloth;
+- code that only handles the last cloth, a single obstacle, or a scale of 1;
+- settings that are read but never used;
+- memory that is not freed when the size of the cloth changes.
+
 ## Stated objective
 
 - **Main focus:** cloth simulation, and collision detection with a static mesh.
@@ -2494,45 +2521,6 @@ Paths are relative to `xrtailor/`.
   - probable_bug:
   - role_in_stated_objective:
 - `EEConstraint::Solve` (line 610)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
-
-#### `src/physics/representative_triangle/RTriangle.cu`
-
-- `SetRTriVertex` (line 6)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
-- `SetRTriEdge` (line 9)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
-- `RTriVertex` (line 12)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
-- `RTriEdge` (line 15)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
-- `RTriBuild_Kernel` (line 19, kernel)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
-- `RTriangle::param` (line 76)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
-- `RTriangle::RTriangle` (line 84)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
-- `RTriangle::~RTriangle` (line 85)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
-- `RTriangle::Init` (line 87)
   - comment:
   - probable_bug:
   - role_in_stated_objective:

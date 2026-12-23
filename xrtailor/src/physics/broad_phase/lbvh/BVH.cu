@@ -775,15 +775,11 @@ __global__ void RefitExternalNode_Kernel(BasicDeviceBVH self, const Vector3* pre
 
 __global__ void RefitExternalNodeMidstep_Kernel(BasicDeviceBVH self, const Face* const* faces,
                                                 uint num_internal_nodes, uint num_objects,
-                                                Scalar torlence) {
+                                                Scalar torlence, Scalar depth) {
   GET_CUDA_ID(idx, num_objects);
 
   uint node_idx = idx + num_internal_nodes;
   uint object_idx = self.nodes[node_idx].object_idx;
-
-  uint idx1 = self.objects[object_idx].idx1;
-  uint idx2 = self.objects[object_idx].idx2;
-  uint idx3 = self.objects[object_idx].idx3;
 
   self.objects[object_idx].pred1 =
       faces[object_idx]->nodes[0]->x1 + torlence * faces[object_idx]->nodes[0]->n1;
@@ -796,9 +792,15 @@ __global__ void RefitExternalNodeMidstep_Kernel(BasicDeviceBVH self, const Face*
   b += self.objects[object_idx].pred1;
   b += self.objects[object_idx].pred2;
   b += self.objects[object_idx].pred3;
+  if (depth > 0) {
+    for (int i = 0; i < 3; i++) {
+      const Node* node = faces[object_idx]->nodes[i];
+      b += node->x1 - depth * node->n1;
+    }
+  }
 }
 
-void BVH::RefitMidstep(const Face* const* faces, Scalar torlence) {
+void BVH::RefitMidstep(const Face* const* faces, Scalar torlence, Scalar depth) {
   /*
         * To refit the bvh:
         *   1. update predicted positions & AABBs of the external nodes
@@ -814,7 +816,7 @@ void BVH::RefitMidstep(const Face* const* faces, Scalar torlence) {
   auto num_internal_nodes = this->num_internal_nodes_;
 
   CUDA_CALL(RefitExternalNodeMidstep_Kernel, num_primitives)
-  (self, faces, num_internal_nodes, num_primitives, torlence);
+  (self, faces, num_internal_nodes, num_primitives, torlence, depth);
 
   // ----------- Step2: update internal nodes -----------
   thrust::device_vector<int> flag_container(num_internal_nodes, 0);

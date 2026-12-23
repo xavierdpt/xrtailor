@@ -6,9 +6,16 @@ edge, and first triangle crossed by a fast vertex. Uses the [search tree](collis
 
 - **Fixed:** contacts between edges were placed at the wrong point, and very small triangles were never
   crossed, because of the [triangle tests](triangle_tests.md).
-- **Left:** no friction. The distance of 1 mm is a constant.
-- **Web version:** not connected yet to the CUDA backend, which only collides with simple shapes.
-  WebAssembly has `mesh-bvh` and `body-contact`, with friction and contacts with sharp edges.
+- **Added:** friction with a still body, a depth at which sunk vertices are still found, and a limit to
+  the speed at which they come out. They are optional: the desktop program doesn't use them, and behaves as
+  before.
+- **Each edge and vertex of a mesh belongs to one triangle** (`RTriangle`), so that contacts are not counted
+  several times. Tested on an open mesh, a closed one, and an edge shared by three triangles.
+- **Left:** the distance of 1 mm is a constant. Contacts between edges have no friction, so they must be
+  solved after those of the vertices, or the cloth slides off. Friction ignores the movement of the body.
+- **Web version:** the CUDA backend uses it as `mesh-bvh`, for a still body, whose tree is built once.
+  WebAssembly has its own `mesh-bvh` and `body-contact`, which also keep sharp edges out of coarse cloth.
+  Both pass the tests of `web/packages/conformance/body.test.mjs`. The UI offers a skirt on a body.
 
 How to read the entries: see [README.md](README.md).
 
@@ -34,7 +41,7 @@ How to read the entries: see [README.md](README.md).
   - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, vertex against face.
 - `SolveVFDCD_Kernel` (line 57, kernel)
   - comment: Kernel: pushes each vertex to at least 1 mm in front of the triangle found.
-  - probable_bug: The 1 mm distance is a constant, not a setting. No friction with the mesh.
+  - probable_bug: The 1 mm distance is a constant, not a setting. Had no friction with the mesh: it is now optional.
   - role_in_stated_objective: Essential: collision of the cloth with the mesh in Swift mode, vertex against face.
 - `VFConstraint::Solve` (line 86)
   - comment: Runs `SolveVFDCD_Kernel`.
@@ -103,3 +110,42 @@ How to read the entries: see [README.md](README.md).
   - comment: Empty default constructor, leaves `n_verts` uninitialized.
   - probable_bug: None found.
   - role_in_stated_objective: None: unused, the solvers call the constructor with a size.
+
+### `src/physics/representative_triangle/RTriangle.cu`
+
+- `SetRTriVertex` (line 6)
+  - comment: Marks a vertex as belonging to a triangle.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: contacts between edges in the Swift solver, and all the contacts in the Quality solver.
+- `SetRTriEdge` (line 9)
+  - comment: Marks an edge as belonging to a triangle.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: contacts between edges in the Swift solver, and all the contacts in the Quality solver.
+- `RTriVertex` (line 12)
+  - comment: Whether a vertex belongs to a triangle.
+  - probable_bug: None found.
+  - role_in_stated_objective: Alternative (Quality solver only): avoids handling a vertex once per triangle around it. Also called by predictive contact, not reviewed yet.
+- `RTriEdge` (line 15)
+  - comment: Whether an edge belongs to a triangle.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: contacts between edges in the Swift solver, and all the contacts in the Quality solver.
+- `RTriBuild_Kernel` (line 19, kernel)
+  - comment: Kernel: gives each vertex and each edge to one of the triangles around it, so that contacts are not counted several times.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: contacts between edges in the Swift solver, and all the contacts in the Quality solver.
+- `RTriangle::param` (line 76)
+  - comment: Pointer and size to pass to the kernel.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: contacts between edges in the Swift solver, and all the contacts in the Quality solver.
+- `RTriangle::RTriangle` (line 84)
+  - comment: Empty constructor.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: contacts between edges in the Swift solver, and all the contacts in the Quality solver.
+- `RTriangle::~RTriangle` (line 85)
+  - comment: Empty destructor.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: contacts between edges in the Swift solver, and all the contacts in the Quality solver.
+- `RTriangle::Init` (line 87)
+  - comment: Runs `RTriBuild_Kernel`.
+  - probable_bug: None found.
+  - role_in_stated_objective: Essential: contacts between edges in the Swift solver, and all the contacts in the Quality solver.

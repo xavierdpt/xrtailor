@@ -11,6 +11,9 @@ PORT=8000 scripts/web.sh npm run serve      # then open http://127.0.0.1:8000/
 scripts/web.sh                              # build, check types, run every test (about a minute)
 ```
 
+The skirt and the body of the UI are in `packages/ui/public/models`. `scripts/web.sh npm run models` makes them
+again from `Assets/`, after a change to the garment.
+
 Everything runs in Docker: Node.js, Clang and WABT in `docker/web.Dockerfile`, and the CUDA compiler in
 `docker/build.Dockerfile`, which `scripts/docker_build.sh` must have used once.
 

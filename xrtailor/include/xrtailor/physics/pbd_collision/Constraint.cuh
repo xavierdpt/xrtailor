@@ -22,7 +22,7 @@ class VFConstraint {
 
   void Generate(Node** nodes, std::shared_ptr<BVH> bvh);
 
-  void Solve(Node** nodes, std::shared_ptr<BVH> bvh);
+  void Solve(Node** nodes, std::shared_ptr<BVH> bvh, ContactResponse response = ContactResponse());
 
  public:
   uint n_verts;
@@ -61,7 +61,7 @@ class RTConstraint {
 
   void Generate(Node** nodes, std::shared_ptr<BVH> bvh);
 
-  void Solve(Node** nodes, std::shared_ptr<BVH> bvh);
+  void Solve(Node** nodes, std::shared_ptr<BVH> bvh, ContactResponse response = ContactResponse());
 
  public:
   uint n_verts;
