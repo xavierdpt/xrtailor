@@ -1,6 +1,6 @@
 // Bending and FEM strain.
 import assert from "node:assert/strict";
-import { backend } from "./backend.ts";
+import { backend, supports } from "./backend.ts";
 import { bend, distance, grid, makeScene, stretch } from "./helpers.mjs";
 
 // Bending: cloth at rest doesn't move, whether it starts flat or folded.
@@ -53,6 +53,7 @@ for (const [compliance, from] of [[0.02, 0], [0.1, 0], [0.3, 0], [0.1, 0.8], [0.
 {
   const cloth = grid(5, 2);
   for (const constraints of [[{ type: "stretch-fem" }], [{ type: "bend-isometric", compliance: 0 }]]) {
+    if (!supports(constraints[0].type)) continue;
     const { meshes: [{ frames }] } = await backend.simulate(makeScene({ gravity: [0, 0, 0], cloth, constraints }));
     assert.deepEqual(frames.slice(-75), Float32Array.from(cloth.positions), constraints[0].type);
   }
@@ -60,8 +61,8 @@ for (const [compliance, from] of [[0.02, 0], [0.1, 0], [0.3, 0], [0.1, 0.8], [0.
 
 // FEM strain: a hanging cloth stretches less than with stretch-xpbd, and a soft one
 // stretches as much whatever the number of iterations.
-let femStretch;
-{
+let femStretch = [];
+if (supports("stretch-fem")) {
   const size = 21, cloth = { ...grid(size, 2), pinned: [0, size - 1] };
   const worst = async (strain, iterations = 2) => {
     const { meshes: [{ frames, triangles }] } = await backend.simulate(makeScene({
@@ -86,7 +87,7 @@ let femStretch;
 // Isometric bending: the hinge above, starting flat, turns by atan(compliance x area /
 // (3 x edge^2) x torque).
 let isometricError = 0;
-for (const compliance of [0.05, 0.2, 0.7]) {
+for (const compliance of supports("bend-isometric") ? [0.05, 0.2, 0.7] : []) {
   const cloth = { positions: [0, 0, -0.2, 0, 0, 0.2, -0.5, 0, 0, 0.5, 0, 0],
     triangles: [0, 1, 2, 1, 0, 3], pinned: [0, 1, 2] };
   const { meshes: [{ frames }] } = await backend.simulate(makeScene({

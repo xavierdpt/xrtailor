@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@xrtailor/protocol": "*",
-    "@xrtailor/backend-wasm": "*"
+    "ws": "^8.23.4",
+    "@xrtailor/backend-cuda": "*"
   }
 }

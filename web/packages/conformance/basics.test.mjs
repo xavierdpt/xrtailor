@@ -1,6 +1,6 @@
 // Motion, stretch, and how scenes are checked.
 import assert from "node:assert/strict";
-import { backend } from "./backend.ts";
+import { assertSame, backend, supports } from "./backend.ts";
 import { distance, grid, heights, makeScene, stretch } from "./helpers.mjs";
 
 // Free fall: within 2 cm of the exact 4.9 m after one second, and closer with more
@@ -45,9 +45,10 @@ assert(errors[3] < 0.003, `rounding errors add up: ${errors[3]}`);
   assert.deepEqual([version, fps, frameCount, cloth.name], [1, 30, 31, "cloth"]);
   assert.deepEqual(cloth.frames.slice(0, 75), Float32Array.from(scene.cloth.positions));
   assert.deepEqual(cloth.triangles, Uint32Array.from(scene.cloth.triangles));
-  assert.deepEqual(await backend.simulate(structuredClone(scene)), recording);
-  assert.deepEqual(await Promise.all([backend.simulate(scene), backend.simulate(scene)]),
-    [recording, recording]);
+  assertSame(await backend.simulate(structuredClone(scene)), recording);
+  for (const again of await Promise.all([backend.simulate(scene), backend.simulate(scene)])) {
+    assertSame(again, recording);
+  }
 }
 
 // Every constraint: pinned vertices stay put, even inside a body, and results are
@@ -62,7 +63,7 @@ for (const { type } of backend.describe().constraints) {
         Float32Array.from(scene.cloth.positions.slice(vertex * 3).slice(0, 3)), type);
     }
   }
-  assert.deepEqual(await backend.simulate(scene), recording, type);
+  assertSame(await backend.simulate(scene), recording, type);
 }
 
 // Stretch: a hanging cloth keeps its edge lengths within a few percent, at all times.
@@ -87,8 +88,8 @@ let worstStretch = 0;
 // Long-range attachments: with few substeps, a finer hanging cloth stretches far less,
 // and at the end of every frame no vertex is further from a pin than the shortest path
 // along the cloth times the allowance.
-let longRange;
-{
+let longRange = [];
+if (supports("long-range")) {
   const size = 51, cloth = { ...grid(size, 2), pinned: [0, size - 1] }, n = size * size;
   const run = async (more) => {
     const { meshes: [{ frames, triangles }] } = await backend.simulate(makeScene({
@@ -159,7 +160,8 @@ for (const iterations of [1, 10]) {
   const run = (triangles) => backend.simulate(makeScene({
     cloth: { ...cloth, triangles }, constraints: [{ type: "stretch-xpbd", compliance: 0.001 }] }));
   const twice = await run([...cloth.triangles, ...cloth.triangles]);
-  assert.deepEqual(twice.meshes[0].frames, (await run(cloth.triangles)).meshes[0].frames);
+  const once = await run(cloth.triangles);
+  assertSame({ ...twice, meshes: [{ ...twice.meshes[0], triangles: once.meshes[0].triangles }] }, once);
 }
 
 // Progress and cancelling.
@@ -192,7 +194,7 @@ for (const [changes, message] of [
   [{ constraints: [{ type: "glue" }] }, /constraints\[0\].*"glue"/],
   [{ colliders: [{ type: "ghost" }] }, /colliders\[0\].*"ghost"/],
   [{ colliders: [{ type: "sphere", radius: -1 }] }, /"radius".*at least 0/],
-  [{ constraints: [{ type: "long-range", stretch: 0.9 }] }, /"stretch".*at least 1/],
+  ...(supports("long-range") ? [[{ constraints: [{ type: "long-range", stretch: 0.9 }] }, /"stretch".*at least 1/]] : []),
   [{ version: 2 }, /version/],
   [{ fps: 0 }, /fps/],
   [{ frameCount: 1.5 }, /frameCount/],

@@ -75,7 +75,7 @@ for (const compliance of [0.01, 0.3, 10]) {
 
 // Untangling: a bump that pokes through a sheet is pushed back out in the first frame,
 // with a warning that says how to turn it off. Without it, the bump stays through.
-{
+if (backend.describe().constraints.find((c) => c.type === "self-collision").settings.untangle) {
   const positions = [], triangles = [];
   const sheet = (size, width, bump) => {
     const first = positions.length / 3;

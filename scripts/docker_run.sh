@@ -64,31 +64,20 @@ localize "${CONFIG}" > "${SIM}"
 localize "${ROOT}/examples/engine_conf.json" \
     | sed -E "s/(\"HEADLESS_SIMULATION\": *)(true|false)/\1${HEADLESS}/" > "${ENGINE}"
 
-# Hand the GPU to the container: device nodes plus the host's driver libraries,
-# which must match the kernel module and so cannot be part of the image.
 ARGS=()
-for dev in /dev/nvidia0 /dev/nvidiactl /dev/nvidia-modeset /dev/nvidia-uvm /dev/nvidia-uvm-tools; do
-    [ ! -e "${dev}" ] || ARGS+=(--device "${dev}")
-done
-DRIVER="$(cat /sys/module/nvidia/version)"
-while read -r name path; do
-    real="$(readlink -f "${path}")"
-    [[ "${real}" != *".so.${DRIVER}" ]] || ARGS+=(-v "${real}:/opt/nvidia/${name}:ro")
-done < <(ldconfig -p | awk '/x86-64/ && $1 ~ /^lib(cuda|GLX_nvidia|nvidia-(ptxjitcompiler|glcore|gpucomp|glsi|tls))\.so\./ {print $1, $NF}')
+. "${ROOT}/scripts/nvidia_docker_args.sh"
 
 AUTH="${XAUTHORITY:-${HOME}/.Xauthority}"
 [ ! -f "${AUTH}" ] || ARGS+=(-v "${AUTH}:/tmp/.Xauthority:ro" -e XAUTHORITY=/tmp/.Xauthority)
 [ ! -t 0 ] || ARGS+=(-it)
 
 # The hostname must match the host's for the X cookie to be accepted. The two
-# NVIDIA variables select the discrete GPU on hybrid laptops. The cache keeps the
-# kernels the driver compiles for this GPU, which makes later runs start faster.
+# NVIDIA variables select the discrete GPU on hybrid laptops.
 docker run --rm --init --network none --hostname "$(hostname)" \
     --user "$(id -u):$(id -g)" -e HOME=/tmp \
     -e DISPLAY="${DISPLAY}" -v /tmp/.X11-unix:/tmp/.X11-unix:ro \
     -e __NV_PRIME_RENDER_OFFLOAD=1 -e __GLX_VENDOR_LIBRARY_NAME=nvidia \
-    -e LD_LIBRARY_PATH=/opt/nvidia -v /etc/localtime:/etc/localtime:ro \
-    -e CUDA_CACHE_PATH="${ROOT}/output/.cuda-cache" \
+    -v /etc/localtime:/etc/localtime:ro \
     -v "${ROOT}:${ROOT}" -w "${ROOT}/output" \
     "${ARGS[@]}" \
     "${IMAGE}" "${ROOT}/build/bin/XRTailor" --engine_config "${ENGINE}" --simulation_config "${SIM}"

@@ -59,6 +59,5 @@ export const SOLVER: TechniqueChoice = { type: "xpbd", substeps: 20, iterations:
 export const FABRIC: TechniqueChoice[] = [
   // In radians per newton metre. The default suits vertices of 1 kg, not real cloth.
   { type: "bend-xpbd", compliance: 20000 },
-  { type: "stretch-xpbd" }, { type: "long-range" }, { type: "self-collision" },
-  { type: "body-contact" },
+  { type: "stretch-xpbd" }, { type: "self-collision" }, { type: "body-contact" },
 ];

@@ -1,15 +1,11 @@
 // The solver in WebAssembly, for the browser or Node.js. It works without any server.
-import { resolveScene } from "@xrtailor/protocol";
+import { resolveScene, runSimulator } from "@xrtailor/protocol";
 import type {
-  Backend, Capabilities, HandReport, ResolvedScene, ResolvedTechnique, RunOptions, Scene, SimulationEvent,
-  Technique,
+  Backend, Capabilities, ResolvedScene, ResolvedTechnique, Simulator, Technique,
 } from "@xrtailor/protocol";
 
 const KINDS = ["solvers", "colliders", "constraints"] as const; // same order as sim_type()
 const GRAB = "grab"; // hands are part of the scene, not a constraint that it can list
-const PIECE_MS = 50; // how long to simulate before letting the page or server respond
-const STILL_SECONDS = 0.5;
-const REACHED = 0.005; // metres
 
 /** The functions exported by native/sim.c and native/alloc.c. */
 export interface Exports {
@@ -49,92 +45,47 @@ export async function load(source: Source, warn: (message: string, count: number
 
 /** `source` is the compiled solver, dist/solver.wasm: a fetch Response, or its bytes. */
 export async function wasmBackend(source: Source): Promise<Backend> {
-  // Simulations can take turns, so each sets this before stepping.
-  let warn = (_message: string, _count: number) => {};
-  const x = await load(source, (message, count) => warn(message, count));
+  const warnings = new Map<string, number>(); // since the last frame
+  const x = await load(source, (message, count) => warnings.set(message, (warnings.get(message) ?? 0) + count));
   const all = readTypes(x);
   const capabilities: Capabilities = { ...all, constraints: all.constraints.filter((t) => t.type !== GRAB) };
 
-  async function* run(scene: Scene, { signal }: RunOptions = {}): AsyncGenerator<SimulationEvent> {
-    signal?.throwIfAborted();
-    const resolved = resolveScene(scene, capabilities);
-    const { fps, frameCount, stillSpeed, gravity, cloth, hands } = resolved;
-    const size = cloth.positions.length;
-    const warnings = new Warnings();
+  function open(scene: ResolvedScene): Simulator {
+    const { fps, gravity, cloth, hands } = scene;
     const report = x.alloc(8) >>> 0; // REPORT_SIZE numbers
-    const sim = createSim(x, all, resolved);
-    const state = (index: number): SimulationEvent => ({
-      type: "state", index, time: index / fps,
-      // Read again each time: the memory moves when it grows.
-      positions: new Float32Array(x.memory.buffer, x.sim_positions(sim) >>> 0, size).slice(),
-      hands: hands.map((_, i): HandReport => { // they are the first constraints
-        x.sim_report(sim, i, report);
-        const [distance, force] = new Float32Array(x.memory.buffer, report, 2);
-        return { distance: distance!, force: force!, reached: distance! <= REACHED };
-      }),
-    });
-    try {
-      yield state(0);
-      let stillFrames = 0, reason: "still" | "frames" = "frames", lastPause = performance.now();
-      for (let frame = 1; frame < frameCount; frame++) {
-        warn = (message, count) => warnings.add(message, count, frame);
+    const sim = createSim(x, all, scene);
+    return {
+      step() {
         const moved = x.sim_step(sim, ...gravity, 1 / fps);
-        const now = state(frame) as Extract<SimulationEvent, { type: "state" }>;
-        if (!now.positions.every(Number.isFinite)) {
-          throw new Error(`The simulation became unstable at frame ${frame}`);
-        }
-        yield* warnings.take();
-        yield now;
-        stillFrames = moved * fps < stillSpeed ? stillFrames + 1 : 0;
-        if (stillFrames >= STILL_SECONDS * fps) {
-          reason = "still";
-          break;
-        }
-        if (performance.now() - lastPause > PIECE_MS) {
-          await new Promise((resolve) => setTimeout(resolve));
-          lastPause = performance.now();
-        }
-        signal?.throwIfAborted();
-      }
-      yield* warnings.finish();
-      yield { type: "end", reason };
-    } finally {
-      x.sim_free(sim);
-      x.free(report);
-    }
-  }
-  return { name: "WebAssembly", capabilities, run };
-}
-
-// Reports each warning in full the first time, then once more at the end with totals,
-// so that a warning that comes back every frame doesn't flood the user.
-class Warnings {
-  #ready: string[] = [];
-  #seen = new Map<string, { frames: number; total: number; first: number; last: number }>();
-
-  add(message: string, count: number, frame: number) {
-    const seen = this.#seen.get(message);
-    if (seen) {
-      seen.frames++;
-      seen.total += count;
-      seen.last = frame;
-      return;
-    }
-    this.#seen.set(message, { frames: 1, total: count, first: frame, last: frame });
-    this.#ready.push(`frame ${frame}: ${message.replaceAll("%u", String(count))}`);
+        return {
+          moved,
+          // Read again each time: the memory moves when it grows.
+          positions: new Float32Array(x.memory.buffer, x.sim_positions(sim) >>> 0, cloth.positions.length).slice(),
+          hands: hands.flatMap((_, i) => { // they are the first constraints
+            x.sim_report(sim, i, report);
+            return [...new Float32Array(x.memory.buffer, report, 2)];
+          }),
+        };
+      },
+      warnings() {
+        const latest = [...warnings];
+        warnings.clear();
+        return latest;
+      },
+      free() {
+        x.sim_free(sim);
+        x.free(report);
+      },
+    };
   }
 
-  *take(): Generator<SimulationEvent> {
-    for (const message of this.#ready.splice(0)) yield { type: "warning", message };
-  }
-
-  *finish(): Generator<SimulationEvent> {
-    for (const [message, { frames, total, first, last }] of this.#seen) {
-      if (frames < 2) continue;
-      yield { type: "warning", message: `${frames} frames from ${first} to ${last}, ${total} in all: ` +
-        message.replaceAll("%u", String(total)) };
-    }
-  }
+  return {
+    name: "WebAssembly", capabilities,
+    async *run(scene, options) {
+      const resolved = resolveScene(scene, capabilities);
+      yield* runSimulator(resolved, () => open(resolved), options);
+    },
+  };
 }
 
 // Reads the registered techniques and their settings from the solver's memory.

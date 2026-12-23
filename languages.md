@@ -1267,7 +1267,7 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective: Essential: self-collision in Swift mode.
 - `CollideSDF_Kernel` (line 191, kernel)
   - comment: Kernel: pushes the cloth out of each simple shape and applies friction.
-  - probable_bug: Friction ignores the movement of the shape, see `SDFCollider::VelocityAt`.
+  - probable_bug: Friction ignores the movement of the shape, see `SDFCollider::VelocityAt`. Only looks at where a vertex ends up, so a very fast one jumps over a small sphere. A vertex that starts inside a shape is thrown out at high speed. Both confirmed by tests, not fixed.
   - role_in_stated_objective: Essential: collision with the floor and simple shapes, in both modes.
 - `CollideSDF` (line 208)
   - comment: Runs `CollideSDF_Kernel`, if there is at least one shape.
@@ -1275,7 +1275,7 @@ Paths are relative to `xrtailor/`.
   - role_in_stated_objective: Essential: collision with the floor and simple shapes, in both modes.
 - `Finalize_Kernel` (line 217, kernel)
   - comment: Kernel: computes the velocity from the displacement, damps it, and accepts the predicted position.
-  - probable_bug: The `MAX_SPEED` setting is never applied, here or elsewhere.
+  - probable_bug: Fixed: rounding errors grew with the number of substeps (a free fall of 1 s was 5.4 cm off with 100), and a high damping reversed the motion. The `MAX_SPEED` setting is never applied, here or elsewhere.
   - role_in_stated_objective: Essential: last step of each substep, in both modes.
 - `Finalize` (line 226)
   - comment: Runs `Finalize_Kernel`.
@@ -2128,9 +2128,9 @@ Paths are relative to `xrtailor/`.
   - probable_bug:
   - role_in_stated_objective:
 - `Sort` (line 102)
-  - comment:
-  - probable_bug:
-  - role_in_stated_objective:
+  - comment: Sorts the vertices by cell, with the sort of the CUB library. Keeps its temporary memory between calls.
+  - probable_bug: Fixed: did not free the temporary memory when the number of vertices changed (30 MB lost after 300 runs).
+  - role_in_stated_objective: Essential: search of neighbors for self-collision in Swift mode.
 - `ComputeParticleHash_Kernel` (line 121, kernel)
   - comment:
   - probable_bug:

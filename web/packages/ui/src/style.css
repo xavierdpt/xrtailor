@@ -31,6 +31,9 @@ kbd { color: var(--soft); font: inherit; }
 .field { display: grid; grid-template-columns: 52px 1fr 62px; align-items: center; gap: 8px; }
 .field input { min-width: 0; }
 output { text-align: right; font-variant-numeric: tabular-nums; }
+.checkbox { display: grid; gap: 4px; }
+.checkbox label { display: flex; align-items: center; gap: 8px; }
+.checkbox p { padding-left: 25px; }
 .hand { border: 1px solid var(--line); border-left: 4px solid var(--color); border-radius: 6px; padding: 8px; display: grid; gap: 6px; }
 .hand.selected { background: #2b313a; border-color: var(--color); }
 .hand header { display: flex; align-items: center; gap: 8px; }

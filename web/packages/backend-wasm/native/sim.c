@@ -1,6 +1,7 @@
 /* The exported simulation functions, called by src/index.ts. */
 #include "sim.h"
 #include "alloc.h"
+#include "mass.h"
 #include "vec3.h"
 #include "wasm.h"
 
@@ -56,22 +57,6 @@ EXPORT(sim_free) void sim_free(Sim *sim) {
     wasm_free(sim);
 }
 
-/* Gives each vertex a third of the weight of the triangles around it. */
-static void weigh(const Mesh *mesh, float density, float *inv_mass) {
-    float *mass = wasm_alloc(mesh->vertex_count * sizeof *mass);
-    if (!mass) return;
-    __builtin_memset(mass, 0, mesh->vertex_count * sizeof *mass);
-    for (uint32_t t = 0; t < mesh->triangle_count; t++) {
-        const uint32_t *v = &mesh->triangles[3 * t];
-        Vec3 a = mesh->positions[v[0]];
-        Vec3 n = vec3_cross(vec3_sub(mesh->positions[v[1]], a), vec3_sub(mesh->positions[v[2]], a));
-        for (int k = 0; k < 3; k++) mass[v[k]] += density * vec3_length(n) / 6;
-    }
-    for (uint32_t i = 0; i < mesh->vertex_count; i++)
-        if (inv_mass[i] > 0 && mass[i] > 0) inv_mass[i] = 1 / mass[i];
-    wasm_free(mass);
-}
-
 /* positions is the shape at rest, start where the vertices are now. density is in
  * kilograms per square metre; 0 keeps inv_mass as it is, otherwise only its zeros, which
  * mean pinned, are kept.
@@ -120,7 +105,7 @@ EXPORT(sim_new) Sim *sim_new(uint32_t vertex_count, const Vec3 *positions,
         return NULL;
     }
     __builtin_memset(w->cloth.v, 0, size);
-    if (density > 0) weigh(&w->rest, density, (float *)w->cloth.inv_mass);
+    if (density > 0) mesh_weigh(&w->rest, density, (float *)w->cloth.inv_mass);
     sim->world.colliders = sim->colliders;
     sim->world.warn = warn;
     return sim;

@@ -12,10 +12,15 @@ interface Backend {
 ```
 
 ```
-ui, tests ──> Backend ─┬─ backend-wasm                       WebAssembly in Node.js
-                       ├─ workerBackend ──> backend-wasm      the same in a Web Worker, for the page
-                       └─ backend-remote ── HTTP ── gateway ──> any Backend: backend-wasm, later CUDA
+page ─┬─ workerBackend ── Web Worker ──> backend-wasm           the solver in the page
+      └─ backend-remote ── WebSocket ──> gateway ──> backend-cuda   the solver on the server
+                                                        │ Node.js binding
+                                                        └─ XRTailor's CUDA code
 ```
+
+The solvers that run in the same process share their loop, `runSimulator` in `run.ts`: they only
+provide `step()`. The two that are elsewhere share `channel.ts`: the same messages go through a Web
+Worker and a WebSocket.
 
 ## A run
 
@@ -44,22 +49,44 @@ manipulations:
 
 ## Over the network
 
-| Request | Answer |
+`backend-remote` opens a WebSocket at `api` for each run, and closes it at the end.
+
+| From | Message |
 |---|---|
-| `GET api/capabilities` | `{ name, capabilities }` in JSON |
-| `POST api/run`, with a scene | A stream of events, or an error status with `{ type: "error" }` |
+| Server | `{ ready: { name, capabilities } }` when it connects, or `{ failed: { name, message } }` |
+| Client | `{ id, scene }` to start a run, `{ id, cancel: true }` to stop it |
+| Server | `{ id, event }` for each event, or `{ id, error: { name, message } }` |
 
-Scenes and events are messages of `packages/protocol/src/codec.ts`: a little JSON, then the arrays as
-they are in memory, aligned to 16 bytes. Nothing is converted, and the format is simple enough
-for C++. A closed connection cancels the run.
+Messages are encoded by `packages/protocol/src/codec.ts`: a little JSON, then the arrays as they are in
+memory, aligned to 16 bytes. Nothing is converted. A closed connection cancels the run.
 
-There is no login. The server only listens on this machine unless `HOST` says otherwise, and refuses
-requests that other sites could make a browser send.
+There is no login. The server only listens on this machine unless `HOST` says otherwise. As any site can
+make a browser open a WebSocket to this machine, the server refuses pages that it didn't send, and
+names that it doesn't know: list others in `HOSTS`.
 
-## Adding a CUDA backend
+## The CUDA backend
 
-1. Implement `Backend` in a new module, for example by starting a C++ program that reads a scene
-   message on its input and writes event messages on its output.
-2. Choose it in `packages/gateway/src/main.ts`.
-3. Add it to `packages/conformance/backend.ts`: the same tests then run on it. They compare
-   measurements, such as stretch and forces, never positions vertex by vertex.
+`packages/backend-cuda` compiles XRTailor's Swift solver into a Node.js module, without its window:
+
+| File in `native/` | What it is |
+|---|---|
+| `session.cu` | The loop of `ClothSolverBase::SimulateSwift`, calling XRTailor's own classes. Its only new kernels are those of the hands |
+| `prepare.cpp` | Edges, hand patches and masses, by calling the C code of `backend-wasm` |
+| `binding.cpp` | What Node.js sees: `open`, `step`, `close`. They work in another thread, one at a time |
+
+It needs an NVIDIA driver, but neither CUDA nor a display. If it can't start, the page says why.
+
+What differs from the WebAssembly solver:
+
+- It only has the techniques `bend-xpbd`, `stretch-xpbd`, `self-collision` and `body-contact`, and the
+  colliders `floor` and `sphere`. **Bodies made of triangles are not connected yet.**
+- One friction applies to bodies and between layers of cloth.
+- It only looks at where vertices end up: a very fast one can jump over a small ball. The floor is safe.
+- Cloth that starts inside a ball is thrown out.
+- Two runs of the same scene are nearly the same, not exactly.
+
+## Adding a backend
+
+Implement `Backend`, and add it to `packages/conformance/backend.ts`: the same tests then run on it,
+except the parts about techniques that it doesn't list. They compare measurements, such as stretch and
+forces, never two backends vertex by vertex.

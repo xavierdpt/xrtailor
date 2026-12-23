@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { decode, decodeRecording, decodeStream, encode, encodeRecording } from "@xrtailor/protocol";
+import { decode, decodeRecording, encode, encodeRecording } from "@xrtailor/protocol";
 
 const values = [
   { type: "state", index: 3, positions: new Float32Array([1.5, -2, 3]), hands: [{ force: 1 }] },
@@ -11,16 +11,6 @@ const values = [
 
 test("messages come back unchanged", () => {
   for (const value of values) assert.deepEqual(decode(encode(value)), value);
-});
-
-test("a stream may be cut anywhere", async () => {
-  const bytes = Buffer.concat(values.map(encode));
-  for (const size of [1, 7, 16, 1000, 1e6]) {
-    async function* cut() { for (let i = 0; i < bytes.length; i += size) yield bytes.subarray(i, i + size); }
-    assert.deepEqual(await Array.fromAsync(decodeStream(cut())), values);
-  }
-  async function* early() { yield bytes.subarray(0, bytes.length - 1 - encode({}).length); }
-  await assert.rejects(Array.fromAsync(decodeStream(early())), /cut in the middle/);
 });
 
 test("damaged messages are refused", () => {

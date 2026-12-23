@@ -1,14 +1,13 @@
 import { meshViews } from "@xrtailor/backend-wasm/view";
 import solver from "@xrtailor/backend-wasm/solver.wasm?url";
-import type { End, Hand, HandReport, Scene, State } from "@xrtailor/protocol";
+import type { Backend, End, Hand, HandReport, Scene, State } from "@xrtailor/protocol";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { browserPlace, serverPlace } from "./backends.ts";
-import type { Place } from "./backends.ts";
+import { browserBackend, serverBackend } from "./backends.ts";
 import { DENSITY, FABRIC, SOLVER, samples } from "./samples.ts";
 import type { Sample } from "./samples.ts";
 import { Stage } from "./stage.ts";
 import type { ShownHand } from "./stage.ts";
-import { Dialog, MenuBar, Panel, Slider, Toolbar, ToolButton } from "./widgets/index.tsx";
+import { Checkbox, Dialog, MenuBar, Panel, Slider, Toolbar, ToolButton } from "./widgets/index.tsx";
 
 const FPS = 30, MAX_SECONDS = 20, STILL_SPEED = 0.01; // metres per second
 const COLORS = ["#4c8dff", "#35c46a", "#ffb020", "#c26bff", "#22c3d6", "#ff6fa5"];
@@ -33,8 +32,10 @@ export function App() {
   const [grabbing, setGrabbing] = useState(true);
   const [playing, setPlaying] = useState(true);
   const [choosing, setChoosing] = useState(false);
-  const [places, setPlaces] = useState<Place[]>([]);
-  const [placeId, setPlaceId] = useState("browser");
+  const [browser, setBrowser] = useState<Backend | null>(null);
+  const [server, setServer] = useState<Backend | null>(null);
+  const [serverHint, setServerHint] = useState("Looking for a server…");
+  const [onServer, setOnServer] = useState(false);
 
   const newHand = useCallback((hand: Hand & { radius: number }): ShownHand => {
     const id = nextId.current++;
@@ -80,17 +81,23 @@ export function App() {
     });
     (async () => {
       try {
-        const [makeView, place] = await Promise.all([fetch(solver).then(meshViews), browserPlace()]);
+        const [makeView, backend] = await Promise.all([fetch(solver).then(meshViews), browserBackend()]);
         if (gone) return;
         views.current = makeView;
-        setPlaces([place]);
+        setBrowser(backend);
         open(samples[0]!);
       } catch (error) {
         setStatus({ kind: "error", text: `The solver could not start: ${(error as Error).message}` });
       }
-      const server = await serverPlace();
-      if (server && !gone) setPlaces((all) => [...all, server]);
     })();
+    serverBackend().then((backend) => {
+      if (gone) return;
+      setServer(backend);
+      setServerHint(backend.name);
+    }, (error: Error) => {
+      // Without a server, the connection just fails, and nothing more is known.
+      if (!gone) setServerHint(/connection/.test(error.message) ? "There is no server here" : error.message);
+    });
     return () => {
       gone = true;
       running.current?.abort();
@@ -102,11 +109,11 @@ export function App() {
   useEffect(() => { stage.current!.grabbing = grabbing; }, [grabbing]);
   useEffect(() => { stage.current!.playing = playing; }, [playing]);
 
-  const place = places.find((p) => p.id === placeId);
+  const backend = onServer ? server : browser;
   const busy = status.kind === "running";
 
   async function run() {
-    if (!place || busy) return;
+    if (!backend || busy) return;
     const cancel = running.current = new AbortController(), states: Float32Array[] = [];
     const { ball, rest, triangles } = sample;
     const scene: Scene = {
@@ -121,7 +128,7 @@ export function App() {
     setStatus({ kind: "running", text: "Simulating…" });
     let last: State | undefined, end: End | undefined;
     try {
-      for await (const event of place.backend.run(scene, { signal: cancel.signal })) {
+      for await (const event of backend.run(scene, { signal: cancel.signal })) {
         if (event.type === "warning") console.warn(event.message);
         if (event.type === "end") end = event;
         if (event.type !== "state") continue;
@@ -187,7 +194,7 @@ export function App() {
       <Toolbar>
         <ToolButton label="Grab" hint="Click the cloth to grab it" pressed={grabbing} onClick={() => setGrabbing(!grabbing)} />
         {busy ? <ToolButton label="Stop" onClick={() => running.current?.abort()} />
-          : <ToolButton primary label="Run" hint="Simulate from the start with these hands" disabled={!place} onClick={run} />}
+          : <ToolButton primary label="Run" hint="Simulate from the start with these hands" disabled={!backend} onClick={run} />}
         <ToolButton label="Continue from here" hint="The state shown becomes the start of the next manipulation"
           disabled={busy || !played} onClick={keep} />
         <span role="status" className={`status ${status.kind}`}>{status.text}</span>
@@ -211,10 +218,9 @@ export function App() {
             </div>
           ))}
         </Panel>
-        <Panel title="Runs on">
-          <select aria-label="Runs on" value={placeId} disabled={busy} onChange={(e) => setPlaceId(e.target.value)}>
-            {places.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-          </select>
+        <Panel title="Simulation">
+          <Checkbox label="Run on the server, with CUDA" hint={serverHint} checked={onServer}
+            disabled={busy || !server} onChange={setOnServer} />
         </Panel>
       </aside>
       <div className="timeline">

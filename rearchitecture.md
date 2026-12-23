@@ -6,8 +6,7 @@ there, what becomes of them is decided here.
 
 Status (2026-12-23): draft. It covers the 111 functions audited so far, cloth dynamics and Swift
 collision, out of 1,339. A first web version exists in [`web/`](web/README.md): hands that pull a
-square cloth, in WebAssembly, in the page or through a server. There is no CUDA backend yet. Everything
-marked *proposed* can still change,
+square cloth, in WebAssembly in the page, or with CUDA on a server. Everything marked *proposed* can still change,
 see [Open questions](#open-questions).
 
 ## Target
@@ -60,8 +59,8 @@ Browser                                       Server
 |---|---|---|---|
 | `web` | React, three.js | UI, drawing, preparing manipulations, playing states | Compute geometry |
 | `solver-wasm` | C, and handwritten WAT if measurements justify it | Simulates in a Web Worker | Touch the page |
-| `gateway` | Node.js | Serves `web`, opens sessions, stores files, passes messages on | Decode geometry |
-| `sim-cuda` | C++ and CUDA | Simulates on the GPU, without a window or OpenGL | Know about HTTP or browsers |
+| `gateway` | Node.js | Serves `web`, runs simulations, passes states on | Look inside the geometry |
+| `sim-cuda` | C++ and CUDA | Simulates on the GPU, without a window or OpenGL. **Decided:** a Node.js module inside the gateway, not a separate process | Know about HTTP or browsers |
 
 `web` talks to `solver-wasm` and `sim-cuda` through one interface, with the same messages, so that
 the user can switch between them and tests can compare them.
@@ -186,8 +185,8 @@ and never a conversion.
 | | Boundary | Transport | Copies per state |
 |---|---|---|---|
 | B1 | UI thread to WebAssembly | Positions copied to a buffer that is transferred to the UI thread | One |
-| B2 | Browser to gateway | One HTTP request per run, answered by a stream of binary messages | Network |
-| B3 | Gateway to `sim-cuda` | Same messages as B2, through a pipe or a Unix socket | One |
+| B2 | Browser to gateway | **Decided:** a WebSocket, with binary messages | Network |
+| B3 | Gateway to `sim-cuda` | **Decided:** a Node.js binding, so a function call in the same process | One |
 | B4 | `sim-cuda` to the GPU | One transfer of positions to pinned memory, only for the states sent | One |
 
 - **Vertex layout:** 3 little-endian 32-bit floats, `x, y, z`. An earlier version of this document
@@ -212,15 +211,16 @@ seconds is 150 states, so 8 MB, which the browser can keep in memory.
 1. **Data is reached through pointers.** Every kernel takes `Node**`, a list of pointers to 96-byte
    nodes in GPU memory. Pointers cannot be sent to another process, and the 16 useful bytes are
    mixed with others. Nodes must become separate arrays with the vertex layout above, for `x0`, `x`
-   and `v`. All the kernels are affected. WebAssembly starts with the new layout
-   directly, and CUDA must be converted before `sim-cuda` can use it.
+   and `v`. All the kernels are affected. The CUDA backend copies to and from
+   the current layout, so the conversion is now only a matter of speed.
 2. **One simulation per process.** `d_params` and `h_params` are global variables, and so are
    `Global::sim_params` and `Global::sim_config`. With one user this is acceptable for `sim-cuda`.
    The code shared with WebAssembly should still receive the parameters as an argument.
 3. **Memory is reserved for a million elements of each kind,** in `MemoryPool`: 224 MB per process,
    whatever the size of the cloth. Acceptable on the GPU, but far too much for a browser tab.
-4. **The simulation needs a window.** `PhysicsMesh` writes its result to an OpenGL buffer, so even
-   headless runs need an X server. `sim-cuda` must output to plain memory instead.
+4. **The desktop simulation needs a window.** `PhysicsMesh` writes its result to an OpenGL buffer, so even
+   headless runs need an X server. The CUDA backend of the web version doesn't: it uses the same
+   classes, but reads the positions back instead.
 5. **The preparation depends on vcglib,** through `Mesh`: `GenerateBendingElements`,
    `PrepareBasicStretchData` and `BuildEFAdjacency`.
 
@@ -241,6 +241,8 @@ Skirt example on the RTX A1000 laptop GPU, Swift solver, 8 substeps of 10 iterat
 WebAssembly, measured with the first web version, on one thread: a square of 1,681 vertices with
 bending, stretch, self-collision and contact takes about 85 ms for 1/30 s of simulated time, with
 20 substeps of 10 iterations. A manipulation of 3 to 4 simulated seconds takes 5 to 10 s.
+
+On the same scenes, CUDA takes about 18 ms on the RTX A1000 laptop GPU, 4 to 5 times less.
 
 With 5 iterations, stretch alone took about 13 ms out of 60 to 85. It was to be the first part written by hand, but even an
 instant version would save less than a quarter of the time. Self-collision, contact and bending are to
@@ -361,7 +363,7 @@ will need a note about the move.
 ## Order of work (proposed)
 
 Done: a hanging square pulled by several hands, with the states played while they arrive, in the page
-or through a server.
+or with CUDA on the server.
 
 1. Continue the audit with what both solvers need: `BVH`, `SpatialHashGPU`,
    `BasicPrimitiveTests`, graph coloring, `RTriangle`, then `PhysicsMesh` and `MemoryPool`.
@@ -369,8 +371,8 @@ or through a server.
 3. Publish the static edition on GitHub Pages.
 4. Separate the simulation from the desktop UI, and move the latter to its folder.
 5. Replace `Node**` by separate arrays in CUDA, and sort the constraints by color.
-6. Add `sim-cuda` behind the common interface, with hands. It must pass the same tests.
-7. Friction with the mesh in CUDA. WebAssembly has it.
+6. Collision with a body made of triangles in the CUDA backend: the code exists, but isn't connected.
+7. Friction with that body in CUDA. WebAssembly has it.
 8. Compare the Quality techniques, which exist in WebAssembly (FEM strain, isometric bending, impact
    zones, untangling), with the CUDA ones once those are audited.
 9. The firm grip, which can turn.

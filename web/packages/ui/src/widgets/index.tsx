@@ -68,6 +68,19 @@ export function Slider({ label, unit, value, min, max, step, onChange }: {
   );
 }
 
+export function Checkbox({ label, hint, checked, disabled, onChange }: {
+  label: string; hint?: string; checked: boolean; disabled?: boolean; onChange: (checked: boolean) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="checkbox">
+      <label><input type="checkbox" checked={checked} disabled={disabled} aria-describedby={hint ? id : undefined}
+        onChange={(e) => onChange(e.target.checked)} />{label}</label>
+      {hint && <p id={id}>{hint}</p>}
+    </div>
+  );
+}
+
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => dialog.current?.showModal(), []);

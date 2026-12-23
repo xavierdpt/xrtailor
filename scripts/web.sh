@@ -20,5 +20,11 @@ ARGS=()
 [ ! -t 0 ] || ARGS+=(-it)
 [ -z "${PORT:-}" ] || ARGS+=(-e PORT -e HOST=0.0.0.0 -p "127.0.0.1:${PORT}:${PORT}")
 
+# With an NVIDIA graphics card, the CUDA backend can run. Everything else works without.
+if [ -e /dev/nvidia-uvm ] && [ -e /sys/module/nvidia/version ]; then
+    . "${ROOT}/scripts/nvidia_docker_args.sh"
+    ARGS+=(-v "${ROOT}/output/.cuda-cache:${ROOT}/output/.cuda-cache")
+fi
+
 docker run --rm --init --user "$(id -u):$(id -g)" -e HOME=/tmp \
     -v "${ROOT}/web:${ROOT}/web" -w "${ROOT}/web" "${ARGS[@]}" "${IMAGE}" "$@"

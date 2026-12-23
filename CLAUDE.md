@@ -38,6 +38,8 @@ browsers. The plan is in `rearchitecture.md`.
   option by option. Do not copy options of the desktop UI on your own.
 - Run Node.js and npm in a Docker container, never with the host's version: `scripts/web.sh npm ...`
   runs in `web/`. Without arguments, it builds, checks types and runs every web test (about a minute).
+- After changing `web/packages/backend-cuda/native` or the CUDA code that it uses in `xrtailor/`, run
+  `scripts/web_cuda_build.sh`. Such changes also affect the desktop program: build and run both.
 
 ## Function audit (in progress)
 

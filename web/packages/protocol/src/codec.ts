@@ -58,36 +58,3 @@ export function decode(message: Uint8Array): unknown {
     return new Type(new Uint8Array(message.subarray(from, from + length * 4)).buffer);
   });
 }
-
-/** Splits a stream of bytes, received in pieces of any size, into messages. */
-export async function* decodeStream(chunks: AsyncIterable<Uint8Array>): AsyncGenerator<unknown> {
-  let pieces: Uint8Array[] = [], have = 0, need = HEADER;
-  for await (const chunk of chunks) {
-    pieces.push(chunk);
-    have += chunk.length;
-    while (have >= need) {
-      const all = pieces.length === 1 ? pieces[0]! : concat(pieces, have);
-      pieces = [all];
-      const total = HEADER + new DataView(all.buffer, all.byteOffset).getUint32(4, true);
-      if (have < total) {
-        need = total;
-        break;
-      }
-      yield decode(all.subarray(0, total));
-      pieces = [all.subarray(total)];
-      have -= total;
-      need = HEADER;
-    }
-  }
-  if (have > 0) throw new Error("The connection was cut in the middle of a message");
-}
-
-function concat(pieces: Uint8Array[], size: number): Uint8Array {
-  const all = new Uint8Array(size);
-  let offset = 0;
-  for (const piece of pieces) {
-    all.set(piece, offset);
-    offset += piece.length;
-  }
-  return all;
-}
