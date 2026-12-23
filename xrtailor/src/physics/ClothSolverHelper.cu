@@ -218,8 +218,13 @@ __global__ void Finalize_Kernel(Node** nodes, const Scalar delta_time) {
   GET_CUDA_ID(id, d_params.num_particles);
 
   Vector3 new_pos = nodes[id]->x;
-  Vector3 raw_vel = (new_pos - nodes[id]->x0) / delta_time;
-  nodes[id]->v = raw_vel * (1 - d_params.damping * delta_time);
+  // The same as (new_pos - x0) / delta_time, which magnifies rounding errors when the time is short:
+  // here, a vertex that no constraint moved keeps exactly its velocity.
+  Vector3 predicted = nodes[id]->x0 + nodes[id]->v * delta_time;
+  Vector3 raw_vel = nodes[id]->v + (new_pos - predicted) / delta_time;
+  // Damping must not reverse the motion
+  Scalar keep = MathFunctions::max(static_cast<Scalar>(1 - d_params.damping * delta_time), static_cast<Scalar>(0));
+  nodes[id]->v = raw_vel * keep;
   nodes[id]->x0 = new_pos;
 }
 

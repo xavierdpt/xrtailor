@@ -109,6 +109,7 @@ void Sort(uint* d_keys_in, uint* d_values_in, int num_items, int max_bit) {
                                   d_values_in, num_items);
 
   if (temp_storage_bytes != new_storage_bytes) {
+    checkCudaErrors(cudaFree(d_temp_storage));  // nothing the first time
     temp_storage_bytes = new_storage_bytes;
     checkCudaErrors(cudaMalloc((void**)&d_temp_storage, temp_storage_bytes));
   }
