@@ -13,6 +13,31 @@ Whenever you notice something that looks like a bug, even outside the current ta
 first run tests that show whether it really is one. If it is, fix it, then run the
 tests again to confirm the fix.
 
+## Target architecture
+
+The UI will also be available as a web UI: HTML, CSS, TypeScript, React and three.js, for desktop
+browsers. The plan is in `rearchitecture.md`.
+
+- There are two editions: a static one without any server, for GitHub Pages, and a client/server one
+  with a Node.js backend and CUDA. One user, no accounts.
+- So every 3D algorithm must exist in both WebAssembly and CUDA, never in TypeScript, the garment
+  generator included (later: the current garments are placeholders). WebAssembly is partially
+  handwritten, for the parts that must be very optimized.
+- The web UI is for manipulating cloth with several hands on a static body. Interactive does not mean
+  real time: the user chooses points, targets and forces, a solver computes the result, and the UI
+  loops over the states while they arrive. Targets may not be reached. Hands keep holding or pulling
+  until the user releases them. Forces are in newtons.
+- Both solvers are kept, Swift and Quality. So is the command line, which can be improved.
+- The desktop UI is deprecated: keep it working, but add no features. Its files are to be moved to a
+  folder that can simply be deleted, so do not add dependencies on it.
+- The project is to be split into microservices, with optimized serialization at the boundaries:
+  frontend to WebAssembly, frontend to backend, backend to CUDA.
+- Run Node.js and npm in a Docker container, never with the host's version, for example:
+
+  ```shell
+  docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:$PWD" -w "$PWD" node:24-slim node --version
+  ```
+
 ## Function audit (in progress)
 
 We are reviewing every function of the project in `languages.md`, against the stated objective at
@@ -25,14 +50,17 @@ are not decided yet: do not delete functions as part of the audit.
   `role_in_stated_objective`. The words to start the role with are defined under "Functions by
   file". Write "None found." when there is no bug: an empty field means not reviewed yet.
 - Label what only serves the Quality solver: "Alternative (Quality solver only):" in the role, and
-  "**Quality solver only.**" under the name of a file when it applies to all of it. Whether to keep
-  that solver will be decided later.
+  "**Quality solver only.**" under the name of a file when it applies to all of it. That
+  solver is kept.
 - Handle bugs as described above, and start the field with "Fixed:" once the fix is confirmed.
   Say so when a suspicion was not tested. Kernels can be tested alone, with a small program
   outside the repository linked to the objects in `build/`.
 - The line numbers refer to the reference commit at the top of the file, do not update them.
 - The file is edited by hand, also by the user: check for unsaved or new changes before writing,
   and never regenerate it. It is large, read it in parts.
+- With each batch, also update `rearchitecture.md`: how the functions will be modified, duplicated or
+  ported to the target architecture, and what they imply for the services and their boundaries.
+  Mark what is not decided by the user as proposed, and add questions to its list.
 - What is left: `grep -c '^  - comment:$' languages.md`.
 
 ## Appearance

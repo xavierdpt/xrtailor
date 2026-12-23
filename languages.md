@@ -7,7 +7,8 @@
 
 - **Main focus:** cloth simulation, and collision detection with a static mesh.
 - **Also of interest:** interactive manipulation of the cloth, to simulate grabbing it and moving it
-  around with multiple simulated hands, and so reposition it interactively.
+  around with multiple simulated hands, and so reposition it interactively. This does not have to be
+  in real time, see [Manipulations](rearchitecture.md#manipulations).
 
 Every function is to be reviewed against this objective, to decide whether it is useful or can be
 deleted. The criteria for deletion are not decided yet. The review is recorded in
@@ -467,7 +468,7 @@ The role starts with one of these words:
 - **Essential**: needed for the main focus, with the Swift solver.
 - **Useful**: improves the result, or would help with simulated hands.
 - **Alternative (Quality solver only)**: only for the Quality solver, which does the same job in
-  another way. Whether to keep that solver is not decided yet. Files that only serve it say so under
+  another way. That solver is kept. Files that only serve it say so under
   their name, even before their functions are reviewed.
 - **Not needed**: used, but only for something else, such as the animated glTF character.
 - **None** or **Unused**: never called.
